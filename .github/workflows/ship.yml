@@ -39,7 +39,6 @@ jobs:
       - run: npm run check
       - run: npm run build
       - run: npm test
-      - run: npm run test:live
 
       # The page is downloaded to a file and read from the file: piping curl into a
       # parser that exits early makes curl fail with EPIPE.
@@ -99,3 +98,6 @@ jobs:
           done
           echo "::error::The live site serves '${served:-nothing}' instead of $COMMIT."
           exit 1
+      # Browser-free check of what is live, after any deploy (never gates the deploy).
+      - name: Smoke-test the live site over HTTP
+        run: npm run test:live
