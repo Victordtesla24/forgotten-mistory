@@ -1,0 +1,237 @@
+npm notice run forgotten-mistory@2.0.0 build:static
+npm notice run rm -rf .next out && node scripts/build/build_stamp.mjs && node scripts/build/cv_fingerprint.mjs && node scripts/build/greeting_envelope.mjs && node scripts/build/minivic_origin.mjs && NODE_ENV=production FIREBASE_STATIC_EXPORT=1 next build && node scripts/build/prune_static_export.mjs && node scripts/validate/built_output_secret_scan.mjs --dir out
+[build-stamp] 3 tracked file(s) differ from HEAD — the page will carry no commit stamp, because it was not built from one:
+  components/MiniVicBot.tsx
+  lib/minivicPlacement.ts
+  tests/minivic_placement.test.mjs
+[build-stamp] tree was not clean — no commit stamp will render
+[cv-fingerprint] 16b856c0 · 157615 bytes
+[greeting-envelope] 256 buckets · peak 1.0 · 26.285 s · 2eb7788f · alignment pinned
+[minivic-origin] https://minivicchat-hjdyjsrzvq-uc.a.run.app
+  [1m[38;2;173;127;168m▲ Next.js 14.2.35[39m[22m
+
+ [37m[1m [22m[39m Creating an optimized production build ...
+ [33m[1m⚠[22m[39m Found lockfile missing swc dependencies, patching...
+ [31m[1m⨯[22m[39m Failed to patch lockfile, please try uninstalling and reinstalling next in this workspace
+TypeError: fetch failed
+[90m    at node:internal/deps/undici/undici:15141:13[39m
+    at async fetchPkgInfo (/root/forgotten-mistory/node_modules/[4mnext[24m/dist/lib/patch-incorrect-lockfile.js:66:17)
+    at async Promise.all (index 0)
+    at async patchIncorrectLockfile (/root/forgotten-mistory/node_modules/[4mnext[24m/dist/lib/patch-incorrect-lockfile.js:162:26) {
+  [cause]: Error: write EPIPE
+  [90m    at WriteWrap.onWriteComplete [as oncomplete] (node:internal/stream_base_commons:87:19)[39m
+  [90m    at handleWriteReq (node:internal/stream_base_commons:59:21)[39m
+  [90m    at writeGeneric (node:internal/stream_base_commons:148:15)[39m
+  [90m    at Socket._writeGeneric (node:net:967:11)[39m
+  [90m    at Socket._write (node:net:979:8)[39m
+  [90m    at writeOrBuffer (node:internal/streams/writable:572:12)[39m
+  [90m    at _write (node:internal/streams/writable:501:10)[39m
+  [90m    at Writable.write (node:internal/streams/writable:510:10)[39m
+  [90m    at writeBuffer (node:internal/deps/undici/undici:6848:20)[39m
+  [90m    at writeH1 (node:internal/deps/undici/undici:6750:9)[39m {
+    errno: [33m-32[39m,
+    code: [32m'EPIPE'[39m,
+    syscall: [32m'write'[39m
+  }
+}
+request to https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@1,300&display=swap failed, reason: Client network socket disconnected before secure TLS connection was established
+
+Retrying 1/3...
+request to https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400&display=swap failed, reason: Client network socket disconnected before secure TLS connection was established
+
+Retrying 1/3...
+request to https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap failed, reason: Client network socket disconnected before secure TLS connection was established
+
+Retrying 1/3...
+request to https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap failed, reason: socket hang up
+
+Retrying 2/3...
+request to https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@1,300&display=swap failed, reason: socket hang up
+
+Retrying 2/3...
+request to https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@1,300&display=swap failed, reason: socket hang up
+
+Retrying 3/3...
+request to https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7W0Q5n-wU.woff2 failed, reason: socket hang up
+
+Retrying 1/3...
+request to https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2 failed, reason: socket hang up
+
+Retrying 1/3...
+request to https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2 failed, reason: socket hang up
+
+Retrying 1/3...
+request to https://fonts.gstatic.com/s/ibmplexmono/v20/-F63fjptAgt5VM-kVkqdyU8n1iIq131nj-otFQ.woff2 failed, reason: socket hang up
+
+Retrying 1/3...
+request to https://fonts.gstatic.com/s/ibmplexmono/v20/-F63fjptAgt5VM-kVkqdyU8n1isq131nj-otFQ.woff2 failed, reason: socket hang up
+
+Retrying 1/3...
+request to https://fonts.gstatic.com/s/ibmplexmono/v20/-F63fjptAgt5VM-kVkqdyU8n1iAq131nj-otFQ.woff2 failed, reason: socket hang up
+
+Retrying 1/3...
+request to https://fonts.gstatic.com/s/ibmplexmono/v20/-F63fjptAgt5VM-kVkqdyU8n1iEq131nj-otFQ.woff2 failed, reason: socket hang up
+
+Retrying 1/3...
+request to https://fonts.gstatic.com/s/ibmplexmono/v20/-F6qfjptAgt5VM-kVkqdyU8n3twJwl1FgsAXHNlYzg.woff2 failed, reason: socket hang up
+
+Retrying 1/3...
+request to https://fonts.gstatic.com/s/ibmplexmono/v20/-F63fjptAgt5VM-kVkqdyU8n1i8q131nj-o.woff2 failed, reason: socket hang up
+
+Retrying 1/3...
+request to https://fonts.gstatic.com/s/ibmplexmono/v20/-F6qfjptAgt5VM-kVkqdyU8n3twJwlRFgsAXHNlYzg.woff2 failed, reason: socket hang up
+
+Retrying 1/3...
+request to https://fonts.gstatic.com/s/ibmplexmono/v20/-F6qfjptAgt5VM-kVkqdyU8n3twJwl9FgsAXHNlYzg.woff2 failed, reason: socket hang up
+
+Retrying 1/3...
+request to https://fonts.gstatic.com/s/ibmplexmono/v20/-F6qfjptAgt5VM-kVkqdyU8n3twJwlBFgsAXHNk.woff2 failed, reason: socket hang up
+
+Retrying 1/3...
+request to https://fonts.gstatic.com/s/ibmplexmono/v20/-F6qfjptAgt5VM-kVkqdyU8n3twJwl5FgsAXHNlYzg.woff2 failed, reason: Client network socket disconnected before secure TLS connection was established
+
+Retrying 1/3...
+request to https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7W0Q5n-wU.woff2 failed, reason: Client network socket disconnected before secure TLS connection was established
+
+Retrying 2/3...
+request to https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2 failed, reason: Client network socket disconnected before secure TLS connection was established
+
+Retrying 2/3...
+request to https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2 failed, reason: Client network socket disconnected before secure TLS connection was established
+
+Retrying 2/3...
+request to https://fonts.gstatic.com/s/sourceserif4/v14/vEF02_tTDB4M7-auWDN0ahZJW1ge6NmXpVAHV83Bfb_US2D2QYxoUKIkn98pGF9tA8QCjDDUXmAzy80.woff2 failed, reason: socket hang up
+
+Retrying 1/3...
+request to https://fonts.gstatic.com/s/sourceserif4/v14/vEF02_tTDB4M7-auWDN0ahZJW1ge6NmXpVAHV83Bfb_US2D2QYxoUKIkn98pGF9tAcQCjDDUXmAzy80.woff2 failed, reason: socket hang up
+
+Retrying 1/3...
+request to https://fonts.gstatic.com/s/ibmplexmono/v20/-F63fjptAgt5VM-kVkqdyU8n1iIq131nj-otFQ.woff2 failed, reason: socket hang up
+
+Retrying 2/3...
+request to https://fonts.gstatic.com/s/ibmplexmono/v20/-F63fjptAgt5VM-kVkqdyU8n1iEq131nj-otFQ.woff2 failed, reason: socket hang up
+
+Retrying 2/3...
+request to https://fonts.gstatic.com/s/ibmplexmono/v20/-F63fjptAgt5VM-kVkqdyU8n1iAq131nj-otFQ.woff2 failed, reason: socket hang up
+
+Retrying 2/3...
+request to https://fonts.gstatic.com/s/ibmplexmono/v20/-F63fjptAgt5VM-kVkqdyU8n1isq131nj-otFQ.woff2 failed, reason: socket hang up
+
+Retrying 2/3...
+request to https://fonts.gstatic.com/s/ibmplexmono/v20/-F63fjptAgt5VM-kVkqdyU8n1i8q131nj-o.woff2 failed, reason: socket hang up
+
+Retrying 2/3...
+request to https://fonts.gstatic.com/s/ibmplexmono/v20/-F6qfjptAgt5VM-kVkqdyU8n3twJwl1FgsAXHNlYzg.woff2 failed, reason: socket hang up
+
+Retrying 2/3...
+request to https://fonts.gstatic.com/s/ibmplexmono/v20/-F6qfjptAgt5VM-kVkqdyU8n3twJwlRFgsAXHNlYzg.woff2 failed, reason: socket hang up
+
+Retrying 2/3...
+request to https://fonts.gstatic.com/s/ibmplexmono/v20/-F6qfjptAgt5VM-kVkqdyU8n3twJwl9FgsAXHNlYzg.woff2 failed, reason: socket hang up
+
+Retrying 2/3...
+request to https://fonts.gstatic.com/s/ibmplexmono/v20/-F6qfjptAgt5VM-kVkqdyU8n3twJwl5FgsAXHNlYzg.woff2 failed, reason: socket hang up
+
+Retrying 2/3...
+request to https://fonts.gstatic.com/s/ibmplexmono/v20/-F6qfjptAgt5VM-kVkqdyU8n3twJwlBFgsAXHNk.woff2 failed, reason: socket hang up
+
+Retrying 2/3...
+request to https://fonts.gstatic.com/s/sourceserif4/v14/vEFy2_tTDB4M7-auWDN0ahZJW3IX2ih5nk3AucvUHf6OAVIJmeUDygwjihdqnhZdDs4DrjTMX0gz.woff2 failed, reason: Client network socket disconnected before secure TLS connection was established
+
+Retrying 1/3...
+request to https://fonts.gstatic.com/s/sourceserif4/v14/vEFy2_tTDB4M7-auWDN0ahZJW3IX2ih5nk3AucvUHf6OAVIJmeUDygwjihdqnh9dDs4DrjTMX0gz.woff2 failed, reason: Client network socket disconnected before secure TLS connection was established
+
+Retrying 1/3...
+request to https://fonts.gstatic.com/s/sourceserif4/v14/vEF02_tTDB4M7-auWDN0ahZJW1ge6NmXpVAHV83Bfb_US2D2QYxoUKIkn98pGF9tA8QCjDDUXmAzy80.woff2 failed, reason: Client network socket disconnected before secure TLS connection was established
+
+Retrying 2/3...
+request to https://fonts.gstatic.com/s/sourceserif4/v14/vEF02_tTDB4M7-auWDN0ahZJW1ge6NmXpVAHV83Bfb_US2D2QYxoUKIkn98pGF9tAcQCjDDUXmAzy80.woff2 failed, reason: Client network socket disconnected before secure TLS connection was established
+
+Retrying 2/3...
+request to https://fonts.gstatic.com/s/ibmplexmono/v20/-F63fjptAgt5VM-kVkqdyU8n1iEq131nj-otFQ.woff2 failed, reason: Client network socket disconnected before secure TLS connection was established
+
+Retrying 3/3...
+request to https://fonts.gstatic.com/s/ibmplexmono/v20/-F63fjptAgt5VM-kVkqdyU8n1isq131nj-otFQ.woff2 failed, reason: Client network socket disconnected before secure TLS connection was established
+
+Retrying 3/3...
+request to https://fonts.gstatic.com/s/ibmplexmono/v20/-F6qfjptAgt5VM-kVkqdyU8n3twJwlRFgsAXHNlYzg.woff2 failed, reason: Client network socket disconnected before secure TLS connection was established
+
+Retrying 3/3...
+request to https://fonts.gstatic.com/s/ibmplexmono/v20/-F63fjptAgt5VM-kVkqdyU8n1iIq131nj-otFQ.woff2 failed, reason: Client network socket disconnected before secure TLS connection was established
+
+Retrying 3/3...
+request to https://fonts.gstatic.com/s/ibmplexmono/v20/-F63fjptAgt5VM-kVkqdyU8n1i8q131nj-o.woff2 failed, reason: Client network socket disconnected before secure TLS connection was established
+
+Retrying 3/3...
+request to https://fonts.gstatic.com/s/ibmplexmono/v20/-F6qfjptAgt5VM-kVkqdyU8n3twJwl9FgsAXHNlYzg.woff2 failed, reason: Client network socket disconnected before secure TLS connection was established
+
+Retrying 3/3...
+request to https://fonts.gstatic.com/s/ibmplexmono/v20/-F63fjptAgt5VM-kVkqdyU8n1iAq131nj-otFQ.woff2 failed, reason: Client network socket disconnected before secure TLS connection was established
+
+Retrying 3/3...
+request to https://fonts.gstatic.com/s/ibmplexmono/v20/-F6qfjptAgt5VM-kVkqdyU8n3twJwl1FgsAXHNlYzg.woff2 failed, reason: Client network socket disconnected before secure TLS connection was established
+
+Retrying 3/3...
+request to https://fonts.gstatic.com/s/ibmplexmono/v20/-F6qfjptAgt5VM-kVkqdyU8n3twJwl5FgsAXHNlYzg.woff2 failed, reason: Client network socket disconnected before secure TLS connection was established
+
+Retrying 3/3...
+request to https://fonts.gstatic.com/s/ibmplexmono/v20/-F6qfjptAgt5VM-kVkqdyU8n3twJwlBFgsAXHNk.woff2 failed, reason: Client network socket disconnected before secure TLS connection was established
+
+Retrying 3/3...
+request to https://fonts.gstatic.com/s/sourceserif4/v14/vEFy2_tTDB4M7-auWDN0ahZJW3IX2ih5nk3AucvUHf6OAVIJmeUDygwjihdqnh9dDs4DrjTMX0gz.woff2 failed, reason: Client network socket disconnected before secure TLS connection was established
+
+Retrying 2/3...
+request to https://fonts.gstatic.com/s/sourceserif4/v14/vEFy2_tTDB4M7-auWDN0ahZJW3IX2ih5nk3AucvUHf6OAVIJmeUDygwjihdqnhZdDs4DrjTMX0gz.woff2 failed, reason: Client network socket disconnected before secure TLS connection was established
+
+Retrying 2/3...
+FetchError: request to https://fonts.gstatic.com/s/ibmplexmono/v20/-F63fjptAgt5VM-kVkqdyU8n1iIq131nj-otFQ.woff2 failed, reason: socket hang up
+    at ClientRequest.<anonymous> (/root/forgotten-mistory/node_modules/[4mnext[24m/dist/compiled/node-fetch/index.js:1:66160)
+[90m    at ClientRequest.emit (node:events:519:28)[39m
+[90m    at emitErrorEvent (node:_http_client:108:11)[39m
+[90m    at TLSSocket.socketOnEnd (node:_http_client:599:5)[39m
+[90m    at TLSSocket.emit (node:events:531:35)[39m
+[90m    at endReadableNT (node:internal/streams/readable:1698:12)[39m
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)[39m {
+  type: [32m'system'[39m,
+  errno: [32m'ECONNRESET'[39m,
+  code: [32m'ECONNRESET'[39m
+}
+FetchError: request to https://fonts.gstatic.com/s/ibmplexmono/v20/-F6qfjptAgt5VM-kVkqdyU8n3twJwlRFgsAXHNlYzg.woff2 failed, reason: Client network socket disconnected before secure TLS connection was established
+    at ClientRequest.<anonymous> (/root/forgotten-mistory/node_modules/[4mnext[24m/dist/compiled/node-fetch/index.js:1:66160)
+[90m    at ClientRequest.emit (node:events:519:28)[39m
+[90m    at emitErrorEvent (node:_http_client:108:11)[39m
+[90m    at TLSSocket.socketErrorListener (node:_http_client:575:5)[39m
+[90m    at TLSSocket.emit (node:events:519:28)[39m
+[90m    at emitErrorNT (node:internal/streams/destroy:170:8)[39m
+[90m    at emitErrorCloseNT (node:internal/streams/destroy:129:3)[39m
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)[39m {
+  type: [32m'system'[39m,
+  errno: [32m'ECONNRESET'[39m,
+  code: [32m'ECONNRESET'[39m
+}
+FetchError: request to https://fonts.gstatic.com/s/ibmplexmono/v20/-F6qfjptAgt5VM-kVkqdyU8n3twJwl1FgsAXHNlYzg.woff2 failed, reason: Client network socket disconnected before secure TLS connection was established
+    at ClientRequest.<anonymous> (/root/forgotten-mistory/node_modules/[4mnext[24m/dist/compiled/node-fetch/index.js:1:66160)
+[90m    at ClientRequest.emit (node:events:519:28)[39m
+[90m    at emitErrorEvent (node:_http_client:108:11)[39m
+[90m    at TLSSocket.socketErrorListener (node:_http_client:575:5)[39m
+[90m    at TLSSocket.emit (node:events:519:28)[39m
+[90m    at emitErrorNT (node:internal/streams/destroy:170:8)[39m
+[90m    at emitErrorCloseNT (node:internal/streams/destroy:129:3)[39m
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)[39m {
+  type: [32m'system'[39m,
+  errno: [32m'ECONNRESET'[39m,
+  code: [32m'ECONNRESET'[39m
+}
+FetchError: request to https://fonts.gstatic.com/s/ibmplexmono/v20/-F6qfjptAgt5VM-kVkqdyU8n3twJwl5FgsAXHNlYzg.woff2 failed, reason: Client network socket disconnected before secure TLS connection was established
+    at ClientRequest.<anonymous> (/root/forgotten-mistory/node_modules/[4mnext[24m/dist/compiled/node-fetch/index.js:1:66160)
+[90m    at ClientRequest.emit (node:events:519:28)[39m
+[90m    at emitErrorEvent (node:_http_client:108:11)[39m
+[90m    at TLSSocket.socketErrorListener (node:_http_client:575:5)[39m
+[90m    at TLSSocket.emit (node:events:519:28)[39m
+[90m    at emitErrorNT (node:internal/streams/destroy:170:8)[39m
+[90m    at emitErrorCloseNT (node:internal/streams/destroy:129:3)[39m
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)[39m {
+  type: [32m'system'[39m,
+  errno: [32m'ECONNRESET'[39m,
+  code: [32m'ECONNRESET'[39m
+}

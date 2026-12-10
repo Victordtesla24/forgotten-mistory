@@ -117,28 +117,25 @@
     z-index: 0;
     pointer-events: none;
     background-image:
-        /* The lit surface of the top stratum: bright where the key lands on
-           the left, gone by the readout column on the right. */
+        /* Volumetric key in the empty header band — not a muddy stripe field. */
         linear-gradient(
             90deg,
-            rgb(246 246 246 / 0.38),
-            rgb(246 246 246 / 0.3) 50%,
-            rgb(246 246 246 / 0.05) 88%,
-            transparent
+            rgb(246 246 246 / 0.42),
+            rgb(246 246 246 / 0.22) 46%,
+            transparent 86%
         ),
-        /* The key itself, wide and soft. */
-        radial-gradient(58% 74% at 12% 46%, rgb(246 246 246 / 0.075), transparent 76%),
-        /* The sediment. Held at the ink's own weight — this is the part the
-           dates and the axis sit on. */
+        radial-gradient(64% 80% at 18% 42%, rgb(246 246 246 / 0.16), transparent 72%),
+        radial-gradient(90% 28% at 42% 58%, rgb(246 246 246 / 0.06), transparent 70%),
+        /* Sparse strata, not a 22px hatch that reads as scanlines. */
         repeating-linear-gradient(
             180deg,
-            transparent 0 22px,
-            rgb(246 246 246 / 0.05) 22px 29px,
-            transparent 29px 38px
+            transparent 0 52px,
+            rgb(246 246 246 / 0.035) 52px 56px,
+            transparent 56px 96px
         );
-    background-size: 100% 6%, 100% 100%, 100% 100%;
-    background-position: 0 4%, 0 0, 0 0;
-    background-repeat: no-repeat, no-repeat, repeat;
+    background-size: 100% 7%, 100% 100%, 100% 100%, 100% 100%;
+    background-position: 0 3%, 0 0, 0 0, 0 0;
+    background-repeat: no-repeat, no-repeat, no-repeat, repeat;
 }
 
 /* The foot of the slot, over the canvas. `.openNote` (`--mist-400`) and the
@@ -290,7 +287,8 @@
     background: rgb(10 10 10 / 0.88);
     padding-inline: 0.28rem;
     margin-inline: -0.28rem;
-    border-radius: 2px;
+    border-radius: 0;
+    box-shadow: 0 0 18px 12px rgb(10 10 10 / 0.88);
     box-decoration-break: clone;
     transition: color var(--motion-fast) var(--motion-ease-standard);
     text-wrap: balance;
@@ -364,29 +362,32 @@
     content: "";
     position: absolute;
     inset: 0;
-    border-radius: 2px;
-    /* --mist-400 at 0.85 samples ≈ 6.4:1 against the plot ground; the old
-       22 % white was 1.89:1, under the 3:1 floor WCAG 1.4.11 sets for a
-       graphic that carries information (council R-c1, C4a). */
-    background: var(--mist-400);
-    /* Council R-c8, C-03: 0.72 rather than 0.85. #909090 at 0.72 composites to
-       #6D6D6D on the plot's #131313 ground — 3.39:1, clear of the 3:1 floor
-       WCAG 1.4.11 sets for a graphic that carries information — and leaves the
-       hover/active white a step of its own to make. */
-    opacity: 0.72;
+    border-radius: 999px;
+    background: linear-gradient(
+        90deg,
+        rgb(246 246 246 / 0.55) 0%,
+        var(--white) 72%
+    );
+    box-shadow:
+        0 0 22px rgb(246 246 246 / 0.42),
+        0 0 48px rgb(246 246 246 / 0.16),
+        0 0 2px rgb(246 246 246 / 0.7);
+    opacity: 0.86;
     /* The bar thickens about its own centre line. Animating `height` and `top`
        would ask the browser to lay the row out again on every frame of a hover;
        a scale about the centre is the same picture drawn on the compositor. */
     transform-origin: center;
     transition:
         background var(--motion-fast) var(--motion-ease-standard),
-        transform var(--motion-fast) var(--motion-ease-standard);
+        transform var(--motion-fast) var(--motion-ease-standard),
+        box-shadow var(--motion-fast) var(--motion-ease-standard);
 }
 
 .trackButton[data-active] .trackBar::before,
 .trackButton:hover .trackBar::before {
     background: var(--white);
     opacity: 1;
+    box-shadow: 0 0 36px rgb(246 246 246 / 0.58), 0 0 64px rgb(246 246 246 / 0.2);
     /* 0.55rem → 0.85rem, centre held: 0.85 / 0.55 = 1.5455. */
     transform: scaleY(1.5455);
 }
@@ -397,7 +398,10 @@
    the third row is ANZ so a reorder of the data fails loudly. */
 .trackRow:nth-child(3) .trackBar::before {
     background: var(--white);
-    opacity: 0.9;
+    opacity: 1;
+    box-shadow:
+        0 0 28px rgb(246 246 246 / 0.5),
+        0 0 72px rgb(246 246 246 / 0.18);
 }
 
 /* The duration readout. A sibling of the bar, not a child: `left` is written
@@ -425,7 +429,8 @@
        bar's readout over that edge. The plate is the label's own box exactly,
        which is all the contrast sampler reads anyway. */
     background: rgb(10 10 10 / 0.88);
-    border-radius: 2px;
+    border-radius: 0;
+    box-shadow: 0 0 14px 10px rgb(10 10 10 / 0.88);
     white-space: nowrap;
     transition: color var(--motion-fast) var(--motion-ease-standard);
 }

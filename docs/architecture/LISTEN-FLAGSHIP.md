@@ -1,5 +1,7 @@
 # LISTEN-FLAGSHIP — `#listen` becomes a flagship, and stays honest
 
+> **Superseded by `docs/architecture/CINEMATIC-VFX-v1.md` (2026-09-06)** — carried instruments: the G-L1 gold-jaw semantics on LinkedIn + GitHub; the G-C1 single-mailto contract (two different mailto promises = FAIL); the "labelled as synthetic" requirement on the introduction; nothing plays by default / no audio autoplay. Flagship-field assertions in `tests/overhaul/listen-flagship.spec.ts` are superseded by v1 T-09 + T-17 on the resting plane, replaced in slice `w3-s12`.
+
 **Task:** `t_g2_l1` · **Gap:** `G-L1` (P0 flagship) + `G-C1`/R4 (P1 client CTA) ·
 **Review:** `artifacts/adversarial/ADV-REVIEW-20260905T1451Z.md` §Listen —
 *"Deliberately sparse caliper field — opposite of the §0.3 flagship mandate (**P0**). Dual mailto engage pills; no booking (**P1**)."*

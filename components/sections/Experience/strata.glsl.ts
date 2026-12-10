@@ -133,7 +133,7 @@ export const strataFragmentShader = /* glsl */ `
 
     // Horizon falloff: the field thins toward the top, where the heading sits.
     float fade = smoothstep(1.15, 0.02, uv.y);
-    float luma = bands * fade * 1.30;
+    float luma = bands * fade * 1.88;
 
     // The spans. Each row lifts the sediment under it, but only as far to the
     // right as the bar itself has grown — so the field is measured out with the
@@ -147,9 +147,18 @@ export const strataFragmentShader = /* glsl */ `
       float inside = step(span.x, uv.x) * step(uv.x, span.x + span.y * uProgress);
       float band = 1.0 - smoothstep(0.0, ROW_HALF, abs(uv.y - span.z));
       float hovered = max(0.0, 1.0 - abs(float(i) - uHover));
-      sediment += live * inside * band * (0.42 + 0.24 * hovered);
+      sediment += live * inside * band * (0.62 + 0.38 * hovered);
     }
     luma += sediment;
+
+    float dust = 0.0;
+    {
+      vec2 dp = uv * vec2(28.0, 16.0) + vec2(uTime * 0.04, 0.0);
+      vec2 di = floor(dp);
+      vec2 df = fract(dp) - 0.5;
+      dust = exp(-dot(df, df) * 55.0) * step(0.978, hash(di)) * 0.35;
+    }
+    luma += dust * fade;
 
     // Dissolve at all four edges. Without this the canvas rectangle itself is
     // visible as a faintly lighter box against the page — the scene has to end

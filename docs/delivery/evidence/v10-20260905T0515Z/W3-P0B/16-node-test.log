@@ -1,0 +1,158 @@
+TAP version 13
+# (node:476841) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///root/forgotten-mistory/.claude/worktrees/w3-p0b/lib/minivicPlacement.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /root/forgotten-mistory/.claude/worktrees/w3-p0b/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: MV-PLACE-01: the width floor is 360 from 1280 up and the dialog floor below it
+ok 1 - MV-PLACE-01: the width floor is 360 from 1280 up and the dialog floor below it
+  ---
+  duration_ms: 95.345954
+  type: 'test'
+  ...
+# Subtest: MV-PLACE-02 @1440x900: the placed panel reaches the width floor
+ok 2 - MV-PLACE-02 @1440x900: the placed panel reaches the width floor
+  ---
+  duration_ms: 0.524754
+  type: 'test'
+  ...
+# Subtest: MV-PLACE-03 @1440x900: and still clears the hero name
+ok 3 - MV-PLACE-03 @1440x900: and still clears the hero name
+  ---
+  duration_ms: 0.229772
+  type: 'test'
+  ...
+# Subtest: MV-PLACE-04 @1440x900: and stays inside the viewport's gutters
+ok 4 - MV-PLACE-04 @1440x900: and stays inside the viewport's gutters
+  ---
+  duration_ms: 0.198782
+  type: 'test'
+  ...
+# Subtest: MV-PLACE-02 @1366x768: the placed panel reaches the width floor
+ok 5 - MV-PLACE-02 @1366x768: the placed panel reaches the width floor
+  ---
+  duration_ms: 0.193741
+  type: 'test'
+  ...
+# Subtest: MV-PLACE-03 @1366x768: and still clears the hero name
+ok 6 - MV-PLACE-03 @1366x768: and still clears the hero name
+  ---
+  duration_ms: 0.128501
+  type: 'test'
+  ...
+# Subtest: MV-PLACE-04 @1366x768: and stays inside the viewport's gutters
+ok 7 - MV-PLACE-04 @1366x768: and stays inside the viewport's gutters
+  ---
+  duration_ms: 0.194792
+  type: 'test'
+  ...
+# Subtest: MV-PLACE-02 @1280x800: the placed panel reaches the width floor
+ok 8 - MV-PLACE-02 @1280x800: the placed panel reaches the width floor
+  ---
+  duration_ms: 0.12016
+  type: 'test'
+  ...
+# Subtest: MV-PLACE-03 @1280x800: and still clears the hero name
+ok 9 - MV-PLACE-03 @1280x800: and still clears the hero name
+  ---
+  duration_ms: 0.278341
+  type: 'test'
+  ...
+# Subtest: MV-PLACE-04 @1280x800: and stays inside the viewport's gutters
+ok 10 - MV-PLACE-04 @1280x800: and stays inside the viewport's gutters
+  ---
+  duration_ms: 197.20795
+  type: 'test'
+  ...
+# Subtest: MV-PLACE-02 @834x1194: the placed panel reaches the width floor
+ok 11 - MV-PLACE-02 @834x1194: the placed panel reaches the width floor
+  ---
+  duration_ms: 296.604733
+  type: 'test'
+  ...
+# Subtest: MV-PLACE-03 @834x1194: and still clears the hero name
+ok 12 - MV-PLACE-03 @834x1194: and still clears the hero name
+  ---
+  duration_ms: 0.116251
+  type: 'test'
+  ...
+# Subtest: MV-PLACE-04 @834x1194: and stays inside the viewport's gutters
+ok 13 - MV-PLACE-04 @834x1194: and stays inside the viewport's gutters
+  ---
+  duration_ms: 0.098912
+  type: 'test'
+  ...
+# Subtest: MV-PLACE-02 @390x844: the placed panel reaches the width floor
+ok 14 - MV-PLACE-02 @390x844: the placed panel reaches the width floor
+  ---
+  duration_ms: 0.05719
+  type: 'test'
+  ...
+# Subtest: MV-PLACE-03 @390x844: and still clears the hero name
+ok 15 - MV-PLACE-03 @390x844: and still clears the hero name
+  ---
+  duration_ms: 0.04445
+  type: 'test'
+  ...
+# Subtest: MV-PLACE-04 @390x844: and stays inside the viewport's gutters
+ok 16 - MV-PLACE-04 @390x844: and stays inside the viewport's gutters
+  ---
+  duration_ms: 0.113482
+  type: 'test'
+  ...
+# Subtest: MV-PLACE-05: a wider floor is honoured on a viewport that just got wider
+ok 17 - MV-PLACE-05: a wider floor is honoured on a viewport that just got wider
+  ---
+  duration_ms: 0.945257
+  type: 'test'
+  ...
+# Subtest: MV-PLACE-06: at 1440 the panel lifts above the name rather than standing beside it at 346px
+ok 18 - MV-PLACE-06: at 1440 the panel lifts above the name rather than standing beside it at 346px
+  ---
+  duration_ms: 0.118711
+  type: 'test'
+  ...
+# Subtest: MV-PLACE-07: where nothing reaches the floor the roomiest placement is still taken
+ok 19 - MV-PLACE-07: where nothing reaches the floor the roomiest placement is still taken
+  ---
+  duration_ms: 0.110631
+  type: 'test'
+  ...
+# Subtest: MV-PLACE-08: a lifted placement writes its bottom offset with its height cap
+ok 20 - MV-PLACE-08: a lifted placement writes its bottom offset with its height cap
+  ---
+  duration_ms: 0.122511
+  type: 'test'
+  ...
+# Subtest: MV-PLACE-09: every placement names all four properties, so no residue survives
+ok 21 - MV-PLACE-09: every placement names all four properties, so no residue survives
+  ---
+  duration_ms: 0.144462
+  type: 'test'
+  ...
+# Subtest: MV-PLACE-10: the natural placement removes every property rather than leaving one
+ok 22 - MV-PLACE-10: the natural placement removes every property rather than leaving one
+  ---
+  duration_ms: 0.07563
+  type: 'test'
+  ...
+# Subtest: MV-PLACE-11: a lifted box read as a natural one is recognisable as the placement it is
+ok 23 - MV-PLACE-11: a lifted box read as a natural one is recognisable as the placement it is
+  ---
+  duration_ms: 0.727235
+  type: 'test'
+  ...
+# Subtest: MV-PLACE-12: the natural placement predicts the natural box
+ok 24 - MV-PLACE-12: the natural placement predicts the natural box
+  ---
+  duration_ms: 0.125011
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 28299.620421

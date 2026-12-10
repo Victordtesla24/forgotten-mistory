@@ -1,0 +1,287 @@
+{
+  "task_id": "t_w3_rev10",
+  "reviewer": "rev-w3-10 (independent, effort max, fresh session)",
+  "sha": "6d3310b7",
+  "sha_note": "live rolled to d25fa29e at 07:31:19Z mid-review; 01-sweep began on 6d3310b7, 02-gl-rm-vitals ran on d25fa29e. Every structural verdict measured identical on both builds.",
+  "live_url": "https://forgotten-mistory.web.app",
+  "measured_at": "2026-09-06T07:22Z-07:47Z",
+  "viewports": [
+    "1440x900",
+    "834x1194",
+    "390x844"
+  ],
+  "interim_b": {
+    "TC-IF-11": {
+      "verdict": "PASS",
+      "threshold": "0 canvas, 0 [data-scene], 0 [data-plane] in #experience/#skills/#vitrine/#listen; only minivic-viseme allowed page-wide",
+      "measured": "0/0/0 in all four sections at 1440/834/390; page-wide 0 canvas and 0 [data-scene]; 0 under ?gl=force at 1440 and 390; 0 on the warm SW load",
+      "evidence": "01-sweep.json .viewports[*].if11, 02-gl-rm-vitals.json .glForce_*, .swSecondLoad.second.sections"
+    },
+    "TC-IF-12": {
+      "verdict": "PASS",
+      "threshold": "eight role rows drawn to scale within 2 % of their months",
+      "measured": "8 trackRows; bar/track fraction scored against app/data/portfolio/experience.ts SPANS (axis 2010 -> NOW 2026.667 = 16.667 yr): max drift 0.04 pp (1440), 0.11 pp (834), 0.30 pp (390); heading + derivation 'MAY 2010 -> SEPTEMBER 2026' + lede all print; axis ticks 2010/2015/2020/2025/now",
+      "note": "worst per-bar relative error 7.4 % (8-month bar at 390: 3.70 % vs 4.00 % of a ~300 px track = ~1 px) is the 390 px rounding floor, not a scaling error",
+      "evidence": "01-sweep.json .viewports[*].if12.scale"
+    },
+    "TC-IF-12b": {
+      "verdict": "PASS",
+      "threshold": "three stated figures + five open brackets in #experience",
+      "measured": "[data-state] counts self-reported=3, open=5 at all three widths",
+      "evidence": "01-sweep.json .viewports[*].if12.states"
+    },
+    "TC-IF-13": {
+      "verdict": "PASS",
+      "threshold": "the calibration card reads tested/untested with no bar and no canvas",
+      "measured": "#skills prints 4358 chars (1440) / 4305 (390); h2 'Calibration card' visible; 'tested' and 'not tested' both present; 0 canvas, 0 scene, 0 [role=progressbar]/meter/progress, 0 bar-like class names",
+      "evidence": "01-sweep.json .viewports[*].if13"
+    },
+    "TC-IF-14": {
+      "verdict": "PASS",
+      "threshold": "six repository cards with limits + source, rail reachable by keyboard",
+      "measured": "real Tab walk (120 presses): #vitrine yields 16 focusables, all visible - 6 cards numbered 01..06, 6 Source links to github.com/Victordtesla24/<repo>, 3 live-site links, 1 agenda action; 0 canvas, 0 scene, 0 svg[role=img], 0 img",
+      "evidence": "01-sweep.json .viewports[*].tabOrder.vitrine, .if14"
+    },
+    "TC-IF-15": {
+      "verdict": "FAIL",
+      "threshold": "four routes + the synthetic-introduction label + the agenda action, 0 canvas",
+      "measured": "routes PASS (mailto + tel + linkedin + github = 4, all visible and Tab-reachable at 1440 and 390); agenda action present; 0 canvas, 0 audio/video. THE LABEL CLAUSE FAILS: #listen contains 0 occurrences of 'greeting', 'introduction' or 'synthetic'; 'greeting' appears 0 times in the whole live document; the only survivor is text[data-reading] '26.28 s' inside svg.Listen_caliper[aria-hidden=true] - a measurement of an artefact that is no longer on the page VISUAL CONFIRMATION (listen-1440x900.png): the reading sits on a bare rule between four GOLD caliper jaws with no caption, no label and no play control - and gold on this site means 'this figure has a source' (CLAUDE.md prime directive 4), so a gold-marked measurement of an artefact that is not on the page also grades a claim above its evidence (prime directive 3).",
+      "evidence": "01-sweep.json .viewports[*].if15; live HTML fragment quoted in 08-adversarial-review.md section 2; app/data/portfolio/listen.ts (no greeting in the copy)"
+    },
+    "TC-IF-16": {
+      "verdict": "PASS",
+      "threshold": "ground relative luminance <= 0.03 at nine points a section",
+      "measured": "1440 and 834: max 0.00304 at all 36 points (rgb(10,10,10)). 390: 0.00304 for #experience/#skills/#vitrine and 6 of 9 #listen points; the other 3 land on one element, a.Listen_engage - the white CTA pill rgb(246,246,246), luma 0.92158 - a control's own fill, not section ground",
+      "evidence": "01-sweep.json .viewports[*].if16"
+    },
+    "TC-IF-17": {
+      "verdict": "PASS",
+      "threshold": "every visible text node in the four sections >= 4.5:1",
+      "measured": "344 text-bearing elements (1440/834), 336 (390); min 4.70:1; 0 failures. Worst run span.Skills_legendLabel 'measured in production' rgb(125,125,125) on rgb(14,14,14). Background computed by walking ancestors INCLUDING the element's own background",
+      "evidence": "01-sweep.json .viewports[*].if17"
+    },
+    "TC-IF-18": {
+      "verdict": "PASS",
+      "threshold": "?gl=force raises nothing and mounts no section canvas",
+      "measured": "1440 and 390 on a full scroll: 0 pageerrors, 0 console errors, 0 canvases page-wide; all four sections print their full text (3329/4358/2547/329 chars)",
+      "evidence": "02-gl-rm-vitals.json .glForce_1440x900, .glForce_390x844, glforce-1440.png"
+    },
+    "TC-IF-19": {
+      "verdict": "PASS",
+      "threshold": "the reduced-motion path prints the same four sections",
+      "measured": "reducedMotion reduce vs no-preference at 1440 on a full scroll: identical heading, identical row count and identical innerText length in all four sections (delta 0 chars), 0 canvases on both paths, 0 pageerrors on both",
+      "evidence": "02-gl-rm-vitals.json .reducedMotionDiff, rm-reduce-*.png / rm-no-preference-*.png"
+    },
+    "TC-IF-20": {
+      "verdict": "PASS on chroma; NOT MEASURED on 'never a fill'",
+      "threshold": "nothing chromatic in the four sections but the gold claim, and gold is never a fill",
+      "measured": "710 elements x 10 colour properties + gradient stops per viewport: 0 chromatic declarations outside the gold family at 1440/834/390. Gold is rgb(232,213,163) on Experience_trackCompany; the raw 139 property hits are inflated by CSS inheritance (border*Color/outlineColor/textDecorationColor default to color on the same node). 14 hits are backgroundColor and were NOT resolved into painted fill vs hairline mark before the window closed",
+      "evidence": "01-sweep.json .viewports[*].if20"
+    },
+    "TC-IF-21": {
+      "verdict": "NOT MEASURED",
+      "threshold": "the MiniVic launcher is mounted, visible and hit-sized",
+      "reason": "my selector resolved to the off-screen button.skip-link.minivic-skip (rect y = -46), not the dock launcher, so I hold no honest runtime reading of the dock at 390. The live static HTML still carries style='opacity:0;pointer-events:none' on div.minivic-dock, which is consistent with rev9's still-open G-MV1, but an SSR attribute is not a runtime measurement and I will not grade one as the other",
+      "evidence": "01-sweep.json .viewports[*].if21; live HTML fragment in 08-adversarial-review.md section 5"
+    }
+  },
+  "owner_question_page": {
+    "verdict": "FAIL",
+    "question": "does every section read as a disciplined frame - zero orphaned boxes, zero hidden text, zero decorative remnants?",
+    "threshold": "0 empty containers > 48 px with no visible child; 0 text nodes < 4.5:1; CLS < 0.05; 0 decorative remnants of the removed fields, per section at 1440/834/390",
+    "measured": {
+      "#experience": "PASS - 0 orphaned boxes, 0 text under 4.5:1, ground 0.00304 at 9/9 points, 0 chroma, 8 bars to scale, 3 figures + 5 open brackets",
+      "#skills": "PASS - 0 orphaned boxes, 0 bars/meters/progressbars, min contrast 4.70, ground 0.00304 at 9/9",
+      "#vitrine": "PASS - 6 cards, 16 visible focusables, 0 drawings, 0 images, 0 canvas, ground 0.00304 at 9/9",
+      "#listen": "FAIL - one decorative remnant: text[data-reading] '26.28 s' inside svg.Listen_caliper[aria-hidden=true], a caliper closing on a measurement whose subject is gone (0 audio, 0 video, 0 canvas in the section; 'greeting' 0 times page-wide; 'introduction'/'synthetic' 0 times in #listen; listen.ts copy names no greeting). Sighted readers see a number with no referent; assistive tech sees nothing at all Visually confirmed at 1440 (listen-1440x900.png): a bare rule, four gold jaws, '26.28 s', nothing else."
+    },
+    "whole_page": "CLS 0.0000 with 0 layout-shift entries at 1440 and 390; 0 pageerrors on a full scroll at three widths, under ?gl=force and on both motion paths; 0 chromatic declarations in 7100 property reads; min text contrast 4.70:1 over 344 nodes",
+    "fix": "print the introduction the reading measures, or remove the caliper with the field it belonged to - either is one <= 30-min slice"
+  },
+  "vitals": {
+    "LCP": {
+      "verdict": "FAIL as measured - host-caveated, do not close on this evidence alone",
+      "threshold": "< 2.5 s",
+      "method": "PerformanceObserver({type:'largest-contentful-paint', buffered:true}) registered through context.addInitScript BEFORE navigation, plus a first-viewport largest-painted-block fallback; rev9's empty timeline was an instrument fault, not an absent LCP",
+      "measured": {
+        "1440x900": {
+          "candidate": "IMG /assets/my_avatar.avif",
+          "renderTimeMs": 10200,
+          "imageLoadTimeMs": 1588,
+          "sizePx2": 167619,
+          "fcpMs": 10200,
+          "ttfbMs": 99,
+          "loadEventEndMs": 6311
+        },
+        "390x844": {
+          "candidate": "IMG /assets/my_avatar.avif",
+          "renderTimeMs": 3504,
+          "imageLoadTimeMs": 1891,
+          "sizePx2": 65273,
+          "fcpMs": 3504,
+          "ttfbMs": 187,
+          "loadEventEndMs": 2486
+        }
+      },
+      "caveat": "on both runs first-paint == first-contentful-paint == LCP to the millisecond, so the figure is the page's FIRST PAINT, not a late image - the avatar had finished loading at 1.6 s / 1.9 s. The VPS carried load ~20 on 4 cores with two analyst-programmer lanes building. Re-measure on an unloaded runner before spending a slice on it",
+      "evidence": "02-gl-rm-vitals.json .vitals_1440x900, .vitals_390x844"
+    },
+    "CLS": {
+      "verdict": "PASS",
+      "threshold": "< 0.05",
+      "measured": "0.0000 at 1440x900 and 390x844; 0 layout-shift entries in either run",
+      "evidence": "02-gl-rm-vitals.json .vitals_*.cls / .shifts"
+    },
+    "weight": {
+      "verdict": "PASS",
+      "threshold": "no asset over 500 kB",
+      "measured": "largest resource my_avatar.webp 50 kB; total transfer 408 kB",
+      "evidence": "02-gl-rm-vitals.json .vitals_*.largestResource"
+    }
+  },
+  "sw": {
+    "verdict": "PASS",
+    "threshold": "a returning visitor on a warm profile is served the current build, not an older cached shell",
+    "measured": "persistent profile: first visit build-commit d25fa29e, 1 registration, cache key 'fm-static-d25fa29e' (build-stamped); second navigation HTTP 200, fromServiceWorker=false (network-first), SW controlling, build-commit d25fa29e - same build - and 0 canvases / 0 [data-scene] in all four sections on the warm load, so the removal is what the returning visitor sees",
+    "evidence": "02-gl-rm-vitals.json .swSecondLoad, sw-second-load-1440.png"
+  },
+  "regressions": [
+    {
+      "id": "TC-IF-01..09",
+      "what": "the hero/About interim frame from slice 0a",
+      "on_83590944": "PASS x9",
+      "on_6d3310b7": "HOLDS",
+      "measured": "0 canvases and 0 [data-scene] page-wide covers #hero/#about too; 0 chromatic declarations; 0 pageerrors at three widths",
+      "evidence": "01-sweep.json .viewports[*].if11.__pageScenes / __pageCanvases"
+    },
+    {
+      "id": "TC-IF-10 / G-MV1 @390",
+      "what": "'Ask Mini Vic' visible and clickable below 834 px",
+      "on_83590944": "FAIL",
+      "on_6d3310b7": "NOT MEASURED",
+      "measured": "selector fault - my probe resolved the off-screen skip-link, not the dock. Live static HTML still carries opacity:0;pointer-events:none on div.minivic-dock, consistent with still-open. Expected to stay open until t_w3_p0c",
+      "evidence": "01-sweep.json .viewports[*].if21"
+    },
+    {
+      "id": "F-1",
+      "what": "a real tap on 'Download CV' at 390 reaches the CV",
+      "on_83590944": "PASS",
+      "on_6d3310b7": "NOT MEASURED",
+      "measured": "out of this window's scope",
+      "evidence": null
+    },
+    {
+      "id": "F-2",
+      "what": "the MiniVic dock past the hero at 390 is invisible but clickable",
+      "on_83590944": "FAIL, open",
+      "on_6d3310b7": "NOT MEASURED",
+      "measured": "out of this window's scope",
+      "evidence": null
+    },
+    {
+      "id": "OCCLUDE-02",
+      "what": "the closed launcher must not brighten the ground",
+      "on_83590944": "PASS",
+      "on_6d3310b7": "PASS",
+      "measured": "ground 0.00304 at every sampled point in all four tail sections at 1440/834; the only bright sample at 390 is the CTA pill itself",
+      "evidence": "01-sweep.json .viewports[*].if16"
+    },
+    {
+      "id": "chroma / monochrome",
+      "what": "nothing chromatic outside the gold claim",
+      "on_83590944": "PASS",
+      "on_6d3310b7": "PASS",
+      "measured": "0 chromatic declarations in 7100 property reads across the four sections at three widths",
+      "evidence": "01-sweep.json .viewports[*].if20"
+    },
+    {
+      "id": "pageerrors",
+      "what": "0 uncaught page errors",
+      "on_83590944": "PASS",
+      "on_6d3310b7": "PASS",
+      "measured": "0 on a full scroll at 1440/834/390, 0 under ?gl=force at 1440 and 390, 0 on both motion paths",
+      "evidence": "01-sweep.json .allErrors, 02-gl-rm-vitals.json .glForce_*.pageErrorCount"
+    },
+    {
+      "id": "CLS",
+      "what": "< 0.05",
+      "on_83590944": "PASS 0.0000",
+      "on_6d3310b7": "PASS 0.0000",
+      "measured": "0 layout-shift entries at 1440 and 390",
+      "evidence": "02-gl-rm-vitals.json .vitals_*"
+    },
+    {
+      "id": "LCP",
+      "what": "< 2.5 s",
+      "on_83590944": "NOT MEASURED (empty timeline)",
+      "on_6d3310b7": "MEASURED, FAIL as measured",
+      "measured": "10 200 ms at 1440 and 3 504 ms at 390, candidate IMG my_avatar.avif; method improved (addInitScript observer); host-caveated - see vitals.LCP",
+      "evidence": "02-gl-rm-vitals.json .vitals_*.lcpFromObserver"
+    },
+    {
+      "id": "SW second load",
+      "what": "the current build is served warm",
+      "on_83590944": "PASS",
+      "on_6d3310b7": "PASS (on d25fa29e)",
+      "measured": "build-stamped cache, network-first, same build on both visits, 0 scenes on the warm load",
+      "evidence": "02-gl-rm-vitals.json .swSecondLoad"
+    },
+    {
+      "id": "F-3 (NEW)",
+      "what": "#listen prints '26.28 s' for an introduction that no longer exists on the page (and grades it gold, the sourced-claim mark)",
+      "on_83590944": "not in scope (slice 0a was hero/About)",
+      "on_6d3310b7": "FAIL - new P1 row",
+      "measured": "text[data-reading] inside svg.Listen_caliper[aria-hidden=true]; #listen has 0 audio, 0 video, 0 canvas; 'greeting' 0 occurrences page-wide; 'introduction'/'synthetic' 0 occurrences in #listen; listen.ts names no greeting. Falsifies TC-IF-15's label clause and is the one decorative remnant of the removal Visual: listen-1440x900.png - gold jaws around the reading, no caption, no play control; gold is the sourced-claim mark, so this is also a prime-directive-3 claim-grading defect, not only a leftover box.",
+      "evidence": "08-adversarial-review.md section 2; 01-sweep.json .viewports[*].if15"
+    },
+    {
+      "id": "F-4 (NEW)",
+      "what": "gold used as background-color inside the four sections",
+      "on_83590944": "not measured",
+      "on_6d3310b7": "NOT MEASURED",
+      "measured": "14 gold backgroundColor declarations counted; painted fill vs hairline mark not separated before the window closed",
+      "evidence": "01-sweep.json .viewports[*].if20.goldAsFill"
+    }
+  ],
+  "implementer_claims": [
+    {
+      "claim": "no <Scene> remains in any section; the only scene the page still mounts is minivic-viseme (316a520 body)",
+      "verdict": "CONFIRMED, stronger than claimed",
+      "why": "0 [data-scene] and 0 canvas page-wide at three widths, under ?gl=force, on both motion paths and on the warm SW load"
+    },
+    {
+      "claim": "not one word of app/data/portfolio/*.ts changed",
+      "verdict": "CONFIRMED for the four sections' rendered copy",
+      "why": "heading, derivation, lede, 8 role rows, calibration card, 6 repository cards and the 4 routes all print; #listen text matches listen.ts verbatim"
+    },
+    {
+      "claim": "the eight bars are the durations, to within 2 % (INTERIM-FRAME.md section 6, TC-IF-12)",
+      "verdict": "CONFIRMED",
+      "why": "max drift 0.04/0.11/0.30 pp against the data file's own SPANS, measured independently of the printed label"
+    },
+    {
+      "claim": "the deleted drawings and plates leave nothing behind",
+      "verdict": "CONFIRMED in #vitrine, FALSIFIED in #listen",
+      "why": "#vitrine has 0 svg[role=img], 0 img, 0 canvas; #listen still carries the listen-field's caliper reading (F-3)"
+    },
+    {
+      "claim": "TC-IF-15 replaces scene-listen.spec.ts with 'the four routes, the synthetic-introduction label and the agenda action'",
+      "verdict": "FALSIFIED",
+      "why": "there is no synthetic-introduction label on live; the test passes on a /(\\d+\\.\\d{2})\\s*s\\b/ regex for digits that no longer label anything. Listen.tsx:218 still justifies the mark with 'the section's copy already names the greeting' - the copy does not"
+    },
+    {
+      "claim": "gold is never a fill (TC-IF-20 title)",
+      "verdict": "NOT MEASURED",
+      "why": "14 gold backgroundColor declarations found in the four sections; painted fill vs hairline mark not separated in the window - handed on as F-4, graded neither way"
+    },
+    {
+      "claim": "three roles carry a stated figure",
+      "verdict": "CONFIRMED, with a grading question flagged",
+      "why": "3 data-state='self-reported' + 5 'open'; the gold paints the employer string (graded sourced by checkableRecords), not the self-reported figure - two different nodes, consistent on inspection, flagged so it is deliberately re-checked"
+    }
+  ],
+  "overall": "FAIL",
+  "overall_reason": "The removal itself is real and complete: no canvas, no scene, no plane, no drawing and no field survives in #experience/#skills/#vitrine/#listen at 1440/834/390, under ?gl=force, on either motion path or on a warm service-worker load, and the four sections still print every word, eight bars to scale within 0.30 pp, six cards on a keyboard-reachable rail and four contact routes, over a 0.00304 ground with min text contrast 4.70:1, 0 chroma outside gold, 0 pageerrors and CLS 0.0000. Two rows stop this being a PASS. (1) F-3 / TC-IF-15: #listen prints '26.28 s' for an introduction that exists nowhere on the page - the one decorative remnant of the removal, and exactly what the Owner's question asks about; P1, one slice - and it is graded GOLD, the sourced-claim mark, so it also breaches CLAUDE.md prime directive 3 (never grade a claim higher than its evidence). (2) LCP 10 200 ms at 1440 and 3 504 ms at 390 against < 2.5 s - measured properly for the first time, but first-paint equals LCP and the host was at load ~20, so re-measure on an unloaded runner before acting; do not close it on my numbers and do not ignore it. TC-IF-21/G-MV1 at 390, F-1, F-2 and TC-IF-20's 'never a fill' clause are NOT MEASURED and stay at rev9's verdicts. Per docs/prompt.md section 5 the orchestrator opens a feedback_refactor_loop task for F-3; none of the NOT MEASURED rows may be silent-closed.",
+  "goal_complete": true,
+  "goal_complete_reason": "The reviewer's own gates are green and this review is COMPLETE - do not re-dispatch it. overall=FAIL reports the SUBJECT, not this task."
+}

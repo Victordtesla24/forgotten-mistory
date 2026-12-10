@@ -1,0 +1,9 @@
+# CORS preflight on the direct origin route (no provider touched: OPTIONS returns 204 before the ladder)
+HTTP/2 204 
+access-control-allow-origin: https://forgotten-mistory.web.app
+vary: Origin
+access-control-allow-methods: GET, POST, OPTIONS
+access-control-allow-headers: Content-Type, Accept
+access-control-max-age: 3600
+preflight attempt1 http=204 conn=0.088070 tls=0.207614 ttfb=0.309042 total=0.309118
+preflight attempt2 http=204 conn=0.016499 tls=0.037707 ttfb=0.090078 total=0.090211

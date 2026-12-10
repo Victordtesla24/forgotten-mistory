@@ -1,0 +1,143 @@
+{
+  "label": "06-hosting-cold-spaced",
+  "at": "2026-09-06T06:44:29.625Z",
+  "target": "hosting",
+  "warmPrimed": false,
+  "question": "In one sentence, which certifications does Vikram hold?",
+  "warmUrl": "https://forgotten-mistory.web.app/api/chat?warm=1",
+  "postUrl": "https://forgotten-mistory.web.app/api/chat?route=hosting",
+  "warmStatus": null,
+  "warmMs": null,
+  "status": 200,
+  "contentType": "text/event-stream; charset=utf-8",
+  "headersMs": 1100,
+  "firstChunkMs": 1108,
+  "firstTokenMs": 1108,
+  "lastTokenMs": 1108,
+  "totalMs": 1110,
+  "deltas": 22,
+  "chars": 114,
+  "provider": "openai",
+  "model": "gpt-4.1-mini",
+  "route": "hosting",
+  "max_tokens": 48,
+  "attempts": [
+    {
+      "provider": "openrouter",
+      "outcome": "cooling_down",
+      "ms": 0
+    },
+    {
+      "provider": "deepseek",
+      "outcome": "cooling_down",
+      "ms": 0
+    },
+    {
+      "provider": "zai",
+      "outcome": "cooling_down",
+      "ms": 0
+    },
+    {
+      "provider": "openai",
+      "outcome": "answered",
+      "ms": 865
+    }
+  ],
+  "buffered": true,
+  "answer": "I hold Certified Scrum Master (CSM) certification and am currently pursuing AWS and GCP cloud/data certifications.",
+  "rawFrames": [
+    {
+      "ms": 1108,
+      "payload": "{\"delta\":\"I\"}"
+    },
+    {
+      "ms": 1108,
+      "payload": "{\"delta\":\" hold\"}"
+    },
+    {
+      "ms": 1108,
+      "payload": "{\"delta\":\" Certified\"}"
+    },
+    {
+      "ms": 1108,
+      "payload": "{\"delta\":\" Scrum\"}"
+    },
+    {
+      "ms": 1108,
+      "payload": "{\"delta\":\" Master\"}"
+    },
+    {
+      "ms": 1108,
+      "payload": "{\"delta\":\" (\"}"
+    },
+    {
+      "ms": 1108,
+      "payload": "{\"delta\":\"CS\"}"
+    },
+    {
+      "ms": 1108,
+      "payload": "{\"delta\":\"M\"}"
+    },
+    {
+      "ms": 1108,
+      "payload": "{\"delta\":\")\"}"
+    },
+    {
+      "ms": 1108,
+      "payload": "{\"delta\":\" certification\"}"
+    },
+    {
+      "ms": 1108,
+      "payload": "{\"delta\":\" and\"}"
+    },
+    {
+      "ms": 1108,
+      "payload": "{\"delta\":\" am\"}"
+    },
+    {
+      "ms": 1108,
+      "payload": "{\"delta\":\" currently\"}"
+    },
+    {
+      "ms": 1108,
+      "payload": "{\"delta\":\" pursuing\"}"
+    },
+    {
+      "ms": 1108,
+      "payload": "{\"delta\":\" AWS\"}"
+    },
+    {
+      "ms": 1108,
+      "payload": "{\"delta\":\" and\"}"
+    },
+    {
+      "ms": 1108,
+      "payload": "{\"delta\":\" G\"}"
+    },
+    {
+      "ms": 1108,
+      "payload": "{\"delta\":\"CP\"}"
+    },
+    {
+      "ms": 1108,
+      "payload": "{\"delta\":\" cloud\"}"
+    },
+    {
+      "ms": 1108,
+      "payload": "{\"delta\":\"/data\"}"
+    },
+    {
+      "ms": 1108,
+      "payload": "{\"delta\":\" certifications\"}"
+    },
+    {
+      "ms": 1108,
+      "payload": "{\"delta\":\".\"}"
+    },
+    {
+      "ms": 1108,
+      "payload": "{\"done\":true,\"provider\":\"openai\",\"model\":\"gpt-4.1-mini\",\"route\":\"hosting\",\"max_tokens\":48,\"attempts\":[{\"provider\":\"openrouter\",\"outcome\":\"cooling_down\",\"ms\":0},{\"provider\":\"deepseek\",\"outcome\":\"cooling_down\",\"ms\":0},{\"provider\":\"zai\",\"outcome\":\"cooling_down\",\"ms\":0},{\"provider\":\"openai\",\"outcome\":\"answered\",\"ms\":865}]}"
+    }
+  ],
+  "error": null
+}

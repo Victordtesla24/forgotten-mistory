@@ -1,0 +1,1548 @@
+TAP version 13
+# Subtest: \#about grades gold only where the evidence names a checkable record
+    # Subtest: loads the ten dimensions the page actually renders
+    ok 1 - loads the ten dimensions the page actually renders
+      ---
+      duration_ms: 139.720651
+      type: 'test'
+      ...
+    # Subtest: never marks a role-side dimension sourced — the component already calls it unmeasurable
+    ok 2 - never marks a role-side dimension sourced — the component already calls it unmeasurable
+      ---
+      duration_ms: 361.928656
+      type: 'test'
+      ...
+    # Subtest: keeps the open caliper bound to side==="role", so the invariant above still means something
+    ok 3 - keeps the open caliper bound to side==="role", so the invariant above still means something
+      ---
+      duration_ms: 10.411393
+      type: 'test'
+      ...
+    # Subtest: gives every gold line a record from the allow-list
+    ok 4 - gives every gold line a record from the allow-list
+      ---
+      duration_ms: 20.590212
+      type: 'test'
+      ...
+    # Subtest: lets no gold line rest on a self-reported figure
+    ok 5 - lets no gold line rest on a self-reported figure
+      ---
+      duration_ms: 161.462964
+      type: 'test'
+      ...
+    # Subtest: leaves the grey lines grey for a stated reason, not by accident
+    ok 6 - leaves the grey lines grey for a stated reason, not by accident
+      ---
+      duration_ms: 7.55492
+      type: 'test'
+      ...
+    1..6
+ok 1 - \#about grades gold only where the evidence names a checkable record
+  ---
+  duration_ms: 709.495854
+  type: 'suite'
+  ...
+# Subtest: the deploy pipeline is simple and autonomous
+    # Subtest: is the only workflow that deploys, and there are exactly two workflows
+    ok 1 - is the only workflow that deploys, and there are exactly two workflows
+      ---
+      duration_ms: 3.657379
+      type: 'test'
+      ...
+    # Subtest: runs on every push to main, every ten minutes, and on demand
+    ok 2 - runs on every push to main, every ten minutes, and on demand
+      ---
+      duration_ms: 0.480095
+      type: 'test'
+      ...
+    # Subtest: has one job with no needs on any check
+    ok 3 - has one job with no needs on any check
+      ---
+      duration_ms: 0.333912
+      type: 'test'
+      ...
+    # Subtest: consolidates every remote branch into main before deploying, resolves conflicts itself, and deletes what it merged
+    ok 4 - consolidates every remote branch into main before deploying, resolves conflicts itself, and deletes what it merged
+      ---
+      duration_ms: 0.316692
+      type: 'test'
+      ...
+    # Subtest: deploys with the Firebase service account to the live channel and reads the commit back
+    ok 5 - deploys with the Firebase service account to the live channel and reads the commit back
+      ---
+      duration_ms: 0.308283
+      type: 'test'
+      ...
+    # Subtest: verifies the live commit without piping curl into a parser (curl exit 23 / EPIPE)
+    ok 6 - verifies the live commit without piping curl into a parser (curl exit 23 / EPIPE)
+      ---
+      duration_ms: 0.859057
+      type: 'test'
+      ...
+    # Subtest: can push (contents: write), queues runs and never cancels a deploy in flight
+    ok 7 - can push (contents: write), queues runs and never cancels a deploy in flight
+      ---
+      duration_ms: 0.154442
+      type: 'test'
+      ...
+    # Subtest: never weakens itself
+    ok 8 - never weakens itself
+      ---
+      duration_ms: 0.415853
+      type: 'test'
+      ...
+    1..8
+ok 2 - the deploy pipeline is simple and autonomous
+  ---
+  duration_ms: 8.484067
+  type: 'suite'
+  ...
+# Subtest: checks report and never gate
+    # Subtest: run on every push and carry no deploy step
+    ok 1 - run on every push and carry no deploy step
+      ---
+      duration_ms: 0.998668
+      type: 'test'
+      ...
+    # Subtest: cover types, lint, the static audit, the node contract tests, the Playwright suite and npm audit
+    ok 2 - cover types, lint, the static audit, the node contract tests, the Playwright suite and npm audit
+      ---
+      duration_ms: 0.359844
+      type: 'test'
+      ...
+    # Subtest: installs the Cloud Functions dependencies before the node contract tests run
+    ok 3 - installs the Cloud Functions dependencies before the node contract tests run
+      ---
+      duration_ms: 1.998155
+      type: 'test'
+      ...
+    # Subtest: uploads hidden report directories (upload-artifact v4 skips dot-paths by default)
+    ok 4 - uploads hidden report directories (upload-artifact v4 skips dot-paths by default)
+      ---
+      duration_ms: 0.158462
+      type: 'test'
+      ...
+    1..4
+ok 3 - checks report and never gate
+  ---
+  duration_ms: 3.83704
+  type: 'suite'
+  ...
+# Subtest: the generated static-audit report is a build artifact, not a tracked file
+    # Subtest: is not tracked, so no consolidation ever has to force-resolve it
+    ok 1 - is not tracked, so no consolidation ever has to force-resolve it
+      ---
+      duration_ms: 18.214963
+      type: 'test'
+      ...
+    # Subtest: is ignored, so running the audit never dirties the working tree
+    ok 2 - is ignored, so running the audit never dirties the working tree
+      ---
+      duration_ms: 149.096648
+      type: 'test'
+      ...
+    # Subtest: is still written by the audit, which creates reports/ first (a clean checkout has no such directory)
+    ok 3 - is still written by the audit, which creates reports/ first (a clean checkout has no such directory)
+      ---
+      duration_ms: 2.230678
+      type: 'test'
+      ...
+    # Subtest: is uploaded tolerantly if CI uploads it at all — an untracked artifact can legitimately be absent
+    ok 4 - is uploaded tolerantly if CI uploads it at all — an untracked artifact can legitimately be absent
+      ---
+      duration_ms: 0.475403
+      type: 'test'
+      ...
+    1..4
+ok 4 - the generated static-audit report is a build artifact, not a tracked file
+  ---
+  duration_ms: 170.379036
+  type: 'suite'
+  ...
+# Subtest: the GPU-class scene frame-rate job is optional signal and can never gate a deploy (D7)
+    # Subtest: exists in checks.yml and is unknown to deploy.yml
+    ok 1 - exists in checks.yml and is unknown to deploy.yml
+      ---
+      duration_ms: 0.260152
+      type: 'test'
+      ...
+    # Subtest: is skipped entirely unless the self-hosted runner labels are configured
+    ok 2 - is skipped entirely unless the self-hosted runner labels are configured
+      ---
+      duration_ms: 0.230102
+      type: 'test'
+      ...
+    # Subtest: cannot fail the workflow and cannot sit in the queue indefinitely
+    ok 3 - cannot fail the workflow and cannot sit in the queue indefinitely
+      ---
+      duration_ms: 0.14179
+      type: 'test'
+      ...
+    # Subtest: is in no needs: chain in either workflow
+    ok 4 - is in no needs: chain in either workflow
+      ---
+      duration_ms: 0.281822
+      type: 'test'
+      ...
+    # Subtest: builds the export, serves it on a port it discovers, and runs the harness single-worker
+    ok 5 - builds the export, serves it on a port it discovers, and runs the harness single-worker
+      ---
+      duration_ms: 0.312622
+      type: 'test'
+      ...
+    # Subtest: uploads the per-scene JSON on every outcome, and tolerates its absence
+    ok 6 - uploads the per-scene JSON on every outcome, and tolerates its absence
+      ---
+      duration_ms: 0.162692
+      type: 'test'
+      ...
+    # Subtest: leaves deploy.yml byte-identical to origin/main
+    ok 7 - leaves deploy.yml byte-identical to origin/main
+      ---
+      duration_ms: 36.124413
+      type: 'test'
+      ...
+    1..7
+ok 5 - the GPU-class scene frame-rate job is optional signal and can never gate a deploy (D7)
+  ---
+  duration_ms: 37.947298
+  type: 'suite'
+  ...
+# Subtest: ESP — one engagement product on Listen and Vitrine (G-C1)
+    # Subtest: ESP-01: the product is defined exactly once
+    ok 1 - ESP-01: the product is defined exactly once
+      ---
+      duration_ms: 1.160129
+      type: 'test'
+      ...
+    # Subtest: ESP-02: no section file redeclares a subject or a body
+    ok 2 - ESP-02: no section file redeclares a subject or a body
+      ---
+      duration_ms: 0.321913
+      type: 'test'
+      ...
+    # Subtest: ESP-03: both surfaces import the same symbol
+    ok 3 - ESP-03: both surfaces import the same symbol
+      ---
+      duration_ms: 0.314494
+      type: 'test'
+      ...
+    # Subtest: ESP-04: the strings are the agreed ones
+    ok 4 - ESP-04: the strings are the agreed ones
+      ---
+      duration_ms: 0.262701
+      type: 'test'
+      ...
+    # Subtest: ESP-05: no booking verb anywhere in the product
+    ok 5 - ESP-05: no booking verb anywhere in the product
+      ---
+      duration_ms: 612.749509
+      type: 'test'
+      ...
+    # Subtest: ESP-06: no calendar host is introduced
+    ok 6 - ESP-06: no calendar host is introduced
+      ---
+      duration_ms: 0.341893
+      type: 'test'
+      ...
+    # Subtest: ESP-07: the one href decodes to the agreed subject and the agreed five-line body, under the 900-character cap
+    ok 7 - ESP-07: the one href decodes to the agreed subject and the agreed five-line body, under the 900-character cap
+      ---
+      duration_ms: 697.405911
+      type: 'test'
+      ...
+    # Subtest: ESP-08: Vitrine reuses the product rather than restating it, and adds only its note
+    ok 8 - ESP-08: Vitrine reuses the product rather than restating it, and adds only its note
+      ---
+      duration_ms: 0.350962
+      type: 'test'
+      ...
+    1..8
+ok 6 - ESP — one engagement product on Listen and Vitrine (G-C1)
+  ---
+  duration_ms: 1314.427964
+  type: 'suite'
+  ...
+# Subtest: \#experience — the allow-list is the one the rest of the page uses
+    # Subtest: exposes exactly the records tests/about_sourced_semantics.test.mjs allows
+    ok 1 - exposes exactly the records tests/about_sourced_semantics.test.mjs allows
+      ---
+      duration_ms: 180.130018
+      type: 'test'
+      ...
+    1..1
+ok 7 - \#experience — the allow-list is the one the rest of the page uses
+  ---
+  duration_ms: 185.950944
+  type: 'suite'
+  ...
+# Subtest: \#experience — an employer is a record, a self-run engagement is not
+    # Subtest: marks every real employer on the CV as a checkable record
+    ok 1 - marks every real employer on the CV as a checkable record
+      ---
+      duration_ms: 9.729417
+      type: 'test'
+      ...
+    1..1
+ok 8 - \#experience — an employer is a record, a self-run engagement is not
+  ---
+  duration_ms: 9.880088
+  type: 'suite'
+  ...
+# Subtest: \#experience — dates never earn the mark
+    # Subtest: matches no record against a month, a duration or a year
+    ok 1 - matches no record against a month, a duration or a year
+      ---
+      duration_ms: 6.933794
+      type: 'test'
+      ...
+    1..1
+ok 9 - \#experience — dates never earn the mark
+  ---
+  duration_ms: 7.082355
+  type: 'suite'
+  ...
+# Subtest: \#experience data grades sourced from the shared allow-list
+    # Subtest: imports checkableRecords and computes a sourced flag, not a literal
+    ok 1 - imports checkableRecords and computes a sourced flag, not a literal
+      ---
+      duration_ms: 5.486112
+      type: 'test'
+      ...
+    1..1
+ok 10 - \#experience data grades sourced from the shared allow-list
+  ---
+  duration_ms: 5.615055
+  type: 'suite'
+  ...
+# Subtest: \#experience wires the mark to the employer, not the dates
+    # Subtest: reads data-sourced onto the company string
+    ok 1 - reads data-sourced onto the company string
+      ---
+      duration_ms: 2.432328
+      type: 'test'
+      ...
+    # Subtest: never marks a date element sourced
+    ok 2 - never marks a date element sourced
+      ---
+      duration_ms: 0.336322
+      type: 'test'
+      ...
+    1..2
+ok 11 - \#experience wires the mark to the employer, not the dates
+  ---
+  duration_ms: 3.106274
+  type: 'suite'
+  ...
+# Subtest: \#experience gold budget — recessed at rest, saturated only under attention
+    # Subtest: paints a sourced employer the recessed gold at rest
+    ok 1 - paints a sourced employer the recessed gold at rest
+      ---
+      duration_ms: 5.361153
+      type: 'test'
+      ...
+    # Subtest: spends saturated --gold only under an active or open row
+    ok 2 - spends saturated --gold only under an active or open row
+      ---
+      duration_ms: 356.477075
+      type: 'test'
+      ...
+    # Subtest: never paints gold on the time axis
+    ok 3 - never paints gold on the time axis
+      ---
+      duration_ms: 0.530454
+      type: 'test'
+      ...
+    1..3
+ok 12 - \#experience gold budget — recessed at rest, saturated only under attention
+  ---
+  duration_ms: 362.702046
+  type: 'suite'
+  ...
+# Subtest: \#experience strata — two or more depth planes parallax on scroll
+    # Subtest: the shader takes a scroll uniform and offsets planes at depth-dependent rates
+    ok 1 - the shader takes a scroll uniform and offsets planes at depth-dependent rates
+      ---
+      duration_ms: 3.702289
+      type: 'test'
+      ...
+    # Subtest: CareerStrata feeds the canvas scroll position into uScroll every frame
+    ok 2 - CareerStrata feeds the canvas scroll position into uScroll every frame
+      ---
+      duration_ms: 2.675361
+      type: 'test'
+      ...
+    1..2
+ok 13 - \#experience strata — two or more depth planes parallax on scroll
+  ---
+  duration_ms: 6.47704
+  type: 'suite'
+  ...
+# Subtest: MiniVic default does not cover the chart
+    # Subtest: opens closed — the panel is mounted only once the reader asks
+    ok 1 - opens closed — the panel is mounted only once the reader asks
+      ---
+      duration_ms: 5.832705
+      type: 'test'
+      ...
+    1..1
+ok 14 - MiniVic default does not cover the chart
+  ---
+  duration_ms: 6.026927
+  type: 'suite'
+  ...
+# Subtest: spent budget: no repository request is issued, so nothing 4xx-es
+ok 15 - spent budget: no repository request is issued, so nothing 4xx-es
+  ---
+  duration_ms: 121.021841
+  type: 'test'
+  ...
+# Subtest: fallback numbers are the committed snapshot, not fabricated
+ok 16 - fallback numbers are the committed snapshot, not fabricated
+  ---
+  duration_ms: 26.78795
+  type: 'test'
+  ...
+# Subtest: a 403 on every endpoint degrades without rejecting
+ok 17 - a 403 on every endpoint degrades without rejecting
+  ---
+  duration_ms: 67.14614
+  type: 'test'
+  ...
+# Subtest: a transport failure degrades without rejecting
+ok 18 - a transport failure degrades without rejecting
+  ---
+  duration_ms: 37.633523
+  type: 'test'
+  ...
+# Subtest: a malformed response is rejected rather than rendered
+ok 19 - a malformed response is rejected rather than rendered
+  ---
+  duration_ms: 101.606814
+  type: 'test'
+  ...
+# Subtest: available budget: exactly one repository request, values verbatim
+ok 20 - available budget: exactly one repository request, values verbatim
+  ---
+  duration_ms: 183.893803
+  type: 'test'
+  ...
+# Subtest: a warm cache is served with zero GitHub traffic
+ok 21 - a warm cache is served with zero GitHub traffic
+  ---
+  duration_ms: 76.207834
+  type: 'test'
+  ...
+# Subtest: a stale cache beats the snapshot when the refresh cannot run
+ok 22 - a stale cache beats the snapshot when the refresh cannot run
+  ---
+  duration_ms: 25.43996
+  type: 'test'
+  ...
+# Subtest: a known-spent budget suppresses even the free probe on later navigations
+ok 23 - a known-spent budget suppresses even the free probe on later navigations
+  ---
+  duration_ms: 174.446276
+  type: 'test'
+  ...
+# Subtest: Hero stills are true greyscale in the bytes (G-H6)
+    # Subtest: my_avatar.png: every pixel has chroma ≤ 2
+    ok 1 - my_avatar.png: every pixel has chroma ≤ 2
+      ---
+      duration_ms: 131.40272
+      type: 'test'
+      ...
+    # Subtest: my_avatar.webp: every pixel has chroma ≤ 2
+    ok 2 - my_avatar.webp: every pixel has chroma ≤ 2
+      ---
+      duration_ms: 673.285538
+      type: 'test'
+      ...
+    # Subtest: my_avatar.avif: every pixel has chroma ≤ 2
+    ok 3 - my_avatar.avif: every pixel has chroma ≤ 2
+      ---
+      duration_ms: 292.197237
+      type: 'test'
+      ...
+    1..3
+ok 24 - Hero stills are true greyscale in the bytes (G-H6)
+  ---
+  duration_ms: 1098.134074
+  type: 'suite'
+  ...
+# Subtest: The hero loop is true greyscale at its measured ceiling (G-H6, G-H5)
+    # Subtest: frames 0, mid and last carry no hue
+    ok 1 - frames 0, mid and last carry no hue
+      ---
+      duration_ms: 1003.228208
+      type: 'test'
+      ...
+    # Subtest: is 1280×720 — the honest ceiling, never presented as 4K
+    ok 2 - is 1280×720 — the honest ceiling, never presented as 4K
+      ---
+      duration_ms: 1194.899505
+      type: 'test'
+      ...
+    # Subtest: is under the 5 MB video budget
+    ok 3 - is under the 5 MB video budget
+      ---
+      duration_ms: 0.536135
+      type: 'test'
+      ...
+    # Subtest: the retired duplicate name ships no second binary (R4)
+    ok 4 - the retired duplicate name ships no second binary (R4)
+      ---
+      duration_ms: 0.390853
+      type: 'test'
+      ...
+    1..4
+ok 25 - The hero loop is true greyscale at its measured ceiling (G-H6, G-H5)
+  ---
+  duration_ms: 15233.454373
+  type: 'suite'
+  ...
+# Subtest: The loop ships a real ladder, not a claim (G-H5)
+    # Subtest: declares three ascending rungs, the 720p file first
+    ok 1 - declares three ascending rungs, the 720p file first
+      ---
+      duration_ms: 1.177369
+      type: 'test'
+      ...
+    # Subtest: /assets/my-hero-avatar.mp4: exists, and is 1280x720 @ 24 fps as declared
+    ok 2 - /assets/my-hero-avatar.mp4: exists, and is 1280x720 @ 24 fps as declared
+      ---
+      duration_ms: 498.667675
+      type: 'test'
+      ...
+    # Subtest: /assets/my-hero-avatar.mp4: is a downscale of the master, never an upscale
+    ok 3 - /assets/my-hero-avatar.mp4: is a downscale of the master, never an upscale
+      ---
+      duration_ms: 0.481894
+      type: 'test'
+      ...
+    # Subtest: /assets/my-hero-avatar.mp4: is under the 5 MB on-demand budget
+    ok 4 - /assets/my-hero-avatar.mp4: is under the 5 MB on-demand budget
+      ---
+      duration_ms: 0.638435
+      type: 'test'
+      ...
+    # Subtest: /assets/my-hero-avatar.mp4: frames 0, mid and last carry no hue
+    ok 5 - /assets/my-hero-avatar.mp4: frames 0, mid and last carry no hue
+      ---
+      duration_ms: 11020.196395
+      type: 'test'
+      ...
+    # Subtest: /assets/avatar/my-hero-avatar-1080.mp4: exists, and is 1920x1080 @ 24 fps as declared
+    ok 6 - /assets/avatar/my-hero-avatar-1080.mp4: exists, and is 1920x1080 @ 24 fps as declared
+      ---
+      duration_ms: 1093.99541
+      type: 'test'
+      ...
+    # Subtest: /assets/avatar/my-hero-avatar-1080.mp4: is a downscale of the master, never an upscale
+    ok 7 - /assets/avatar/my-hero-avatar-1080.mp4: is a downscale of the master, never an upscale
+      ---
+      duration_ms: 0.136071
+      type: 'test'
+      ...
+    # Subtest: /assets/avatar/my-hero-avatar-1080.mp4: is under the 5 MB on-demand budget
+    ok 8 - /assets/avatar/my-hero-avatar-1080.mp4: is under the 5 MB on-demand budget
+      ---
+      duration_ms: 0.156632
+      type: 'test'
+      ...
+    # Subtest: /assets/avatar/my-hero-avatar-1080.mp4: frames 0, mid and last carry no hue
+    ok 9 - /assets/avatar/my-hero-avatar-1080.mp4: frames 0, mid and last carry no hue
+      ---
+      duration_ms: 21385.436324
+      type: 'test'
+      ...
+    # Subtest: /assets/avatar/my-hero-avatar-2160.webm: exists, and is 3840x2160 @ 24 fps as declared
+    ok 10 - /assets/avatar/my-hero-avatar-2160.webm: exists, and is 3840x2160 @ 24 fps as declared
+      ---
+      duration_ms: 1292.32031
+      type: 'test'
+      ...
+    # Subtest: /assets/avatar/my-hero-avatar-2160.webm: is a downscale of the master, never an upscale
+    ok 11 - /assets/avatar/my-hero-avatar-2160.webm: is a downscale of the master, never an upscale
+      ---
+      duration_ms: 0.093271
+      type: 'test'
+      ...
+    # Subtest: /assets/avatar/my-hero-avatar-2160.webm: is under the 5 MB on-demand budget
+    ok 12 - /assets/avatar/my-hero-avatar-2160.webm: is under the 5 MB on-demand budget
+      ---
+      duration_ms: 0.114881
+      type: 'test'
+      ...
+    # Subtest: /assets/avatar/my-hero-avatar-2160.webm: frames 0, mid and last carry no hue
+    ok 13 - /assets/avatar/my-hero-avatar-2160.webm: frames 0, mid and last carry no hue
+      ---
+      duration_ms: 36522.746773
+      type: 'test'
+      ...
+    1..13
+ok 26 - The loop ships a real ladder, not a claim (G-H5)
+  ---
+  duration_ms: 71817.406131
+  type: 'suite'
+  ...
+# Subtest: The OpenGraph card obeys the palette in the bytes (G-OG1)
+    # Subtest: exists and was rendered at 2400x1260 — 1.91:1 at 2x
+    ok 1 - exists and was rendered at 2400x1260 — 1.91:1 at 2x
+      ---
+      duration_ms: 67.085914
+      type: 'test'
+      ...
+    # Subtest: is under the 500 kB image budget
+    ok 2 - is under the 500 kB image budget
+      ---
+      duration_ms: 0.334282
+      type: 'test'
+      ...
+    # Subtest: carries no hue outside the sanctioned gold
+    ok 3 - carries no hue outside the sanctioned gold
+      ---
+      duration_ms: 323.829458
+      type: 'test'
+      ...
+    # Subtest: spends no gold on a self-reported figure
+    ok 4 - spends no gold on a self-reported figure
+      ---
+      duration_ms: 593.549872
+      type: 'test'
+      ...
+    # Subtest: is declared to OpenGraph consumers at the size it actually is
+    ok 5 - is declared to OpenGraph consumers at the size it actually is
+      ---
+      duration_ms: 89.389177
+      type: 'test'
+      ...
+    1..5
+ok 27 - The OpenGraph card obeys the palette in the bytes (G-OG1)
+  ---
+  duration_ms: 1074.776971
+  type: 'suite'
+  ...
+# Subtest: the HTML document revalidates on every load
+    # Subtest: declares a Cache-Control for "/"
+    ok 1 - declares a Cache-Control for "/"
+      ---
+      duration_ms: 2.884763
+      type: 'test'
+      ...
+    # Subtest: declares a Cache-Control for "/index.html"
+    ok 2 - declares a Cache-Control for "/index.html"
+      ---
+      duration_ms: 0.152481
+      type: 'test'
+      ...
+    # Subtest: declares a Cache-Control for "**/*.html"
+    ok 3 - declares a Cache-Control for "**/*.html"
+      ---
+      duration_ms: 0.236072
+      type: 'test'
+      ...
+    # Subtest: declares a Cache-Control for "/404.html"
+    ok 4 - declares a Cache-Control for "/404.html"
+      ---
+      duration_ms: 0.106091
+      type: 'test'
+      ...
+    # Subtest: revalidates rather than forbidding storage, so the ETag still saves the transfer
+    ok 5 - revalidates rather than forbidding storage, so the ETag still saves the transfer
+      ---
+      duration_ms: 0.511973
+      type: 'test'
+      ...
+    # Subtest: never leaves an HTML source on Firebase's default one-hour browser cache
+    ok 6 - never leaves an HTML source on Firebase's default one-hour browser cache
+      ---
+      duration_ms: 0.207251
+      type: 'test'
+      ...
+    1..6
+ok 28 - the HTML document revalidates on every load
+  ---
+  duration_ms: 5.395662
+  type: 'suite'
+  ...
+# Subtest: the rules that were already right stay right
+    # Subtest: keeps /_next/static/** immutable — the hashed chunks are safe to hold forever
+    ok 1 - keeps /_next/static/** immutable — the hashed chunks are safe to hold forever
+      ---
+      duration_ms: 0.392503
+      type: 'test'
+      ...
+    # Subtest: keeps /sw.js on no-cache — a cached worker can never announce its own replacement
+    ok 2 - keeps /sw.js on no-cache — a cached worker can never announce its own replacement
+      ---
+      duration_ms: 0.307903
+      type: 'test'
+      ...
+    # Subtest: does not make an asset or a chunk revalidate — only the document does
+    ok 3 - does not make an asset or a chunk revalidate — only the document does
+      ---
+      duration_ms: 1.008508
+      type: 'test'
+      ...
+    # Subtest: leaves the "**" security block free of Cache-Control, so nothing is overridden by accident
+    ok 4 - leaves the "**" security block free of Cache-Control, so nothing is overridden by accident
+      ---
+      duration_ms: 1.152289
+      type: 'test'
+      ...
+    1..4
+ok 29 - the rules that were already right stay right
+  ---
+  duration_ms: 3.257545
+  type: 'suite'
+  ...
+# node:internal/modules/cjs/loader:1430
+#   const err = new Error(message);
+#               ^
+# Error: Cannot find module 'firebase-functions/v2/https'
+# Require stack:
+# - /root/forgotten-mistory/.claude/worktrees/w3-rm1/functions/index.js
+# - /root/forgotten-mistory/.claude/worktrees/w3-rm1/tests/minivic_chat_function.test.mjs
+# [90m    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)[39m
+# [90m    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)[39m
+# [90m    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)[39m
+# [90m    at Function._load (node:internal/modules/cjs/loader:1216:25)[39m
+# [90m    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)[39m
+# [90m    at Module.require (node:internal/modules/cjs/loader:1527:12)[39m
+# [90m    at require (node:internal/modules/helpers:147:16)[39m
+#     at Object.<anonymous> [90m(/root/forgotten-mistory/.claude/worktrees/w3-rm1/[39mfunctions/index.js:22:23[90m)[39m
+# [90m    at Module._compile (node:internal/modules/cjs/loader:1781:14)[39m
+# [90m    at Object..js (node:internal/modules/cjs/loader:1913:10)[39m {
+#   code: [32m'MODULE_NOT_FOUND'[39m,
+#   requireStack: [
+#     [32m'/root/forgotten-mistory/.claude/worktrees/w3-rm1/functions/index.js'[39m,
+#     [32m'/root/forgotten-mistory/.claude/worktrees/w3-rm1/tests/minivic_chat_function.test.mjs'[39m
+#   ]
+# }
+# Node.js v22.23.1
+# Subtest: tests/minivic_chat_function.test.mjs
+not ok 8 - tests/minivic_chat_function.test.mjs
+  ---
+  duration_ms: 613.90553
+  type: 'test'
+  location: '/root/forgotten-mistory/.claude/worktrees/w3-rm1/tests/minivic_chat_function.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: MV-ROUTE-01: with an origin configured the direct route is tried first, Hosting second
+ok 31 - MV-ROUTE-01: with an origin configured the direct route is tried first, Hosting second
+  ---
+  duration_ms: 1.918586
+  type: 'test'
+  ...
+# Subtest: MV-ROUTE-02: with no origin configured the ladder is the Hosting rewrite alone
+ok 32 - MV-ROUTE-02: with no origin configured the ladder is the Hosting rewrite alone
+  ---
+  duration_ms: 0.279942
+  type: 'test'
+  ...
+# Subtest: MV-ROUTE-03: only an https origin with no path of its own is eligible
+ok 33 - MV-ROUTE-03: only an https origin with no path of its own is eligible
+  ---
+  duration_ms: 0.336572
+  type: 'test'
+  ...
+# Subtest: MV-ROUTE-04: a failing direct rung hands the send to Hosting, and the answer is the fallback rung's
+ok 34 - MV-ROUTE-04: a failing direct rung hands the send to Hosting, and the answer is the fallback rung's
+  ---
+  duration_ms: 0.458364
+  type: 'test'
+  ...
+# Subtest: MV-ROUTE-05: a working direct rung is not double-sent through Hosting
+ok 35 - MV-ROUTE-05: a working direct rung is not double-sent through Hosting
+  ---
+  duration_ms: 0.326692
+  type: 'test'
+  ...
+# Subtest: MV-ROUTE-06: when every rung fails the caller is told, never handed an invented answer
+ok 36 - MV-ROUTE-06: when every rung fails the caller is told, never handed an invented answer
+  ---
+  duration_ms: 0.899417
+  type: 'test'
+  ...
+# Subtest: MV-ROUTE-07: the direct deadline clears the measured cold walk, so a live stream is never discarded
+ok 37 - MV-ROUTE-07: the direct deadline clears the measured cold walk, so a live stream is never discarded
+  ---
+  duration_ms: 0.314323
+  type: 'test'
+  ...
+# Subtest: MV-ROUTE-08: one config point — config, generated module and the CSP all name the same origin
+ok 38 - MV-ROUTE-08: one config point — config, generated module and the CSP all name the same origin
+  ---
+  duration_ms: 1.38488
+  type: 'test'
+  ...
+# Subtest: MV-ROUTE-09: no component hard-codes the deploy-specific run.app hostname
+ok 39 - MV-ROUTE-09: no component hard-codes the deploy-specific run.app hostname
+  ---
+  duration_ms: 284.092339
+  type: 'test'
+  ...
+# Subtest: MV-ROUTE-10: only the Hosting send carries the route flag the cap keys off
+ok 40 - MV-ROUTE-10: only the Hosting send carries the route flag the cap keys off
+  ---
+  duration_ms: 0.628845
+  type: 'test'
+  ...
+# Subtest: MV-ROUTE-11: the panel reads the route off the wire rather than guessing it
+ok 41 - MV-ROUTE-11: the panel reads the route off the wire rather than guessing it
+  ---
+  duration_ms: 0.530475
+  type: 'test'
+  ...
+# Subtest: MV-ROUTE-12: a capped answer is cut back to the last sentence it finished
+ok 42 - MV-ROUTE-12: a capped answer is cut back to the last sentence it finished
+  ---
+  duration_ms: 10.205339
+  type: 'test'
+  ...
+# Subtest: MV-GREET-01: the recorded transcript is exactly the on-screen introduction
+ok 43 - MV-GREET-01: the recorded transcript is exactly the on-screen introduction
+  ---
+  duration_ms: 63.248924
+  type: 'test'
+  ...
+# Subtest: MV-GREET-02: the shipped MP3 hashes to the digest the app asserts
+ok 44 - MV-GREET-02: the shipped MP3 hashes to the digest the app asserts
+  ---
+  duration_ms: 6.456402
+  type: 'test'
+  ...
+# Subtest: MV-GREET-03: the greeting asset stays inside the 500 kB budget
+ok 45 - MV-GREET-03: the greeting asset stays inside the 500 kB budget
+  ---
+  duration_ms: 0.713847
+  type: 'test'
+  ...
+# Subtest: MV-SEND-01: no client source names the dead realtime / chat-with-vic ladder
+ok 46 - MV-SEND-01: no client source names the dead realtime / chat-with-vic ladder
+  ---
+  duration_ms: 222.393024
+  type: 'test'
+  ...
+# Subtest: MV-SEND-02: the built bundle ships no reference to the dead ladder
+ok 47 - MV-SEND-02: the built bundle ships no reference to the dead ladder
+  ---
+  duration_ms: 70.9164
+  type: 'test'
+  ...
+# Subtest: Served CSS palette (bundle level)
+    # Subtest: the static export ships stylesheets to scan
+    ok 1 - the static export ships stylesheets to scan
+      ---
+      duration_ms: 21.984252
+      type: 'test'
+      ...
+    # Subtest: carries no chromatic non-gold colour and no Tailwind hue utility
+    ok 2 - carries no chromatic non-gold colour and no Tailwind hue utility
+      ---
+      duration_ms: 105.937853
+      type: 'test'
+      ...
+    1..2
+ok 48 - Served CSS palette (bundle level)
+  ---
+  duration_ms: 129.291856
+  type: 'suite'
+  ...
+# Subtest: Palette exceptions register (G-H6) — RETIRED, the register is empty
+    # Subtest: declares zero active exceptions and a retired status
+    ok 1 - declares zero active exceptions and a retired status
+      ---
+      duration_ms: 67.058933
+      type: 'test'
+      ...
+    # Subtest: records why the exception was retired, and how to reopen one honestly
+    ok 2 - records why the exception was retired, and how to reopen one honestly
+      ---
+      duration_ms: 0.568624
+      type: 'test'
+      ...
+    # Subtest: depends only on raster assets that actually ship
+    ok 3 - depends only on raster assets that actually ship
+      ---
+      duration_ms: 0.589185
+      type: 'test'
+      ...
+    # Subtest: the palette gates still read code, never raster — so the photo is proven elsewhere
+    ok 4 - the palette gates still read code, never raster — so the photo is proven elsewhere
+      ---
+      duration_ms: 0.392343
+      type: 'test'
+      ...
+    # Subtest: TC-HERO-18 guards monochrome pixels AND forbids a CSS filter standing in for them
+    ok 5 - TC-HERO-18 guards monochrome pixels AND forbids a CSS filter standing in for them
+      ---
+      duration_ms: 3.404927
+      type: 'test'
+      ...
+    1..5
+ok 49 - Palette exceptions register (G-H6) — RETIRED, the register is empty
+  ---
+  duration_ms: 72.720167
+  type: 'suite'
+  ...
+# Subtest: Tailwind source detection
+    # Subtest: scans only the directories that render markup
+    ok 1 - scans only the directories that render markup
+      ---
+      duration_ms: 7.116206
+      type: 'test'
+      ...
+    1..1
+ok 50 - Tailwind source detection
+  ---
+  duration_ms: 7.64761
+  type: 'suite'
+  ...
+# Subtest: Static audit fail-loud contract
+    # Subtest: baseline: audit passes on clean source (exit 0)
+    ok 1 - baseline: audit passes on clean source (exit 0)
+      ---
+      duration_ms: 1871.891214
+      type: 'test'
+      ...
+    # Subtest: TONE violation: injecting banned word in string literal causes exit 1
+    ok 2 - TONE violation: injecting banned word in string literal causes exit 1
+      ---
+      duration_ms: 1823.894052
+      type: 'test'
+      ...
+    # Subtest: COMPLETE violation: TODO marker causes exit 1
+    ok 3 - COMPLETE violation: TODO marker causes exit 1
+      ---
+      duration_ms: 1483.905685
+      type: 'test'
+      ...
+    # Subtest: MULTI-AXIS violation: multiple failures all reported before exit
+    ok 4 - MULTI-AXIS violation: multiple failures all reported before exit
+      ---
+      duration_ms: 2024.359761
+      type: 'test'
+      ...
+    # Subtest: JSON report reflects FAIL when violations present
+    ok 5 - JSON report reflects FAIL when violations present
+      ---
+      duration_ms: 3280.27725
+      type: 'test'
+      ...
+    # Subtest: JSON report reflects PASS on clean source
+    ok 6 - JSON report reflects PASS on clean source
+      ---
+      duration_ms: 3812.441472
+      type: 'test'
+      ...
+    1..6
+ok 51 - Static audit fail-loud contract
+  ---
+  duration_ms: 14320.347016
+  type: 'suite'
+  ...
+# Subtest: navigations are network-first
+    # Subtest: branches on the navigation request before consulting the cache
+    ok 1 - branches on the navigation request before consulting the cache
+      ---
+      duration_ms: 0.620944
+      type: 'test'
+      ...
+    # Subtest: fetches the document from the network and only falls back to the cache on failure
+    ok 2 - fetches the document from the network and only falls back to the cache on failure
+      ---
+      duration_ms: 4.040461
+      type: 'test'
+      ...
+    # Subtest: keeps hashed sub-resources cache-first — they cannot go stale
+    ok 3 - keeps hashed sub-resources cache-first — they cannot go stale
+      ---
+      duration_ms: 0.177691
+      type: 'test'
+      ...
+    1..3
+ok 52 - navigations are network-first
+  ---
+  duration_ms: 5.749375
+  type: 'suite'
+  ...
+# Subtest: every deploy invalidates the precache
+    # Subtest: carries a build-stamp placeholder in the source, not a hand-bumped literal
+    ok 1 - carries a build-stamp placeholder in the source, not a hand-bumped literal
+      ---
+      duration_ms: 0.307562
+      type: 'test'
+      ...
+    # Subtest: still deletes superseded caches on activate, and still claims open clients
+    ok 2 - still deletes superseded caches on activate, and still claims open clients
+      ---
+      duration_ms: 0.124291
+      type: 'test'
+      ...
+    # Subtest: stamps out/sw.js with the build commit, so the deployed cache name is new
+    ok 3 - stamps out/sw.js with the build commit, so the deployed cache name is new
+      ---
+      duration_ms: 0.328802
+      type: 'test'
+      ...
+    # Subtest: stamps the deployed worker with the commit HEAD points at
+    not ok 4 - stamps the deployed worker with the commit HEAD points at
+      ---
+      duration_ms: 113.130043
+      type: 'test'
+      location: '/root/forgotten-mistory/.claude/worktrees/w3-rm1/tests/sw_strategy.test.mjs:127:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        The input did not match the regular expression /const CACHE_VERSION = 'd2cf5bac'/. Input:
+        
+        '/*\n' +
+          ' * Service worker — offline-after-visit durability (SPEC NFR-DURABLE / §10 TC-NFR-DURABLE;\n' +
+          ' * prompt §2 NN-2: the takeaway must survive disconnecting from the internet).\n' +
+          ' *\n' +
+          ' * This site is a Firebase static export (no app/api/*), so the worker is a plain static\n' +
+          ' * file served from /sw.js with root scope. Strategy:\n' +
+          " *   • install  — precache the navigation shell ('/') and the CV dossier so the core\n" +
+          ' *                takeaway is guaranteed offline on the very next load.\n' +
+          ' *   • fetch    — NETWORK-FIRST for navigations, cache-first for everything else. Hashed\n' +
+          ' *                sub-resources are cached on first visit, which replays the Next.js\n' +
+          ' *                chunks/CSS/fonts offline WITHOUT hard-coding any hashed filename (which\n' +
+          ' *                changes every build).\n' +
+          ' *   • activate — drop superseded versioned caches, then claim open clients.\n' +
+          ' * skipWaiting + clients.claim let a freshly-registered worker control the current page so\n' +
+          ' * the immediate next reload is served by the new worker.\n' +
+          ' *\n' +
+          ' * WHY NAVIGATIONS ARE NOT CACHE-FIRST\n' +
+          ' * -----------------------------------\n' +
+          ' * They were, and it made every deploy invisible. The document is the only file that names\n' +
+          " * this build's hashed chunks, so a cached document is a cached *site*: it asks for the\n" +
+          " * previous build's chunk URLs, which are immutable and correctly answered from cache,\n" +
+          ' * forever. The Owner reloaded production after a deploy and saw the old page — not because\n' +
+          ' * the deploy failed, but because the worker never let the request reach it. Serving the\n' +
+          ' * document from cache buys a few hundred milliseconds and costs correctness, so the\n' +
+          " * document goes to the network and the cache becomes what this file's header always said\n" +
+          ' * it was: an offline fallback. Sub-resources stay cache-first — they are content-hashed,\n' +
+          ' * so a hit is by definition the right bytes and a revalidation would be a round trip for\n' +
+          ' * nothing.\n' +
+          ' *\n' +
+          ' * WHY THE CACHE VERSION IS A BUILD STAMP\n' +
+          ' * --------------------------------------\n' +
+          " * It used to be the literal 'v1', with a comment asking a human to bump it. Nobody ever\n" +
+          ' * did, so `activate`\'s "delete every cache that is not mine" step had nothing to delete\n' +
+          ' * and a precached shell survived every deploy indefinitely. `0c191c16` is rewritten\n' +
+          ' * in out/sw.js with the commit the build came from (scripts/build/stamp_service_worker.mjs,\n' +
+          " * called from the static export's post-processing step). A new commit is a new cache name,\n" +
+          ' * so the previous precache is deleted the first time the new worker activates.\n' +
+          ' */\n' +
+          '\n' +
+          '/*\n' +
+          ' * WHY THE WHOLE BUILD IS PRECACHED, AND WHY TWO GENERATIONS SURVIVE\n' +
+          ' * -----------------------------------------------------------------\n' +
+          ' * P95, monitor 10:09Z on build c5d808c3 (evidence\n' +
+          ' * docs/delivery/evidence/v10-20260905T0515Z/P95-deploy-skew/01-incident.md):\n' +
+          ' *\n' +
+          ' *     "Loading chunk 427.8222755a6b18eedc.js failed."\n' +
+          ' *     "Loading chunk 743.9672a1f959c17edf.js failed."   canvasesAfterExperience: 0\n' +
+          ' *\n' +
+          ' * Firebase Hosting serves exactly one version of a site. The document is the only file\n' +
+          " * that names this build's hashed chunks, so a page held open across a deploy asks for\n" +
+          ' * filenames the next version has deleted. Deploys run every ten minutes, so any reader\n' +
+          ' * who scrolls to #experience after one cadence window hits it — and the WebGL bundle is\n' +
+          ' * lazily imported precisely on that scroll.\n' +
+          ' *\n' +
+          ' * The worker could not help, for two reasons, both fixed here:\n' +
+          ' *   • It precached two stable URLs and captured hashed assets only as they were REQUESTED.\n' +
+          ' *     A chunk fetched on scroll was therefore never in the cache at the moment the deploy\n' +
+          ' *     removed it. So `install` now precaches PRECACHE_ASSETS — every .js/.css/.woff2 of\n' +
+          ' *     THIS build, injected into out/sw.js by scripts/build/stamp_service_worker.mjs — in\n' +
+          ' *     batches under Promise.allSettled, so one missing file cannot abort the install the\n' +
+          ' *     way a single addAll() would.\n' +
+          " *   • `activate` deleted every cache that was not its own, which destroyed build N's\n" +
+          ' *     chunks under the page still running build N — the worker itself completing the\n' +
+          ' *     outage. It now keeps KEEP_GENERATIONS caches: the current one and the one\n' +
+          ' *     immediately before it. The generation before THAT goes on the next activation, so\n' +
+          ' *     the store never grows without bound.\n' +
+          ' *\n' +
+          ' * "Immediately previous" cannot be read off the cache names — the stamp is a commit SHA,\n' +
+          ' * which has no order — so the order is recorded: LEDGER_CACHE holds a JSON array of cache\n' +
+          ' * names, newest first, rewritten on every activation.\n' +
+          ' */\n' +
+          '\n' +
+          "const CACHE_PREFIX = 'fm-static-';\n" +
+          '// Rewritten at build time with the short commit SHA. See stamp_service_worker.mjs.\n' +
+          "const CACHE_VERSION = '0c191c16';\n" +
+          'const CACHE_NAME = `${CACHE_PREFIX}${CACHE_VERSION}`;\n' +
+          '\n' +
+          '// Rewritten at build time with every file under out/_next/static (js, css, woff2) as\n' +
+          '// absolute paths. Unreplaced, the identifier below does not exist and the worker dies at\n' +
+          '// once with a ReferenceError — loud, which is the point: a silent empty manifest would be\n' +
+          '// the deploy-skew outage shipped again.\n' +
+          'const PRECACHE_ASSETS = ["/_next/static/Y3lufnAQhf_RPt5pKdi2h/_buildManifest.js","/_next/static/Y3lufnAQhf_RPt5pKdi2h/_ssgManifest.js","/_next/static/chunks/0f3c8638.5eec6e5dc38c3617.js","/_next/static/chunks/146-d3c95e4537c242d4.js","/_next/static/chunks/156.a6ab935f3351e74e.js","/_next/static/chunks/172-06c2e4e910542186.js","/_next/static/chunks/209.d2a088ba27e018b5.js","/_next/static/chunks/238.6da584856b52b4f7.js","/_next/static/chunks/394-0f99acb00fe221fa.js","/_next/static/chunks/395.950e0a685aa038dd.js","/_next/static/chunks/484-2ad7597fab90a261.js","/_next/static/chunks/550.c84a0e4543756b49.js","/_next/static/chunks/577-cae0c463923ddf7b.js","/_next/static/chunks/66-6cd900341345aa9b.js","/_next/static/chunks/684-ed1a51047f6c97d4.js","/_next/static/chunks/847.4e31ebbd4b8abdba.js","/_next/static/chunks/869.d6439235f2b8781d.js","/_next/static/chunks/916.4bb666147bdce903.js","/_next/static/chunks/app/_not-found/page-b7d12999255b699e.js","/_next/static/chunks/app/error-1dcffada43a349d6.js","/_next/static/chunks/app/layout-9974d713ae096778.js","/_next/static/chunks/app/not-found-0f3b16a8e1b3e0e4.js","/_next/static/chunks/app/page-a0d3b40bb21d3f85.js","/_next/static/chunks/app/privacy/page-c11620d15fd16618.js","/_next/static/chunks/app/terms/page-0618f2e67ca91750.js","/_next/static/chunks/b6261da7-736e5ed275a9f3f9.js","/_next/static/chunks/framework-ce90874879698fa9.js","/_next/static/chunks/main-a957f73af06e0f8e.js","/_next/static/chunks/main-app-9ac8c090ce42f855.js","/_next/static/chunks/pages/_app-4ac90624e6cd28d1.js","/_next/static/chunks/pages/_error-6e39b6cb0a7b1058.js","/_next/static/chunks/polyfills-42372ed130431b0a.js","/_next/static/chunks/webpack-ed06731a2c4cc5c2.js","/_next/static/css/0797c8d6f7911a16.css","/_next/static/css/41e74d7e0b452216.css","/_next/static/css/e5301886a7676920.css","/_next/static/css/f27a80ead7bdeb2c.css","/_next/static/media/011e180705008d6f-s.woff2","/_next/static/media/02d147818de8ff73-s.woff2","/_next/static/media/06ea81b3e073311a-s.woff2","/_next/static/media/19cfc7226ec3afaa-s.woff2","/_next/static/media/21350d82a1f187e9-s.woff2","/_next/static/media/4fcd55e2c741afb8-s.p.woff2","/_next/static/media/50442c722a79ac21-s.woff2","/_next/static/media/521b0b6b6b9cdabe-s.woff2","/_next/static/media/58f386aa6b1a2a92-s.woff2","/_next/static/media/7ba5fb2a8c88521c-s.woff2","/_next/static/media/8e9860b6e62d6359-s.woff2","/_next/static/media/92eeb95d069020cc-s.woff2","/_next/static/media/98e207f02528a563-s.woff2","/_next/static/media/99dcf268bda04fe5-s.woff2","/_next/static/media/9c64f011638cd34c-s.woff2","/_next/static/media/adc34f647e3c68e5-s.woff2","/_next/static/media/ba9851c3c22cd980-s.woff2","/_next/static/media/c5fe6dc8356a8c31-s.woff2","/_next/static/media/c637fb3228c0895e-s.woff2","/_next/static/media/ce8945984c06f9a5-s.woff2","/_next/static/media/d29838c109ef09b4-s.woff2","/_next/static/media/d3ebbfd689654d3a-s.woff2","/_next/static/media/df0a9ae256c0569c-s.woff2","/_next/static/media/e158f6b7b897efae-s.woff2","/_next/static/media/e40af3453d7c920a-s.woff2","/_next/static/media/e4af272ccee01ff0-s.p.woff2","/_next/static/media/ef4d5661765d0e49-s.woff2","/_next/static/media/fc547ea07950095c-s.woff2","/_next/static/media/fc9c2cc8d6c2e757-s.woff2"];\n' +
+          '\n' +
+          '// Stable, non-hashed entry points only. Hashed assets come from PRECACHE_ASSETS.\n' +
+          "const PRECACHE_URLS = ['/', '/docs/Vik_Resume_Final.pdf'];\n" +
+          '\n' +
+          '// Small enough that a slow connection makes progress between batches, large enough that\n' +
+          '// ~66 files cost a handful of round-trip groups rather than sixty-six.\n' +
+          'const PRECACHE_BATCH = 20;\n' +
+          '\n' +
+          '// The current generation plus the one before it. A page still running build N must find\n' +
+          "// build N's chunks after build N+1 activates.\n" +
+          'const KEEP_GENERATIONS = 2;\n' +
+          '\n' +
+          '// Not prefixed with CACHE_PREFIX, so the generation cleanup never eats its own ledger.\n' +
+          "const LEDGER_CACHE = 'fm-generations';\n" +
+          "const LEDGER_URL = '/__fm-generations__';\n" +
+          '\n' +
+          "self.addEventListener('install', (event) => {\n" +
+          '  event.waitUntil(\n' +
+          '    (async () => {\n' +
+          '      const cache = await caches.open(CACHE_NAME);\n' +
+          '      // The shell is all-or-nothing: without it there is no offline page at all.\n' +
+          '      await cache.addAll(PRECACHE_URLS);\n' +
+          '\n' +
+          '      if (!Array.isArray(PRECACHE_ASSETS)) {\n' +
+          "        throw new Error('[sw] PRECACHE_ASSETS is not an array — the build did not inject the manifest');\n" +
+          '      }\n' +
+          '\n' +
+          '      // The manifest is best-effort. One 404 — a file pruned after the manifest was\n' +
+          '      // written, a request that raced the deploy — must not abort the install and leave\n' +
+          '      // the visitor with no precache at all, which is what a single addAll() would do.\n' +
+          '      const failed = [];\n' +
+          '      for (let i = 0; i < PRECACHE_ASSETS.length; i += PRECACHE_BATCH) {\n' +
+          '        const batch = PRECACHE_ASSETS.slice(i, i + PRECACHE_BATCH);\n' +
+          '        const results = await Promise.allSettled(batch.map((asset) => cache.add(asset)));\n' +
+          '        results.forEach((result, index) => {\n' +
+          "          if (result.status === 'rejected') failed.push(batch[index]);\n" +
+          '       '... 4911 more characters
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: |-
+        /*
+         * Service worker — offline-after-visit durability (SPEC NFR-DURABLE / §10 TC-NFR-DURABLE;
+         * prompt §2 NN-2: the takeaway must survive disconnecting from the internet).
+         *
+         * This site is a Firebase static export (no app/api/*), so the worker is a plain static
+         * file served from /sw.js with root scope. Strategy:
+         *   • install  — precache the navigation shell ('/') and the CV dossier so the core
+         *                takeaway is guaranteed offline on the very next load.
+         *   • fetch    — NETWORK-FIRST for navigations, cache-first for everything else. Hashed
+         *                sub-resources are cached on first visit, which replays the Next.js
+         *                chunks/CSS/fonts offline WITHOUT hard-coding any hashed filename (which
+         *                changes every build).
+         *   • activate — drop superseded versioned caches, then claim open clients.
+         * skipWaiting + clients.claim let a freshly-registered worker control the current page so
+         * the immediate next reload is served by the new worker.
+         *
+         * WHY NAVIGATIONS ARE NOT CACHE-FIRST
+         * -----------------------------------
+         * They were, and it made every deploy invisible. The document is the only file that names
+         * this build's hashed chunks, so a cached document is a cached *site*: it asks for the
+         * previous build's chunk URLs, which are immutable and correctly answered from cache,
+         * forever. The Owner reloaded production after a deploy and saw the old page — not because
+         * the deploy failed, but because the worker never let the request reach it. Serving the
+         * document from cache buys a few hundred milliseconds and costs correctness, so the
+         * document goes to the network and the cache becomes what this file's header always said
+         * it was: an offline fallback. Sub-resources stay cache-first — they are content-hashed,
+         * so a hit is by definition the right bytes and a revalidation would be a round trip for
+         * nothing.
+         *
+         * WHY THE CACHE VERSION IS A BUILD STAMP
+         * --------------------------------------
+         * It used to be the literal 'v1', with a comment asking a human to bump it. Nobody ever
+         * did, so `activate`'s "delete every cache that is not mine" step had nothing to delete
+         * and a precached shell survived every deploy indefinitely. `0c191c16` is rewritten
+         * in out/sw.js with the commit the build came from (scripts/build/stamp_service_worker.mjs,
+         * called from the static export's post-processing step). A new commit is a new cache name,
+         * so the previous precache is deleted the first time the new worker activates.
+         */
+        
+        /*
+         * WHY THE WHOLE BUILD IS PRECACHED, AND WHY TWO GENERATIONS SURVIVE
+         * -----------------------------------------------------------------
+         * P95, monitor 10:09Z on build c5d808c3 (evidence
+         * docs/delivery/evidence/v10-20260905T0515Z/P95-deploy-skew/01-incident.md):
+         *
+         *     "Loading chunk 427.8222755a6b18eedc.js failed."
+         *     "Loading chunk 743.9672a1f959c17edf.js failed."   canvasesAfterExperience: 0
+         *
+         * Firebase Hosting serves exactly one version of a site. The document is the only file
+         * that names this build's hashed chunks, so a page held open across a deploy asks for
+         * filenames the next version has deleted. Deploys run every ten minutes, so any reader
+         * who scrolls to #experience after one cadence window hits it — and the WebGL bundle is
+         * lazily imported precisely on that scroll.
+         *
+         * The worker could not help, for two reasons, both fixed here:
+         *   • It precached two stable URLs and captured hashed assets only as they were REQUESTED.
+         *     A chunk fetched on scroll was therefore never in the cache at the moment the deploy
+         *     removed it. So `install` now precaches PRECACHE_ASSETS — every .js/.css/.woff2 of
+         *     THIS build, injected into out/sw.js by scripts/build/stamp_service_worker.mjs — in
+         *     batches under Promise.allSettled, so one missing file cannot abort the install the
+         *     way a single addAll() would.
+         *   • `activate` deleted every cache that was not its own, which destroyed build N's
+         *     chunks under the page still running build N — the worker itself completing the
+         *     outage. It now keeps KEEP_GENERATIONS caches: the current one and the one
+         *     immediately before it. The generation before THAT goes on the next activation, so
+         *     the store never grows without bound.
+         *
+         * "Immediately previous" cannot be read off the cache names — the stamp is a commit SHA,
+         * which has no order — so the order is recorded: LEDGER_CACHE holds a JSON array of cache
+         * names, newest first, rewritten on every activation.
+         */
+        
+        const CACHE_PREFIX = 'fm-static-';
+        // Rewritten at build time with the short commit SHA. See stamp_service_worker.mjs.
+        const CACHE_VERSION = '0c191c16';
+        const CACHE_NAME = `${CACHE_PREFIX}${CACHE_VERSION}`;
+        
+        // Rewritten at build time with every file under out/_next/static (js, css, woff2) as
+        // absolute paths. Unreplaced, the identifier below does not exist and the worker dies at
+        // once with a ReferenceError — loud, which is the point: a silent empty manifest would be
+        // the deploy-skew outage shipped again.
+        const PRECACHE_ASSETS = ["/_next/static/Y3lufnAQhf_RPt5pKdi2h/_buildManifest.js","/_next/static/Y3lufnAQhf_RPt5pKdi2h/_ssgManifest.js","/_next/static/chunks/0f3c8638.5eec6e5dc38c3617.js","/_next/static/chunks/146-d3c95e4537c242d4.js","/_next/static/chunks/156.a6ab935f3351e74e.js","/_next/static/chunks/172-06c2e4e910542186.js","/_next/static/chunks/209.d2a088ba27e018b5.js","/_next/static/chunks/238.6da584856b52b4f7.js","/_next/static/chunks/394-0f99acb00fe221fa.js","/_next/static/chunks/395.950e0a685aa038dd.js","/_next/static/chunks/484-2ad7597fab90a261.js","/_next/static/chunks/550.c84a0e4543756b49.js","/_next/static/chunks/577-cae0c463923ddf7b.js","/_next/static/chunks/66-6cd900341345aa9b.js","/_next/static/chunks/684-ed1a51047f6c97d4.js","/_next/static/chunks/847.4e31ebbd4b8abdba.js","/_next/static/chunks/869.d6439235f2b8781d.js","/_next/static/chunks/916.4bb666147bdce903.js","/_next/static/chunks/app/_not-found/page-b7d12999255b699e.js","/_next/static/chunks/app/error-1dcffada43a349d6.js","/_next/static/chunks/app/layout-9974d713ae096778.js","/_next/static/chunks/app/not-found-0f3b16a8e1b3e0e4.js","/_next/static/chunks/app/page-a0d3b40bb21d3f85.js","/_next/static/chunks/app/privacy/page-c11620d15fd16618.js","/_next/static/chunks/app/terms/page-0618f2e67ca91750.js","/_next/static/chunks/b6261da7-736e5ed275a9f3f9.js","/_next/static/chunks/framework-ce90874879698fa9.js","/_next/static/chunks/main-a957f73af06e0f8e.js","/_next/static/chunks/main-app-9ac8c090ce42f855.js","/_next/static/chunks/pages/_app-4ac90624e6cd28d1.js","/_next/static/chunks/pages/_error-6e39b6cb0a7b1058.js","/_next/static/chunks/polyfills-42372ed130431b0a.js","/_next/static/chunks/webpack-ed06731a2c4cc5c2.js","/_next/static/css/0797c8d6f7911a16.css","/_next/static/css/41e74d7e0b452216.css","/_next/static/css/e5301886a7676920.css","/_next/static/css/f27a80ead7bdeb2c.css","/_next/static/media/011e180705008d6f-s.woff2","/_next/static/media/02d147818de8ff73-s.woff2","/_next/static/media/06ea81b3e073311a-s.woff2","/_next/static/media/19cfc7226ec3afaa-s.woff2","/_next/static/media/21350d82a1f187e9-s.woff2","/_next/static/media/4fcd55e2c741afb8-s.p.woff2","/_next/static/media/50442c722a79ac21-s.woff2","/_next/static/media/521b0b6b6b9cdabe-s.woff2","/_next/static/media/58f386aa6b1a2a92-s.woff2","/_next/static/media/7ba5fb2a8c88521c-s.woff2","/_next/static/media/8e9860b6e62d6359-s.woff2","/_next/static/media/92eeb95d069020cc-s.woff2","/_next/static/media/98e207f02528a563-s.woff2","/_next/static/media/99dcf268bda04fe5-s.woff2","/_next/static/media/9c64f011638cd34c-s.woff2","/_next/static/media/adc34f647e3c68e5-s.woff2","/_next/static/media/ba9851c3c22cd980-s.woff2","/_next/static/media/c5fe6dc8356a8c31-s.woff2","/_next/static/media/c637fb3228c0895e-s.woff2","/_next/static/media/ce8945984c06f9a5-s.woff2","/_next/static/media/d29838c109ef09b4-s.woff2","/_next/static/media/d3ebbfd689654d3a-s.woff2","/_next/static/media/df0a9ae256c0569c-s.woff2","/_next/static/media/e158f6b7b897efae-s.woff2","/_next/static/media/e40af3453d7c920a-s.woff2","/_next/static/media/e4af272ccee01ff0-s.p.woff2","/_next/static/media/ef4d5661765d0e49-s.woff2","/_next/static/media/fc547ea07950095c-s.woff2","/_next/static/media/fc9c2cc8d6c2e757-s.woff2"];
+        
+        // Stable, non-hashed entry points only. Hashed assets come from PRECACHE_ASSETS.
+        const PRECACHE_URLS = ['/', '/docs/Vik_Resume_Final.pdf'];
+        
+        // Small enough that a slow connection makes progress between batches, large enough that
+        // ~66 files cost a handful of round-trip groups rather than sixty-six.
+        const PRECACHE_BATCH = 20;
+        
+        // The current generation plus the one before it. A page still running build N must find
+        // build N's chunks after build N+1 activates.
+        const KEEP_GENERATIONS = 2;
+        
+        // Not prefixed with CACHE_PREFIX, so the generation cleanup never eats its own ledger.
+        const LEDGER_CACHE = 'fm-generations';
+        const LEDGER_URL = '/__fm-generations__';
+        
+        self.addEventListener('install', (event) => {
+          event.waitUntil(
+            (async () => {
+              const cache = await caches.open(CACHE_NAME);
+              // The shell is all-or-nothing: without it there is no offline page at all.
+              await cache.addAll(PRECACHE_URLS);
+        
+              if (!Array.isArray(PRECACHE_ASSETS)) {
+                throw new Error('[sw] PRECACHE_ASSETS is not an array — the build did not inject the manifest');
+              }
+        
+              // The manifest is best-effort. One 404 — a file pruned after the manifest was
+              // written, a request that raced the deploy — must not abort the install and leave
+              // the visitor with no precache at all, which is what a single addAll() would do.
+              const failed = [];
+              for (let i = 0; i < PRECACHE_ASSETS.length; i += PRECACHE_BATCH) {
+                const batch = PRECACHE_ASSETS.slice(i, i + PRECACHE_BATCH);
+                const results = await Promise.allSettled(batch.map((asset) => cache.add(asset)));
+                results.forEach((result, index) => {
+                  if (result.status === 'rejected') failed.push(batch[index]);
+                });
+              }
+              if (failed.length) {
+                console.warn(`[sw] ${failed.length}/${PRECACHE_ASSETS.length} precache entries failed`, failed);
+              }
+        
+              await self.skipWaiting();
+            })(),
+          );
+        });
+        
+        self.addEventListener('activate', (event) => {
+          event.waitUntil(
+            (async () => {
+              const ledger = await caches.open(LEDGER_CACHE);
+              let recorded = [];
+              try {
+                const stored = await ledger.match(LEDGER_URL);
+                if (stored) recorded = await stored.json();
+              } catch {
+                recorded = [];
+              }
+              if (!Array.isArray(recorded)) recorded = [];
+        
+              const generations = [CACHE_NAME, ...recorded.filter((name) => name !== CACHE_NAME)];
+              const keep = generations.slice(0, KEEP_GENERATIONS);
+              await ledger.put(
+                LEDGER_URL,
+                new Response(JSON.stringify(keep), { headers: { 'content-type': 'application/json' } }),
+              );
+        
+              const keys = await caches.keys();
+              await Promise.all(
+                keys
+                  .filter((key) => key.startsWith(CACHE_PREFIX) && !keep.includes(key))
+                  .map((key) => caches.delete(key)),
+              );
+              await self.clients.claim();
+            })(),
+          );
+        });
+        
+        /**
+         * Look a hashed sub-resource up in every surviving generation, not just this worker's own.
+         * This is the last line before a `Loading chunk … failed`: the page asking is running an
+         * older document, and the bytes it wants are in the older generation's cache.
+         *
+         * @param {Request} request
+         * @returns {Promise<Response|null>}
+         */
+        async function matchAcrossGenerations(request) {
+          const keys = await caches.keys();
+          for (const key of keys) {
+            if (!key.startsWith(CACHE_PREFIX)) continue;
+            const generation = await caches.open(key);
+            const hit = await generation.match(request, { ignoreSearch: true });
+            if (hit) return hit;
+          }
+          return null;
+        }
+        
+        self.addEventListener('fetch', (event) => {
+          const request = event.request;
+        
+          // Only same-origin GETs are cacheable. Let the browser handle the rest natively.
+          if (request.method !== 'GET') return;
+        
+          let url;
+          try {
+            url = new URL(request.url);
+          } catch {
+            return;
+          }
+          if (url.origin !== self.location.origin) return;
+        
+          // Range requests (media streaming) must reach the network for 206 responses; caching a
+          // partial response would corrupt playback. The hero/MiniVic video relies on this.
+          if (request.headers.has('range')) return;
+        
+          // Next.js dev HMR is never cached (keeps `npm run dev` reloads live).
+          if (url.pathname.startsWith('/_next/webpack-hmr')) return;
+        
+          event.respondWith(
+            (async () => {
+              const cache = await caches.open(CACHE_NAME);
+        
+              // Navigations: network-first. The freshly fetched document also refreshes the
+              // offline shell, so going offline right after a deploy strands nobody on the
+              // build before last. Only a network failure reaches the cache.
+              if (request.mode === 'navigate') {
+                try {
+                  const fresh = await fetch(request);
+                  if (fresh && fresh.status === 200 && fresh.type === 'basic') {
+                    cache.put('/', fresh.clone());
+                  }
+                  return fresh;
+                } catch (error) {
+                  const shell = (await cache.match(request)) || (await cache.match('/'));
+                  if (shell) return shell;
+                  // Offline with nothing precached: the failure is the honest answer.
+                  throw error;
+                }
+              }
+        
+              // Everything else: cache-first. These URLs are content-hashed, so a hit is the
+              // right bytes by construction.
+              const cached = await cache.match(request);
+              if (cached) return cached;
+        
+              // A hashed build asset. If the network says it is gone, the page asking is running a
+              // document from a build Firebase no longer serves — the deploy-skew case.
+              const isBuildAsset = url.pathname.startsWith('/_next/static/');
+        
+              try {
+                const response = await fetch(request);
+                // Cache successful, fully-formed same-origin responses for offline replay.
+                if (response && response.status === 200 && response.type === 'basic') {
+                  cache.put(request, response.clone());
+                  return response;
+                }
+                if (isBuildAsset && response && response.status === 404) {
+                  const rescued = await matchAcrossGenerations(request);
+                  if (rescued) return rescued;
+                }
+                return response;
+              } catch (error) {
+                // Offline. Navigations never reach here — they are handled above — so this is a
+                // sub-resource: try once more ignoring the query string, which rescues an asset
+                // cached under a cache-busting parameter the caller has since changed.
+                const fallback = await cache.match(request, { ignoreSearch: true });
+                if (fallback) return fallback;
+                if (isBuildAsset) {
+                  const rescued = await matchAcrossGenerations(request);
+                  if (rescued) return rescued;
+                }
+                throw error;
+              }
+            })(),
+          );
+        });
+        
+      operator: 'match'
+      stack: |-
+        TestContext.<anonymous> (file:///root/forgotten-mistory/.claude/worktrees/w3-rm1/tests/sw_strategy.test.mjs:138:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..4
+not ok 53 - every deploy invalidates the precache
+  ---
+  duration_ms: 114.493344
+  type: 'suite'
+  location: '/root/forgotten-mistory/.claude/worktrees/w3-rm1/tests/sw_strategy.test.mjs:89:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: an updated worker shows the new build without being asked
+    # Subtest: reloads the page once on controllerchange
+    ok 1 - reloads the page once on controllerchange
+      ---
+      duration_ms: 0.226572
+      type: 'test'
+      ...
+    # Subtest: guards the reload with a sessionStorage flag, so a failing worker cannot loop
+    ok 2 - guards the reload with a sessionStorage flag, so a failing worker cannot loop
+      ---
+      duration_ms: 59.606136
+      type: 'test'
+      ...
+    # Subtest: still offers the explicit Reload action for a worker that is merely waiting
+    ok 3 - still offers the explicit Reload action for a worker that is merely waiting
+      ---
+      duration_ms: 0.543515
+      type: 'test'
+      ...
+    1..3
+ok 54 - an updated worker shows the new build without being asked
+  ---
+  duration_ms: 60.727704
+  type: 'suite'
+  ...
+# Subtest: the worker precaches the build it shipped with
+    # Subtest: declares a build-time PRECACHE_ASSETS placeholder in the source
+    ok 1 - declares a build-time PRECACHE_ASSETS placeholder in the source
+      ---
+      duration_ms: 0.246222
+      type: 'test'
+      ...
+    # Subtest: caches the manifest in batches that survive an individual 404
+    ok 2 - caches the manifest in batches that survive an individual 404
+      ---
+      duration_ms: 0.226692
+      type: 'test'
+      ...
+    # Subtest: stamps out/sw.js with a non-empty manifest of exactly this build's static files
+    ok 3 - stamps out/sw.js with a non-empty manifest of exactly this build's static files
+      ---
+      duration_ms: 11.992126
+      type: 'test'
+      ...
+    1..3
+ok 55 - the worker precaches the build it shipped with
+  ---
+  duration_ms: 12.64962
+  type: 'suite'
+  ...
+# Subtest: activate keeps the previous generation alive
+    # Subtest: keeps two cache generations, not one
+    ok 1 - keeps two cache generations, not one
+      ---
+      duration_ms: 0.269122
+      type: 'test'
+      ...
+    # Subtest: deletes only the generations outside the keep set
+    ok 2 - deletes only the generations outside the keep set
+      ---
+      duration_ms: 0.09028
+      type: 'test'
+      ...
+    # Subtest: records the generation order so "previous" is knowable, not guessed
+    ok 3 - records the generation order so "previous" is knowable, not guessed
+      ---
+      duration_ms: 0.082352
+      type: 'test'
+      ...
+    # Subtest: rescues a 404 for a hashed chunk from any surviving generation
+    ok 4 - rescues a 404 for a hashed chunk from any surviving generation
+      ---
+      duration_ms: 0.152781
+      type: 'test'
+      ...
+    1..4
+ok 56 - activate keeps the previous generation alive
+  ---
+  duration_ms: 0.756296
+  type: 'suite'
+  ...
+# (node:106475) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///root/forgotten-mistory/.claude/worktrees/w3-rm1/lib/visemeSchedule.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /root/forgotten-mistory/.claude/worktrees/w3-rm1/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: VS-01: cues are sorted, every tEnd > tStart, and no two cues overlap
+ok 57 - VS-01: cues are sorted, every tEnd > tStart, and no two cues overlap
+  ---
+  duration_ms: 14.961257
+  type: 'test'
+  ...
+# Subtest: VS-02: cues cover [0, durationSeconds] and every gap is an explicit viseme-0 cue
+ok 58 - VS-02: cues cover [0, durationSeconds] and every gap is an explicit viseme-0 cue
+  ---
+  duration_ms: 0.470994
+  type: 'test'
+  ...
+# Subtest: VS-03: every visemeIndex is an index of the existing VISEME_SHAPES set
+ok 59 - VS-03: every visemeIndex is an index of the existing VISEME_SHAPES set
+  ---
+  duration_ms: 52.409885
+  type: 'test'
+  ...
+# Subtest: VS-04: no cue is shorter than MIN_CUE_S = 0.04 s
+ok 60 - VS-04: no cue is shorter than MIN_CUE_S = 0.04 s
+  ---
+  duration_ms: 4.437005
+  type: 'test'
+  ...
+# Subtest: VS-05: the rule table maps th sh oo m f s ng to the visemeMap.ts indices
+ok 61 - VS-05: the rule table maps th sh oo m f s ng to the visemeMap.ts indices
+  ---
+  duration_ms: 0.304372
+  type: 'test'
+  ...
+# Subtest: VS-06: buildSchedule is deterministic — byte-identical JSON across runs
+ok 62 - VS-06: buildSchedule is deterministic — byte-identical JSON across runs
+  ---
+  duration_ms: 0.842927
+  type: 'test'
+  ...
+# Subtest: VS-07: a >=60 ms punctuation gap yields a viseme-0 cue; a <60 ms gap is absorbed
+ok 63 - VS-07: a >=60 ms punctuation gap yields a viseme-0 cue; a <60 ms gap is absorbed
+  ---
+  duration_ms: 0.522625
+  type: 'test'
+  ...
+# Subtest: VS-08: the real greeting schedule matches the shipped MP3, three ways
+ok 64 - VS-08: the real greeting schedule matches the shipped MP3, three ways
+  ---
+  duration_ms: 90.267783
+  type: 'test'
+  ...
+1..64
+# tests 150
+# suites 29
+# pass 148
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 95612.81025

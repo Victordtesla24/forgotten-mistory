@@ -1,0 +1,144 @@
+{
+  "task_id": "t_w3_jdg",
+  "judge": "rev-w3-judge",
+  "role": "reviewer / 3rd_party_independent_adversarial_review",
+  "judged_utc": "2026-09-06T07:05:00Z",
+  "verdict_doc": "docs/delivery/evidence/v10-20260905T0515Z/W3-JUDGE/verdict.md",
+  "bar": "artifacts/kanban/INBOX/OWNER-DIRECTIVE-20260906T0529Z.md",
+  "weights": { "D1": 0.30, "D2": 0.30, "D3": 0.10, "D4": 0.15, "D5": 0.15, "D6": "reported", "D7": "reported" },
+  "aq_ship_bar": "mean >= 4.0 and no criterion below 3",
+  "evidence_note": "Both prototypes ran at reduced 'proof' quality on SwiftShader; neither has been seen at its designed quality. B's capture was superseded mid-judging (see verdict.md section 5); this verdict scores the 06:37-06:38Z set.",
+
+  "A": {
+    "name": "title-sequence school",
+    "spec": "docs/architecture/CINEMATIC-VFX-v1-A.md",
+    "tasks": "docs/architecture/CINEMATIC-VFX-TASKS-A.json",
+    "frames": "docs/delivery/evidence/v10-20260905T0515Z/W3-DIR-A/",
+    "D1": 7,
+    "D1_note": "Removal total (28 rows, slice-bound), chroma 0/255 measured on 5 frames; craft half only partly delivered - no beam edge, the occluder is an elliptical matte (my_avatar.avif hasAlpha false), and 41% of tiles carry no measurable structure. Scored 8 against the FAIL baseline alone; reduced to 7 once B's 06:37Z capture gave a same-host comparison.",
+    "D2": 6.5,
+    "D2_note": "AQ mean 3.25 x 2. Below the ship bar and AQ-02=2 is below the no-criterion-under-3 floor.",
+    "D3": 6,
+    "D3_note": "18 gates with methods and thresholds, but CQ-01/02/05/18 are specified in WCAG relative luminance and measured in gamma-encoded sRGB (proto/cinematic-A/measure.mjs:17); CQ-04 measures the H1 rect not the ink; CQ-18 unsatisfiable by an asymmetric key.",
+    "D4": 8,
+    "D4_note": "0 new dependencies; keeps per-section canvases so 14 slices are genuinely independent and <=30 min; stills rendered from the shader inside build:static. A5 instrument bus lands after A1-A4.",
+    "D5": 7,
+    "D5_note": "DOM h1 keeps LCP and a11y; reduced-motion frame verified identical to t3/t5; G-MV1 held. Risks: 19.1% of H1 ink px below 4.5:1 at 1440 t=0.5 and 45.1% at 390 t=3; A14 (rev7 P0 chrome) is 14th of 14.",
+    "D6_minutes_first_visible_ship": 30,
+    "D7_minutes_credible_hero_on_interim_frame": 30,
+    "AQ": { "AQ-01": 3, "AQ-02": 2, "AQ-03": 4, "AQ-04": 3, "AQ-05": 3, "AQ-06": 4, "AQ-07": 4, "AQ-08": 3, "mean": 3.25, "clears_ship_bar": false, "fails": ["mean 3.25 < 4.0", "AQ-02 = 2 < 3 floor"] },
+    "total": 6.90
+  },
+
+  "B": {
+    "name": "simulation school",
+    "spec": "docs/architecture/CINEMATIC-VFX-v1-B.md",
+    "tasks": "docs/architecture/CINEMATIC-VFX-TASKS-B.json",
+    "frames": "docs/delivery/evidence/v10-20260905T0515Z/W3-DIR-B/",
+    "D1": 8,
+    "D1_note": "35 removal rows, chroma 0/255 measured; the only hero frame with a legible key, visible atmosphere and the subject lit inside the volume. Down for the 390 statement crossing the face and a finish measured at half its authored grain.",
+    "D2": 7.25,
+    "D2_note": "AQ mean 3.625 x 2. Below the 4.0 mean bar but no criterion below 3.",
+    "D3": 8,
+    "D3_note": "Per-viewport thresholds; instrument distinguishes display luma from relative luminance; self-reports its own failures; CQ-04a/b supersede the brief's unattainable 0.35 with a strictly stronger pair. Down because CQ-02 is not reproducible (author 0.10121 vs my 0.3636 on identical pixels) and CQ-06/CQ-03 fail on its own prototype.",
+    "D4": 6,
+    "D4_note": "0 new dependencies and the stack proven headless with 0 pageerrors, but B-07 (one camera path across six sections, 30 min, app/page.tsx + all six mounts) is not a 30-minute slice and blocks B-08..B-12; material far heavier than A's.",
+    "D5": 5,
+    "D5_note": "4.5:1 breached in its own frames (own instrument: 4.415 at 1440, 4.233 at 390; my p95 probe of the name box: 3.86); one WebGLRenderer for the document concentrates the blast radius in a repo that has shipped a page-wide GPU crash (18c6beb) and forecloses off-screen parking; B-13 (G-MV1) is 13th of 15 behind B-07.",
+    "D6_minutes_first_visible_ship": 45,
+    "D7_minutes_credible_hero_on_interim_frame": 75,
+    "AQ": { "AQ-01": 4, "AQ-02": 4, "AQ-03": 3, "AQ-04": 4, "AQ-05": 3, "AQ-06": 3, "AQ-07": 4, "AQ-08": 4, "mean": 3.625, "clears_ship_bar": false, "fails": ["mean 3.625 < 4.0"] },
+    "total": 7.03
+  },
+
+  "rederived_measurements": {
+    "instrument": "python3 + numpy + PIL; WCAG relative luminance (sRGB -> linear -> 0.2126R+0.7152G+0.0722B); 64x64 tiles at sigma<0.01 for flat-fill; max(R,G,B)-min(R,G,B) for chroma",
+    "A": [
+      { "frame": "W3-DIR-A/proto-1440-t3.png", "metric": "luma_range_p99_minus_p1", "mine": 0.3697, "author": 0.6237, "gate": "CQ-01 >= 0.85", "verdict": "FAIL in both spaces" },
+      { "frame": "W3-DIR-A/proto-1440-t3.png", "metric": "flat_fill_ratio", "mine": 0.4123, "author": 0.0292, "gate": "CQ-02 <= 0.15", "verdict": "author PASS inverts to FAIL in the gate's own colour space" },
+      { "frame": "W3-DIR-A/proto-390-t3.png", "metric": "luma_range", "mine": 0.6490, "author": 0.7957, "gate": "CQ-01 >= 0.85", "verdict": "FAIL" },
+      { "frame": "all 5 A frames probed", "metric": "max_chroma_255", "mine": 0, "author": 0, "gate": "CQ-10 <= 2/255", "verdict": "PASS, independently confirmed" },
+      { "frame": "W3-DIR-A/proto-1440-t0_5.png", "metric": "pct_H1_ink_px_below_4.5:1", "mine": 19.1, "author": "not instrumented", "gate": "CQ-14 >= 4.5:1, 0 failing px", "verdict": "FAIL" },
+      { "frame": "W3-DIR-A/proto-390-t3.png", "metric": "pct_H1_ink_px_below_4.5:1", "mine": 45.1, "author": "not instrumented", "gate": "CQ-14", "verdict": "FAIL" }
+    ],
+    "B": [
+      { "frame": "W3-DIR-B/proto-1440-t3.png", "metric": "luma_range_p99_minus_p1", "mine": 0.9172, "author": 0.9098, "gate": "CQ-01 >= 0.85", "verdict": "PASS, p99 0.9216 not clipped" },
+      { "frame": "W3-DIR-B/proto-390-t3.png", "metric": "luma_range", "mine": 0.9093, "author": 0.85098, "gate": "CQ-01 >= 0.80 at 390", "verdict": "PASS" },
+      { "frame": "W3-DIR-B/proto-1440-t3.png", "metric": "flat_fill_ratio", "mine": 0.3636, "author": 0.10121, "gate": "CQ-02 <= 0.15", "verdict": "irreproducible gate - author PASS, my FAIL, same pixels" },
+      { "frame": "W3-DIR-B t0.5 -> t3", "metric": "mean_luma_temporal", "mine": [0.0112, 0.0924], "author": "range 0.19608 -> 0.9098", "gate": "CQ-04b entry beat", "verdict": "a real enter beat exists" },
+      { "frame": "all 9 B frames", "metric": "max_chroma_255", "mine": 0, "author": 0, "gate": "CQ-10 <= 2/255", "verdict": "PASS, independently confirmed" },
+      { "frame": "W3-DIR-B/proto-1440-t3.png", "metric": "name_box_ground_p95_rel_lum", "mine": 0.2016, "author": 0.18782, "gate": "CQ-04a ceiling <= 0.17", "verdict": "FAIL - my white-vs-p95 3.86:1, author whiteOnGroundContrastAtWorstT 4.415:1" },
+      { "frame": "all 9 B frames", "metric": "grain_sigma", "mine": "not re-derived", "author": [0.00736, 0.00974], "gate": "CQ-06 sigma in [0.010, 0.030]", "verdict": "FAIL on author's own numbers, authored 0.018" },
+      { "frame": "W3-DIR-B/measurements.json", "metric": "layer_parallax_pairwise_separation", "author": [1.4524, 1.1915, 1.1750, 1.2903], "gate": "CQ-03 >= 3 layers with pairwise >= 1.35", "verdict": "FAIL - 1 of 4 pairs clears 1.35" }
+    ]
+  },
+
+  "winner": "B",
+  "winner_margin": 0.13,
+  "winner_rationale": "B wins on the frame, not on the plan. Its hero is the only one with a legible key, visible atmosphere and the subject lit inside the volume; it is the only one passing CQ-01 honestly in the gate's own colour space (0.9172, p99 0.9216 unclipped) and the only one with no AQ criterion below 3. The margin is 0.13/10 and is not decisive: A's delivery plan is materially safer and faster (30 min to a credible hero vs >=75). Synthesis = B's image on A's architecture and slice plan.",
+  "neither_clears_bar": true,
+  "bar_gap": "A: AQ mean 3.25 with AQ-02=2 (fails mean and floor). B: AQ mean 3.625 (fails mean only). Exact fix for B to clear: must_fix 1, 2, 3 and 5.",
+
+  "grafts": [
+    "A's per-section canvas architecture replaces B's single WebGLRenderer: keep every canvas behind components/gl/Scene.tsx + useGLCapability.ts and rebuild B's volume as a shared light model plus shared post stack instantiated per section",
+    "A's slice ordering and first ship: slice 1 stays a two-file shader change on the interim black frame (A1's shape) so the first visible ship is 30 min, not >=75; B's volume lands into that shader, not into a new World.tsx",
+    "A's still pipeline: stills rendered from the shader inside build:static (A section 2.5, R-9), not a separate world_stills.mjs - drift becomes structurally impossible",
+    "A's CQ-15 anamorphic signature (bright-mask H/V energy >= 1.6) and its finish stack specified to the tap (streak 2x9 at 1/4 res on L>0.72, halation 5-tap at 0.18, grain sigma 0.018 at 12 Hz, cos^4 edge falloff) - B's finish is under-specified and measures at half its authored grain",
+    "A's dependency-decision table (section 2.2): every rejected library priced in kB against the specific fence it fails, carried verbatim as the synthesis dependency contract",
+    "A's supersession register (section 5.4) naming exactly which TC-HERO-PLATE-* / TC-HERO-SET-04/05 cases die and which stronger case replaces each, in the same slice",
+    "A's four-width geometry tables (1440/1280/834/390) with the closing assertion 'H1 crosses the figure by >= 40 px at all four', which closes rev7 F-5",
+    "A's DPR cap of 1.5 below 834 px plus the IntersectionObserver parking rule (A R-3), possible only once per-section canvases are restored",
+    "A's CQ-18 edge-darkness gate, restated per must_fix 7 - B has no edge-darkness instrument at all"
+  ],
+
+  "must_fix": [
+    "Grain into band: B measures sigma 0.00736-0.00974 on all nine frames against its own authored 0.018 and its own CQ-06 floor of 0.010; raise it, re-measure at high quality, re-run AQ-06",
+    "Layer separation: B declares five layers but pairwise separation [1.4524, 1.1915, 1.1750, 1.2903] clears 1.35 on only 1 of 4 pairs; re-space the volume, do not re-word CQ-03",
+    "Enforce the 0.17 ground ceiling instead of reporting it: B's own instrument records maxP95RelLuminance 0.18782 (1440) / 0.19807 (390) and whiteOnGroundContrastAtWorstT 4.415 / 4.233, both under 4.5:1; my independent probe of the name box gives 3.86:1. The shader must receive the text rects and clamp inside them, gated per-pixel at every t",
+    "Fix both instruments before quoting another number: A's proto/cinematic-A/measure.mjs:17 applies Rec.709 coefficients to gamma-encoded sRGB while CQ-01/02/05/18 specify relative luminance (CQ-02 flips PASS->FAIL when corrected); B's CQ-02 is under-specified enough that author read 0.10121 and I read 0.3636 from identical pixels. Pin colour space, text-rect exclusion and tile grid in the gate text, then re-baseline",
+    "The 390 composition, both directions: B's three-line statement runs across the face and collar; A's photograph sits behind the ledger and action row with DOWNLOAD CV the dimmest element in the fold. 390 is the width the rev7 P0s live at",
+    "CQ-01 must be a triple, not a single number: p99-p1 >= 0.85 AND clipped-white share <= 0.5% AND crushed-black share <= 25%, so neither crushing (A, p1 0.0015 p99 0.371) nor clipping (B's superseded capture, p99 1.0000) buys the gate",
+    "Restate A's CQ-18 before grafting it: as worded it cannot be satisfied by an asymmetric key (measured 2.95-3.18 at 1440). Measure corner luma against the plane's own lit mean or the key-side edge",
+    "Capture parity at designed quality: every frame judged today was proof quality (A 8 steps / 2 dust layers / scale 0.42; B 1/4 res / 16 steps / 12000 particles vs 60000). Before AQ is re-scored the synthesis prototype must deliver four viewports x {gl, still} plus reduced-motion at high - 10 frames",
+    "Do not let the visual wave own the rev7 P0s: the 390 dock swallowing the CV tap and the 222x352 panel at 1366 sit 14th of 14 (A) and 13th of 15 (B); they belong in t_w3_p0a and must ship there independently",
+    "Record the capture supersession: B's first capture (3 frames, 06:31-06:33Z, mid-grey wash, p99 clipped at 1.0, no temporal beat) is superseded by the 06:37-06:38Z set; any future citation of B's frames must name which capture it means"
+  ],
+
+  "hard_no": [
+    "No troika-three-text, no postprocessing, no GSAP/ScrollTrigger, no Text3D typeface JSON - 18c6beb was exactly a second library owning a lifecycle it did not own; first-load JS measures 775103 B with the three chunk (681907 B) deferred",
+    "No single WebGLRenderer for the whole document (B section 2.1 / CQ-15 as written): one context loss would take all six sections' visuals in a repo that has already shipped a page-wide GPU crash, and it forecloses parking off-screen sections. CQ-15 must be rewritten to assert one shared light model, not one renderer, before it is carried",
+    "No gate passed by exposure - not by crushing to black, not by clipping to white; SPD may never be raised by darkening the frame, and PLANE-2's lit-mass floor (>= 0.045) is checked together with CQ-01",
+    "No canvas or MSDF text for the name - it deletes the text LCP candidate and the a11y object and raises stage-plane dominance by hiding ink from the instrument that measures it",
+    "No text rect whose ground exceeds 0.17 relative luminance at any t - B's own contract, currently breached at 0.188 / 0.198",
+    "No SwiftShader number quoted as an fps claim - __fm.renderer() recorded on every perf row or the row is void; every frame-time number produced today is structural only",
+    "Gold stays the sourced-claim mark and nothing else - no shader receives a gold uniform, and the hero's three figures stay self-reported (CT-10)",
+    "No bare removal - every slice lands its replacement in the same commit as the element it removes, and TC-NFR-DEADCSS kills the styles in that same commit",
+    "G-MV1 is not negotiable at any slice order - Ask Mini Vic is never display:none below 834 px, and painted <=> pressable is one state",
+    "No Marvel/Disney name, mark, asset or claim in any shipped string - study reference only, never a claim"
+  ],
+
+  "recruiter_sentences": {
+    "B_1440": "A delivery lead in Melbourne - sixteen years, currently on the ATO's Payday Super program - and he was standing in the light on his own page.",
+    "B_390": "Good-looking page, but I lost the sentence that says what he does behind his own photograph.",
+    "A_1440": "A delivery lead in Melbourne, sixteen years, ATO Payday Super - one dark frame with a single light across it.",
+    "A_390": "I got his name and his three numbers, but the photograph was a smudge behind the buttons and I nearly missed 'Download CV'.",
+    "owner_fail_baseline": "A name on a black label over a grey blur."
+  },
+
+  "not_proven": [
+    "frame time on any real GPU - SwiftShader only, structural, never an fps claim",
+    "LCP / CLS",
+    "bundle deltas for either direction",
+    "any behaviour at 1280x800 or 834x1194",
+    "any ?gl=off still",
+    "any section other than the hero",
+    "either direction at its own designed quality",
+    "every AQ-08 score - mechanism-scored, marked as such at the score"
+  ],
+
+  "files_changed": [
+    "docs/delivery/evidence/v10-20260905T0515Z/W3-JUDGE/verdict.md",
+    "docs/delivery/evidence/v10-20260905T0515Z/W3-JUDGE/verdicts.json"
+  ],
+  "goal_complete": true
+}

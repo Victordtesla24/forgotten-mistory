@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CINEMATIC-VFX-v1-B — hero beat prototype (architecture spike)</title>
+<!--
+  docs/architecture/proto/cinematic-B/index.html
+
+  ARCHITECTURE SPIKE ONLY. Never imported by the app. Task t_w3_pb, stage 2 of
+  direction B (docs/architecture/CINEMATIC-VFX-v1-B.md).
+
+  What it proves: the first 6 s of the #hero beat of direction B — one
+  WebGLRenderer, one camera, one volume, one key light; the name assembled from
+  particles against a glyph raster and handed to the DOM <h1>; the figure lit by
+  the same light; halation, film grain, edge darkening and dither in one finish
+  pass; black and white only (the finish pass collapses to luma, so chroma is 0
+  by construction, not by discipline).
+
+  Determinism: window.__fmProto.render(t) is the only thing that advances the
+  world. There is no Date.now()/performance.now() anywhere in the render path.
+  The rAF loop exists for human viewing and stops the first time render(t) is
+  called from outside.
+
+  Quality switch: ?quality=proof shrinks the volume buffer to 1/4 res, the
+  raymarch to 16 steps / 3 light steps / 2 octaves and the particle count to
+  12 000 so one frame renders in seconds on SwiftShader. Default (?quality=high
+  or no param) is 1/2 res, 40 steps, 5 light steps, 3 octaves, 60 000 particles.
+
+  Words: verbatim from app/data/portfolio/hero.ts. Figure: the shipped still
+  public/assets/my_avatar.avif. No external network: three.js is imported from
+  /node_modules, fonts are host-local, no CDN, no analytics.
+-->
+<style>
+  :root{
+    /* Greys only. Every value has zero chroma by construction (r == g == b). */
+    --ink-900:#0A0A0A; --ink-800:#131313; --ink-700:#1C1C1C;
+    --white:#F6F6F6; --accent:#EBEBEB; --steel:#B8B8B8; --muted:#8C8C8C;
+    --font-heading:'Source Serif 4','Charter','Bitstream Charter',ui-serif,Georgia,'Times New Roman',serif;
+    --font-sans:'Inter',ui-sans-serif,system-ui,'Helvetica Neue',Arial,sans-serif;
+    --font-mono:'IBM Plex Mono','DejaVu Sans Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#000;color:var(--white);overflow:hidden}
+  body{
+    font-family:var(--font-sans);
+    -webkit-font-smoothing:antialiased;   /* no subpixel LCD fringing -> chroma stays 0 */
+    -moz-osx-font-smoothing:grayscale;
+    text-rendering:geometricPrecision;
+    overflow-x:hidden;
+  }
+  /* ---------- the world ---------- */
+  #gl{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0}
+  #glfail{position:fixed;inset:0;display:none;place-items:center;font-family:var(--font-mono);
+    font-size:12px;color:var(--steel);z-index:3}
+
+  /* ---------- the fold ---------- */
+  #hero{position:relative;z-index:2;width:100vw;height:100vh;min-height:100vh}
+  .abs{position:absolute}
+
+  /* 1440x900 geometry, straight off CINEMATIC-VFX-v1-B.md section 3.1.
+     Everything is authored in CSS px against a 1440x900 fold and scaled by the
+     --u variable so the frame is exact at the capture sizes. */
+  #eyebrow{
+    left:96px; top:238px; height:20px; line-height:20px;
+    font-family:var(--font-mono); font-size:12px; letter-spacing:0.16em;
+    text-transform:uppercase; color:var(--steel);
+  }
+  #name{
+    left:96px; top:300px; width:1008px; height:112px;
+    font-family:var(--font-heading); font-weight:600; font-size:92px; line-height:112px;
+    letter-spacing:-0.035em; color:var(--white); white-space:nowrap;
+    opacity:0;                            /* the particles hold the name until 1.45 s */
+    text-shadow:0 0 34px rgba(0,0,0,0.55);/* achromatic: keeps the ground contract honest */
+  }
+  #role{
+    left:96px; top:432px; height:30px; line-height:30px;
+    font-family:var(--font-sans); font-size:19px; letter-spacing:0.005em; color:var(--accent);
+  }
+  #statement{
+    left:96px; top:476px; width:584px; height:84px;
+    font-family:var(--font-sans); font-size:15px; line-height:24px; color:var(--steel);
+  }
+  #cta{
+    left:96px; top:600px; width:324px; height:44px; display:flex; gap:14px; align-items:center;
+  }
+  #cta a{
+    display:inline-flex; align-items:center; height:44px; padding:0 20px;
+    font-family:var(--font-sans); font-size:14px; letter-spacing:0.01em; text-decoration:none;
+  }
+  #cta .primary{background:var(--white); color:var(--ink-900); font-weight:600}
+  #cta .secondary{color:var(--white); border:1px solid rgba(246,246,246,0.34)}
+  #ledger{
+    left:96px; top:912px; width:1008px; display:flex; gap:64px;
+    font-family:var(--font-mono); font-size:12px; color:var(--steel);
+  }
+  #ledger .v{font-family:var(--font-heading);font-size:34px;color:var(--white);display:block}
+  #ledger .l{display:block;margin-top:6px;color:var(--accent)}
+  #ledger .s{display:block;margin-top:4px;color:var(--muted);font-size:11px}
+
+  /* 390x844 geometry, section 3.1 column four. */
+  @media (max-width:480px){
+    #eyebrow{left:20px; top:248px}
+    #name{left:20px; top:300px; width:350px; height:120px;
+          font-size:40px; line-height:60px; white-space:normal}
+    #role{left:20px; top:438px; width:350px; height:24px; line-height:24px; font-size:15px}
+    #statement{left:20px; top:478px; width:350px; height:90px; font-size:13px; line-height:20px}
+    #cta{left:20px; top:596px; width:350px; height:90px; flex-direction:column; align-items:stretch}
+    #cta a{justify-content:center}
+    #ledger{left:20px; top:868px; width:350px; flex-direction:column; gap:18px}
+    #ledger .v{font-size:26px}
+  }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="glfail">WebGL2 unavailable — the composition is the still (tier D).</div>
+
+<main id="hero">
+  <p class="abs" id="eyebrow">Melbourne, Australia</p>
+  <h1 class="abs" id="name">Vikram Deshpande</h1>
+  <p class="abs" id="role">Delivery leadership · AI solutions architecture</p>
+  <p class="abs" id="statement">Sixteen years leading delivery across government, banking and telecommunications, May 2010 to September 2026 — currently Scrum Master and Project Manager on the Australian Taxation Office's Payday Super program.</p>
+  <div class="abs" id="cta">
+    <a class="primary" href="#experience">See the evidence</a>
+    <a class="secondary" href="/docs/Vik_Resume_Final.pdf">Download CV</a>
+  </div>
+  <div class="abs" id="ledger">
+    <div><span class="v">≈92%</span><span class="l">evidence effort removed</span><span class="s">ATO Payday Super · 200+ SIT scenarios</span></div>
+    <div><span class="v">$5M+</span><span class="l">program portfolio led</span><span class="s">ANZ · 5+ squads, up to 40 practitioners</span></div>
+    <div><span class="v">10k+</span><span class="l">devices at P95 &lt; 200 ms</span><span class="s">ANZ · real-time telemetry platform</span></div>
+  </div>
+</main>
+
+<script type="importmap">
+{ "imports": {
+  "three": "/node_modules/three/build/three.module.js",
+  "three/addons/": "/node_modules/three/examples/jsm/"
+} }
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+
+/* ------------------------------------------------------------------ *
+ * 0. Configuration
+ * ------------------------------------------------------------------ */
+const params   = new URLSearchParams(location.search);
+const QUALITY  = params.get('quality') === 'proof' ? 'proof' : 'high';
+const REDUCED  = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DPR_CAP  = 1.5;
+
+const Q = QUALITY === 'proof'
+  ? { volScale: 0.25, steps: 16, lightSteps: 3, octaves: 2, particles: 12000, brightScale: 0.125 }
+  : { volScale: 0.50, steps: 40, lightSteps: 5, octaves: 3, particles: 60000, brightScale: 0.125 };
+
+/* The reduced-motion still is the rest beat, frozen. Direction B section 2.6:
+   tier D is a rendered artefact of tier A, not a different composition. */
+const REDUCED_T = 2.6;
+
+const TAN_HALF_FOV = Math.tan(38 * Math.PI / 360);   // fov 38deg
+const CAM_Z        = 6.0;
+const FIGURE_Z     = -2.4;
+const GRAIN_SIGMA  = 0.018;                          // authored target, CQ-06 band [0.010,0.030]
+
+/* ------------------------------------------------------------------ *
+ * 1. Renderer, camera, targets
+ * ------------------------------------------------------------------ */
+const canvas = document.getElementById('gl');
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' });
+} catch (e) {
+  document.getElementById('glfail').style.display = 'grid';
+  throw e;
+}
+renderer.outputColorSpace = THREE.LinearSRGBColorSpace;  // the finish pass owns the transfer
+renderer.setClearColor(0x000000, 1);
+renderer.autoClear = false;
+
+const RT_TYPE = renderer.capabilities.isWebGL2 ? THREE.HalfFloatType : THREE.UnsignedByteType;
+const rtOpts  = { type: RT_TYPE, depthBuffer: false, stencilBuffer: false,
+                  minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter,
+                  wrapS: THREE.ClampToEdgeWrapping, wrapT: THREE.ClampToEdgeWrapping };
+let rtVol    = new THREE.WebGLRenderTarget(2, 2, rtOpts);
+let rtScene  = new THREE.WebGLRenderTarget(2, 2, rtOpts);
+let rtBright = new THREE.WebGLRenderTarget(2, 2, rtOpts);
+
+const quadCam   = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+const worldCam  = new THREE.PerspectiveCamera(38, 1, 0.1, 40);
+worldCam.position.set(0, 0, CAM_Z);
+
+function fullscreenGeometry() {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1,-1,0, 3,-1,0, -1,3,0]), 3));
+  g.setAttribute('uv',       new THREE.BufferAttribute(new Float32Array([0,0, 2,0, 0,2]), 2));
+  return g;
+}
+const QUAD_VS = `
+varying vec2 vUv;
+void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
+
+/* ------------------------------------------------------------------ *
+ * 2. Shared GLSL — noise, density, phase
+ * ------------------------------------------------------------------ */
+const NOISE_GLSL = `
+float hash13(vec3 p){
+  p = fract(p * 0.1031);
+  p += dot(p, p.yzx + 33.33);
+  return fract((p.x + p.y) * p.z);
+}
+float vnoise(vec3 x){
+  vec3 i = floor(x), f = fract(x);
+  f = f * f * (3.0 - 2.0 * f);
+  float a = mix(mix(hash13(i + vec3(0,0,0)), hash13(i + vec3(1,0,0)), f.x),
+                mix(hash13(i + vec3(0,1,0)), hash13(i + vec3(1,1,0)), f.x), f.y);
+  float b = mix(mix(hash13(i + vec3(0,0,1)), hash13(i + vec3(1,0,1)), f.x),
+                mix(hash13(i + vec3(0,1,1)), hash13(i + vec3(1,1,1)), f.x), f.y);
+  return mix(a, b, f.z);
+}
+float fbm(vec3 p){
+  float s = 0.0, a = 0.5;
+  for (int i = 0; i < OCTAVES; i++){ s += a * vnoise(p); p = p * 2.03 + vec3(1.7, 0.9, -1.3); a *= 0.5; }
+  return s;
+}
+/* Two lobes.  A: the ceiling haze the key light rakes through.  B: the floor
+   pool the figure stands out of.  Between them a dark corridor at the height of
+   the type — that corridor is what keeps white text at 4.5:1 while the frame
+   still carries four stops (AQ-02, AQ-05, CQ-14). */
+float density(vec3 p, float t){
+  vec3 q = p;
+  q.x -= t * 0.052;
+  q.z += t * 0.021;
+  float f = fbm(q * 0.60 + vec3(0.0, t * 0.026, 0.0));
+  float lobeA = exp(-pow((p.y - 1.52) / 0.66, 2.0));
+  vec3  dB    = (p - vec3(1.55, -1.32, -1.05)) / vec3(1.70, 0.86, 1.90);
+  float lobeB = exp(-dot(dB, dB));
+  float shell = smoothstep(-9.0, -2.0, p.z) * smoothstep(4.2, -0.6, p.z);
+  float shape = max(lobeA * 0.92, lobeB * 1.06) * shell;
+  return smoothstep(0.36, 0.94, f) * shape * uDensity;
+}
+float hg(float c, float g){
+  float g2 = g * g;
+  return (1.0 - g2) / (12.566370614 * pow(1.0 + g2 - 2.0 * g * c, 1.5));
+}`;
+
+/* ------------------------------------------------------------------ *
+ * 3. Pass A — the volume, at Q.volScale
+ *
+ * Greyscale buys the four channels: R = in-scatter camera->figure,
+ * G = transmittance camera->figure, B = in-scatter figure->far,
+ * A = transmittance figure->far.  One target, no MRT, exact compositing.
+ * ------------------------------------------------------------------ */
+const volMat = new THREE.ShaderMaterial({
+  depthTest: false, depthWrite: false,
+  defines: { OCTAVES: Q.octaves, STEPS: Q.steps, LSTEPS: Q.lightSteps },
+  uniforms: {
+    uT:{value:0}, uAspect:{value:1}, uTanHalfFov:{value:TAN_HALF_FOV},
+    uCamZ:{value:CAM_Z}, uFigZ:{value:FIGURE_Z},
+    uKey:{value:new THREE.Vector3()}, uKick:{value:new THREE.Vector3()},
+    uKeyPow:{value:26.0}, uKickPow:{value:16.0},
+    uSigmaT:{value:1.55}, uSigmaS:{value:1.25}, uDensity:{value:1.0},
+    uJitter:{value:1.0}
+  },
+  vertexShader: QUAD_VS,
+  fragmentShader: `
+precision highp float;
+varying vec2 vUv;
+uniform float uT, uAspect, uTanHalfFov, uCamZ, uFigZ, uKeyPow, uKickPow, uSigmaT, uSigmaS, uDensity, uJitter;
+uniform vec3  uKey, uKick;
+${NOISE_GLSL}
+float shadow(vec3 p, vec3 L, float t){
+  vec3  d  = L - p;
+  float len = length(d);
+  d /= len;
+  float ds = min(len, 3.2) / float(LSTEPS);
+  float tau = 0.0;
+  for (int k = 0; k < LSTEPS; k++){
+    tau += density(p + d * (ds * (float(k) + 0.5)), t) * ds;
+  }
+  return exp(-tau * uSigmaS);
+}
+void main(){
+  vec2  ndc = vUv * 2.0 - 1.0;
+  vec3  ro  = vec3(0.0, 0.0, uCamZ);
+  vec3  rd  = normalize(vec3(ndc.x * uTanHalfFov * uAspect, ndc.y * uTanHalfFov, -1.0));
+
+  float tFig = (uFigZ - uCamZ) / rd.z;          // rd.z < 0, tFig > 0
+  float tEnd = 17.0;
+
+  /* blue-noise-ish start jitter: banding traded for grain, which the finish
+     pass then subsumes (direction B section 2.2 item 2). */
+  float jit = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);
+
+  float inA = 0.0, trA = 1.0, inB = 0.0, trB = 1.0;
+
+  float dt = tFig / float(STEPS);
+  for (int i = 0; i < STEPS; i++){
+    float tt = dt * (float(i) + mix(0.5, jit, uJitter));
+    vec3  p  = ro + rd * tt;
+    float d  = density(p, uT);
+    if (d > 0.0015){
+      vec3  lk = uKey  - p; float dk = length(lk);
+      vec3  lc = uKick - p; float dc = length(lc);
+      float li = uKeyPow  / (1.0 + dk * dk * 0.34) * shadow(p, uKey,  uT) * hg(dot(rd, lk / dk), 0.35)
+               + uKickPow / (1.0 + dc * dc * 0.30) * shadow(p, uKick, uT) * hg(dot(rd, lc / dc), 0.28);
+      float ext = d * uSigmaT * dt;
+      float att = exp(-ext);
+      inA += trA * (1.0 - att) * li;
+      trA *= att;
+    }
+  }
+
+  float dt2 = (tEnd - tFig) / float(STEPS);
+  for (int i = 0; i < STEPS; i++){
+    float tt = tFig + dt2 * (float(i) + mix(0.5, jit, uJitter));
+    vec3  p  = ro + rd * tt;
+    float d  = density(p, uT);
+    if (d > 0.0015){
+      vec3  lk = uKey  - p; float dk = length(lk);
+      vec3  lc = uKick - p; float dc = length(lc);
+      float li = uKeyPow  / (1.0 + dk * dk * 0.34) * shadow(p, uKey,  uT) * hg(dot(rd, lk / dk), 0.35)
+               + uKickPow / (1.0 + dc * dc * 0.30) * shadow(p, uKick, uT) * hg(dot(rd, lc / dc), 0.28);
+      float ext = d * uSigmaT * dt2;
+      float att = exp(-ext);
+      inB += trB * (1.0 - att) * li;
+      trB *= att;
+    }
+  }
+  gl_FragColor = vec4(inA, trA, inB, trB);
+}`
+});
+const volMesh = new THREE.Mesh(fullscreenGeometry(), volMat);
+const volScene = new THREE.Scene(); volScene.add(volMesh);
+
+/* ------------------------------------------------------------------ *
+ * 4. Pass B — the figure, composited into the volume at full resolution
+ * ------------------------------------------------------------------ */
+let figureOk = false;
+const figTex = new THREE.Texture();
+const figureLoaded = new Promise((resolve) => {
+  new THREE.TextureLoader().load('/public/assets/my_avatar.avif',
+    (tx) => {
+      tx.colorSpace = THREE.NoColorSpace;      // we linearise by hand
+      tx.minFilter = THREE.LinearFilter;
+      tx.magFilter = THREE.LinearFilter;
+      tx.wrapS = tx.wrapT = THREE.ClampToEdgeWrapping;
+      tx.generateMipmaps = false;
+      tx.needsUpdate = true;
+      compMat.uniforms.uFig.value = tx;
+      figureOk = true;
+      resolve(true);
+    },
+    undefined,
+    () => resolve(false));
+  setTimeout(() => resolve(figureOk), 6000);   // never hang the capture on a decode
+});
+
+const compMat = new THREE.ShaderMaterial({
+  depthTest: false, depthWrite: false,
+  uniforms: {
+    uVol:{value:null}, uFig:{value:figTex},
+    uFigRect:{value:new THREE.Vector4(0,0,1,1)},   // x0,y0,x1,y1 in screen uv (y up)
+    uFigCrop:{value:new THREE.Vector4(0.19,0.0,0.68,1.0)},
+    uMaskC:{value:new THREE.Vector2(0.55,0.44)}, uMaskR:{value:new THREE.Vector2(0.36,0.52)},
+    uT:{value:0}, uKeyScreen:{value:new THREE.Vector2(0.19,0.86)},
+    uFigGain:{value:1.0}, uAmbient:{value:0.022}
+  },
+  vertexShader: QUAD_VS,
+  fragmentShader: `
+precision highp float;
+varying vec2 vUv;
+uniform sampler2D uVol, uFig;
+uniform vec4  uFigRect, uFigCrop;
+uniform vec2  uMaskC, uMaskR, uKeyScreen;
+uniform float uT, uFigGain, uAmbient;
+
+float toLinear(float c){ return c <= 0.04045 ? c / 12.92 : pow((c + 0.055) / 1.055, 2.4); }
+
+void main(){
+  vec4 V = texture2D(uVol, vUv);
+
+  /* --- the figure plate: one plane at z = -2.4, lit by the same key --- */
+  vec2 f = (vUv - uFigRect.xy) / max(uFigRect.zw - uFigRect.xy, vec2(1e-4));
+  float inside = step(0.0, f.x) * step(f.x, 1.0) * step(0.0, f.y) * step(f.y, 1.0);
+  vec2 cuv = mix(uFigCrop.xy, uFigCrop.zw, vec2(f.x, f.y));
+  vec3 src = texture2D(uFig, cuv).rgb;
+  float plate = toLinear(dot(src, vec3(0.2126, 0.7152, 0.0722)));
+
+  /* the plate is a photograph: crush its own ambient sky, keep the modelling */
+  float body = smoothstep(0.030, 0.62, plate);
+
+  /* the light pool the figure stands in — an ellipse, feathered, in plate space */
+  vec2  m  = (f - uMaskC) / uMaskR;
+  float pool = exp(-dot(m, m) * 1.35);
+  pool *= smoothstep(0.0, 0.14, f.y) * smoothstep(1.0, 0.80, f.y);
+
+  /* the same key light, projected: the plate is brighter on the side it faces */
+  float rake = 0.52 + 0.48 * clamp(dot(normalize(uKeyScreen - vUv + vec2(1e-5)), vec2(-1.0, 0.30)) * 0.5 + 0.62, 0.0, 1.0);
+
+  float figA = inside * pool * smoothstep(0.02, 0.30, body);
+  float figR = body * rake * uFigGain;
+
+  /* --- compositing: front haze, figure, back haze, void --- */
+  float back  = V.z + V.w * uAmbient;
+  float L = V.x + V.y * (figA * figR + (1.0 - figA) * back);
+
+  gl_FragColor = vec4(vec3(L), 1.0);
+}`
+});
+const compMesh = new THREE.Mesh(fullscreenGeometry(), compMat);
+const compScene = new THREE.Scene(); compScene.add(compMesh);
+
+/* ------------------------------------------------------------------ *
+ * 5. Particles — the dust, and the name assembling out of it
+ * ------------------------------------------------------------------ */
+let pts = null, ptsGeom = null;
+const ptsMat = new THREE.ShaderMaterial({
+  transparent: true, depthTest: false, depthWrite: false,
+  blending: THREE.AdditiveBlending,
+  uniforms: {
+    uT:{value:0}, uAssemble:{value:0}, uRelease:{value:0},
+    uHeightPx:{value:900}, uTanHalfFov:{value:TAN_HALF_FOV}, uPR:{value:1},
+    uKey:{value:new THREE.Vector3()}, uKick:{value:new THREE.Vector3()},
+    uSizePx:{value:1.9}, uGain:{value:1.0}, uDrift:{value:1.0}
+  },
+  vertexShader: `
+precision highp float;
+attribute vec3 aHome;      // ambient position in the volume
+attribute vec3 aTarget;    // glyph position on the name plane
+attribute vec3 aSeed;      // per-particle randoms
+attribute float aKind;     // 1.0 = name particle, 0.0 = ambient dust
+uniform float uT, uAssemble, uRelease, uHeightPx, uTanHalfFov, uPR, uSizePx, uDrift;
+uniform vec3  uKey, uKick;
+varying float vBright;
+varying float vKind;
+
+vec3 drift(vec3 p, vec3 s, float t){
+  /* analytic, divergence-light advection: deterministic for a given t, which a
+     ping-pong GPGPU integrator is not.  The shipped slice B-01 uses the FBO
+     pair; this spike trades that for reproducible frames. */
+  float a = t * (0.16 + s.x * 0.22);
+  return p + uDrift * vec3(
+    0.30 * sin(a + s.y * 6.2831) + 0.10 * sin(a * 2.3 + s.z * 6.2831),
+    0.20 * cos(a * 0.87 + s.z * 6.2831) + 0.07 * sin(a * 1.9 + s.x * 6.2831),
+    0.24 * sin(a * 0.71 + s.x * 6.2831 + 1.7)
+  );
+}
+void main(){
+  vec3 home = drift(aHome, aSeed, uT);
+  vec3 back = drift(aHome + vec3(aSeed.x - 0.5, aSeed.y - 0.5, aSeed.z - 0.5) * 1.6, aSeed.yzx, uT + 2.2);
+  vec3 built = aTarget + (aSeed - 0.5) * 0.012;
+  vec3 p    = mix(home, built, aKind * uAssemble);
+  p         = mix(p, back, aKind * uRelease);
+
+  vec4 mv = modelViewMatrix * vec4(p, 1.0);
+  gl_Position = projectionMatrix * mv;
+  /* A pixel-authored size, not a world-authored one: additive dust must stay a
+     grain of light a few px across.  The depth term only gives near dust a
+     little more presence than far dust (AQ-02), clamped hard on both ends. */
+  gl_PointSize = uSizePx * uPR * clamp(6.0 / max(-mv.z, 0.5), 0.40, 2.60) * (0.55 + 0.9 * aSeed.z);
+
+  float dk = distance(p, uKey), dc = distance(p, uKick);
+  float li = 0.90 / (1.0 + dk * dk * 0.44) + 0.50 / (1.0 + dc * dc * 0.40);
+  float fog = exp(-max(0.0, -p.z + 1.0) * 0.14);
+  vBright = li * fog * (0.35 + 0.65 * aSeed.y);
+  vKind = aKind;
+}`,
+  fragmentShader: `
+precision highp float;
+varying float vBright;
+varying float vKind;
+uniform float uGain, uAssemble, uRelease;
+void main(){
+  vec2 d = gl_PointCoord - 0.5;
+  float r2 = dot(d, d);
+  if (r2 > 0.25) discard;
+  float a = exp(-r2 * 11.0);
+  /* name particles are handed to the DOM <h1>: they glow up into the crossfade
+     then release.  Ambient dust is unaffected. */
+  float kindGain = mix(0.16, 0.30 + 2.60 * uAssemble * (1.0 - uRelease), vKind);
+  gl_FragColor = vec4(vec3(vBright * a * uGain * kindGain), 1.0);
+}`
+});
+const ptsScene = new THREE.Scene();
+
+/* seeded PRNG so every build of the point cloud is identical */
+function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0;
+  let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+  return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+/* Rasterise the real name with the real face, then sample its ink. */
+function glyphPoints(count, box, w, h, twoLines, fontPx, lineH){
+  const c = document.createElement('canvas');
+  c.width = Math.max(2, Math.round(box.w)); c.height = Math.max(2, Math.round(box.h));
+  const g = c.getContext('2d', { willReadFrequently: true });
+  g.fillStyle = '#000'; g.fillRect(0, 0, c.width, c.height);
+  g.fillStyle = '#fff';
+  g.textBaseline = 'alphabetic';
+  const fam = getComputedStyle(document.getElementById('name')).fontFamily;
+  g.font = `600 ${fontPx}px ${fam}`;
+  if (twoLines){
+    g.fillText('Vikram',    0, lineH * 0.78);
+    g.fillText('Deshpande', 0, lineH * 0.78 + lineH);
+  } else {
+    g.fillText('Vikram Deshpande', 0, c.height * 0.80);
+  }
+  const img = g.getImageData(0, 0, c.width, c.height).data;
+  const rnd = mulberry32(0x5EED1);
+  const out = [];
+  let guard = 0;
+  while (out.length < count && guard < count * 400){
+    guard++;
+    const px = Math.floor(rnd() * c.width), py = Math.floor(rnd() * c.height);
+    if (img[(py * c.width + px) * 4] < 128) continue;
+    /* canvas px -> screen px -> world on the z = 0 plane */
+    const sx = box.x + px, sy = box.y + py;
+    const upp = (2 * CAM_Z * TAN_HALF_FOV) / h;
+    out.push((sx - w / 2) * upp, (h / 2 - sy) * upp, 0.0);
+  }
+  return out;
+}
+
+function buildParticles(w, h){
+  if (pts){ ptsScene.remove(pts); ptsGeom.dispose(); }
+  const N = Q.particles;
+  const nName = Math.floor(N * 0.62);
+  const small = w < 480;
+  const box = small ? { x:20, y:300, w:350, h:120 } : { x:96, y:300, w:1008, h:112 };
+  const glyphs = glyphPoints(nName, box, w, h, small, small ? 40 : 92, small ? 60 : 112);
+  const have = Math.floor(glyphs.length / 3);
+
+  const home = new Float32Array(N * 3), target = new Float32Array(N * 3);
+  const seed = new Float32Array(N * 3), kind = new Float32Array(N);
+  const rnd = mulberry32(0xC17E3A);
+  for (let i = 0; i < N; i++){
+    const isName = i < have;
+    kind[i] = isName ? 1 : 0;
+    /* ambient dust fills the two density lobes so the dust and the haze agree */
+    const lobe = rnd() < 0.55;
+    const hx = (rnd() * 2 - 1) * 3.9;
+    const hy = lobe ? 1.52 + (rnd() * 2 - 1) * 0.95 : -1.32 + (rnd() * 2 - 1) * 1.05;
+    const hz = lobe ? -1.2 + (rnd() * 2 - 1) * 3.2 : -1.05 + (rnd() * 2 - 1) * 2.4;
+    home[i*3] = hx; home[i*3+1] = hy; home[i*3+2] = hz;
+    if (isName){ target[i*3] = glyphs[i*3]; target[i*3+1] = glyphs[i*3+1]; target[i*3+2] = glyphs[i*3+2]; }
+    else { target[i*3] = hx; target[i*3+1] = hy; target[i*3+2] = hz; }
+    seed[i*3] = rnd(); seed[i*3+1] = rnd(); seed[i*3+2] = rnd();
+  }
+  ptsGeom = new THREE.BufferGeometry();
+  ptsGeom.setAttribute('aHome',   new THREE.BufferAttribute(home, 3));
+  ptsGeom.setAttribute('aTarget', new THREE.BufferAttribute(target, 3));
+  ptsGeom.setAttribute('aSeed',   new THREE.BufferAttribute(seed, 3));
+  ptsGeom.setAttribute('aKind',   new THREE.BufferAttribute(kind, 1));
+  ptsGeom.setAttribute('position',new THREE.BufferAttribute(home, 3));  // three needs one
+  ptsGeom.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 24);
+  pts = new THREE.Points(ptsGeom, ptsMat);
+  pts.frustumCulled = false;
+  ptsScene.add(pts);
+}
+
+/* ------------------------------------------------------------------ *
+ * 6. Pass C — bright-pass, and Pass D — the finish
+ * ------------------------------------------------------------------ */
+const brightMat = new THREE.ShaderMaterial({
+  depthTest:false, depthWrite:false,
+  uniforms:{ uSrc:{value:null}, uThresh:{value:0.62} },
+  vertexShader: QUAD_VS,
+  fragmentShader:`
+precision highp float; varying vec2 vUv; uniform sampler2D uSrc; uniform float uThresh;
+void main(){
+  float s = 0.0;
+  for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++)
+    s += texture2D(uSrc, vUv + vec2(float(i), float(j)) * 0.004).r;
+  s /= 9.0;
+  gl_FragColor = vec4(vec3(max(0.0, s - uThresh)), 1.0);
+}`
+});
+const brightMesh = new THREE.Mesh(fullscreenGeometry(), brightMat);
+const brightScene = new THREE.Scene(); brightScene.add(brightMesh);
+
+const finishMat = new THREE.ShaderMaterial({
+  depthTest:false, depthWrite:false,
+  uniforms:{
+    uScene:{value:null}, uBright:{value:null},
+    uRes:{value:new THREE.Vector2(1,1)}, uAspect:{value:1},
+    uT:{value:0}, uExposure:{value:1.0},
+    uHalation:{value:0.42}, uVignette:{value:0.60}, uGrain:{value:0.075},
+    uBrightTexel:{value:new THREE.Vector2(1,1)}
+  },
+  vertexShader: QUAD_VS,
+  fragmentShader:`
+precision highp float;
+varying vec2 vUv;
+uniform sampler2D uScene, uBright;
+uniform vec2  uRes, uBrightTexel;
+uniform float uAspect, uT, uExposure, uHalation, uVignette, uGrain;
+
+float toSRGB(float c){ c = clamp(c, 0.0, 1.0);
+  return c <= 0.0031308 ? c * 12.92 : 1.055 * pow(c, 1.0 / 2.4) - 0.055; }
+float h21(vec2 p){ return fract(sin(dot(p, vec2(41.7, 289.3))) * 43758.5453123); }
+/* Bayer 4x4 built arithmetically — GLSL ES 1.00 forbids dynamic indexing of a
+   local array in a fragment shader, so no lookup table. */
+float bayer2(float x, float y){ return mod(3.0 * y + 2.0 * x, 4.0); }
+float bayer4(vec2 p){
+  float x = mod(p.x, 4.0), y = mod(p.y, 4.0);
+  return (4.0 * bayer2(mod(x, 2.0), mod(y, 2.0)) + bayer2(floor(x * 0.5), floor(y * 0.5))) / 16.0;
+}
+void main(){
+  float L = texture2D(uScene, vUv).r * uExposure;
+
+  /* halation: achromatic, screen-blended, gathered from the 1/8-res bright pass */
+  float hb = 0.0, wsum = 0.0;
+  for (int i = -2; i <= 2; i++) for (int j = -2; j <= 2; j++){
+    vec2  o = vec2(float(i), float(j));
+    float w = exp(-dot(o, o) * 0.30);
+    hb   += texture2D(uBright, vUv + o * uBrightTexel * 1.35).r * w;
+    wsum += w;
+  }
+  hb /= wsum;
+
+  /* linear -> display */
+  float c = toSRGB(L);
+  float g = toSRGB(hb);
+  c = 1.0 - (1.0 - c) * (1.0 - g * uHalation);       // screen
+
+  /* edge darkening */
+  vec2 v = (vUv - 0.5) * vec2(uAspect, 1.0);
+  float vig = smoothstep(1.06, 0.30, length(v) * 1.34);
+  c *= mix(1.0, vig, uVignette);
+
+  /* film grain, luminance-weighted (shadows hold, midtones carry it) */
+  float n = h21(vUv * uRes + vec2(floor(uT * 24.0) * 17.13, 3.7)) - 0.5;
+  c += n * uGrain * (0.35 + 0.65 * smoothstep(0.0, 0.5, c));
+
+  /* ordered dither against 8-bit banding */
+  c += (bayer4(gl_FragCoord.xy) - 0.5) / 255.0;
+
+  c = clamp(c, 0.0, 1.0);
+  gl_FragColor = vec4(c, c, c, 1.0);                 // chroma 0 by construction
+}`
+});
+const finishMesh = new THREE.Mesh(fullscreenGeometry(), finishMat);
+const finishScene = new THREE.Scene(); finishScene.add(finishMesh);
+
+/* ------------------------------------------------------------------ *
+ * 7. Sizing
+ * ------------------------------------------------------------------ */
+let W = 0, H = 0, PR = 1;
+function resize(){
+  W = window.innerWidth; H = window.innerHeight;
+  PR = Math.min(window.devicePixelRatio || 1, DPR_CAP);
+  renderer.setPixelRatio(PR);
+  renderer.setSize(W, H, false);
+  const pw = Math.max(2, Math.round(W * PR)), ph = Math.max(2, Math.round(H * PR));
+  rtScene.setSize(pw, ph);
+  rtVol.setSize(Math.max(2, Math.round(pw * Q.volScale)), Math.max(2, Math.round(ph * Q.volScale)));
+  rtBright.setSize(Math.max(2, Math.round(pw * Q.brightScale)), Math.max(2, Math.round(ph * Q.brightScale)));
+
+  const aspect = W / H;
+  worldCam.aspect = aspect; worldCam.updateProjectionMatrix();
+  volMat.uniforms.uAspect.value = aspect;
+  finishMat.uniforms.uAspect.value = aspect;
+  finishMat.uniforms.uRes.value.set(pw, ph);
+  finishMat.uniforms.uBrightTexel.value.set(1 / (pw * Q.brightScale), 1 / (ph * Q.brightScale));
+  ptsMat.uniforms.uHeightPx.value = H;
+  ptsMat.uniforms.uPR.value = PR;
+  ptsMat.uniforms.uSizePx.value = W < 480 ? 1.7 : 2.3;
+
+  /* the figure plane's screen rect, section 3.1 */
+  const small = W < 480;
+  const r = small
+    ? { x0: -0.10 * W, y0: 0.06 * H, x1: 1.10 * W, y1: 1.06 * H }   // full-bleed, focal (195,620)
+    : { x0: 792 / 1440 * W, y0: 168 / 900 * H, x1: 1344 / 1440 * W, y1: 792 / 900 * H };
+  compMat.uniforms.uFigRect.value.set(r.x0 / W, 1 - r.y1 / H, r.x1 / W, 1 - r.y0 / H);
+  compMat.uniforms.uMaskC.value.set(small ? 0.50 : 0.55, small ? 1 - 620 / 844 : 0.44);
+  compMat.uniforms.uMaskR.value.set(small ? 0.30 : 0.36, small ? 0.30 : 0.52);
+  compMat.uniforms.uFigGain.value = small ? 0.92 : 1.0;
+
+  buildParticles(W, H);
+}
+
+/* ------------------------------------------------------------------ *
+ * 8. The beat — every time-dependent value, in one place
+ * ------------------------------------------------------------------ */
+const smoothstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+const key  = new THREE.Vector3();
+const kick = new THREE.Vector3();
+
+function setBeat(t){
+  /* enter 0 -> 1.6 s: the volume lifts from black as the key comes up.
+     rest 1.6 s -> : the key drifts on a 12 s cycle so the ground under and
+     between the letters swings (CQ-04a). exit is not in this 6 s beat. */
+  const lift   = smoothstep(0.0, 1.25, t);
+  const cyc    = (t / 12.0) * Math.PI * 2.0;
+  key.set(-2.42 + 0.92 * Math.sin(cyc), 2.46 + 0.30 * Math.cos(cyc * 1.31), 1.05 + 0.55 * Math.cos(cyc));
+  kick.set(2.22 - 0.34 * Math.sin(cyc * 0.8), -0.62, -3.25);
+
+  volMat.uniforms.uT.value = t;
+  volMat.uniforms.uKey.value.copy(key);
+  volMat.uniforms.uKick.value.copy(kick);
+  volMat.uniforms.uKeyPow.value  = 26.0 * (0.10 + 0.90 * lift);
+  volMat.uniforms.uKickPow.value = 16.0 * (0.06 + 0.94 * smoothstep(0.25, 1.9, t));
+  volMat.uniforms.uDensity.value = 0.72 + 0.28 * lift;
+
+  compMat.uniforms.uT.value = t;
+  compMat.uniforms.uFigGain.value = (W < 480 ? 0.92 : 1.0) * (0.05 + 0.95 * smoothstep(0.35, 2.1, t));
+  /* the key's screen position, for the plate's rake */
+  const upp = (2 * CAM_Z * TAN_HALF_FOV) / Math.max(H, 1);
+  compMat.uniforms.uKeyScreen.value.set(0.5 + key.x / (upp * W), 0.5 + key.y / (upp * H));
+
+  ptsMat.uniforms.uT.value = t;
+  ptsMat.uniforms.uKey.value.copy(key);
+  ptsMat.uniforms.uKick.value.copy(kick);
+  ptsMat.uniforms.uAssemble.value = smoothstep(0.18, 1.45, t);
+  ptsMat.uniforms.uRelease.value  = smoothstep(1.60, 4.20, t);
+  ptsMat.uniforms.uGain.value     = 0.16 + 0.84 * lift;
+
+  finishMat.uniforms.uT.value = t;
+  finishMat.uniforms.uExposure.value = 0.30 + 0.70 * lift;
+
+  /* the DOM <h1> takes the name from the particles at 1.45 -> 1.60 s */
+  document.getElementById('name').style.opacity = String(smoothstep(1.45, 1.60, t));
+  const fade = smoothstep(0.9, 2.0, t);
+  for (const id of ['eyebrow', 'role', 'statement', 'cta', 'ledger'])
+    document.getElementById(id).style.opacity = String(fade);
+}
+
+/* Reduced motion: one static composition, the rest beat frozen. No drift, no
+   assembly animation, no grain flicker — the same frame every call. */
+function applyReduced(){
+  ptsMat.uniforms.uDrift.value = 0.0;
+  volMat.uniforms.uJitter.value = 1.0;
+}
+
+/* ------------------------------------------------------------------ *
+ * 9. The render, and the instruments
+ * ------------------------------------------------------------------ */
+let manual = false, frames = 0;
+const frameTimes = [];
+
+function renderAt(t) {
+  const tt = REDUCED ? REDUCED_T : t;
+  setBeat(tt);
+  if (REDUCED) applyReduced();
+
+  const t0 = performance.now();        // instrumentation only — never an input
+
+  renderer.setRenderTarget(rtVol);
+  renderer.clear(true, false, false);
+  renderer.render(volScene, quadCam);
+
+  compMat.uniforms.uVol.value = rtVol.texture;
+  renderer.setRenderTarget(rtScene);
+  renderer.clear(true, false, false);
+  renderer.render(compScene, quadCam);
+  renderer.render(ptsScene, worldCam);   // additive, same target
+
+  brightMat.uniforms.uSrc.value = rtScene.texture;
+  renderer.setRenderTarget(rtBright);
+  renderer.clear(true, false, false);
+  renderer.render(brightScene, quadCam);
+
+  finishMat.uniforms.uScene.value  = rtScene.texture;
+  finishMat.uniforms.uBright.value = rtBright.texture;
+  renderer.setRenderTarget(null);
+  renderer.clear(true, false, false);
+  renderer.render(finishScene, quadCam);
+
+  frameTimes.push(performance.now() - t0);
+  if (frameTimes.length > 600) frameTimes.shift();
+  frames++;
+}
+
+let rafT = 0, rafId = 0;
+function loop(){
+  if (manual) return;
+  rafT += 1 / 60;
+  if (rafT > 6.0) rafT = 1.6;          // hold the rest beat when viewed by a human
+  renderAt(rafT);
+  rafId = requestAnimationFrame(loop);
+}
+
+function rendererName(){
+  try {
+    const gl = renderer.getContext();
+    const ext = gl.getExtension('WEBGL_debug_renderer_info');
+    return ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : 'unknown';
+  } catch { return 'unknown'; }
+}
+
+const ready = figureLoaded.then(() => {
+  resize();
+  window.addEventListener('resize', () => { resize(); if (manual) renderAt(rafT); });
+  renderAt(0.0);                        // compile every program before anyone times us
+  if (!manual) { rafT = 0; rafId = requestAnimationFrame(loop); }
+});
+
+/* The instrument surface, mirroring section 4.3's window.__fm for the app. */
+window.__fmProto = {
+  ready,
+  quality: QUALITY,
+  reducedMotion: REDUCED,
+  dpr: () => PR,
+  renderer: rendererName(),
+  frameCount: () => frames,
+  frameTimes: () => frameTimes.slice(),
+  grainSigma: () => GRAIN_SIGMA,
+  /* CQ-03 wants >= 3 parallax layers with >= 1.35x pairwise separation. The
+     separation here is depth in one volume, not stacked DOM transforms: the
+     ratio reported is the parallax gain 1/(1 - z/camZ) of each layer. */
+  layers: () => {
+    const gain = (z) => 1 / (1 - z / CAM_Z);
+    return [
+      { id: 'haze-far',   z: -6.20, transform: gain(-6.20) },
+      { id: 'figure',     z: FIGURE_Z, transform: gain(FIGURE_Z) },
+      { id: 'dust-mid',   z: -1.05, transform: gain(-1.05) },
+      { id: 'name-plane', z:  0.00, transform: gain(0.00) },
+      { id: 'dust-near',  z:  1.35, transform: gain(1.35) },
+    ];
+  },
+  camera: () => ({ x: 0, y: 0, z: CAM_Z, focus: FIGURE_Z }),
+  /* The deterministic entry point. No wall clock anywhere below it. */
+  render: async (t) => {
+    manual = true;
+    if (rafId) cancelAnimationFrame(rafId);
+    await ready;
+    rafT = t;
+    renderAt(t);                        // one pass is enough: every uniform is a
+                                        // pure function of t and every target is
+                                        // fully overwritten, so nothing carries
+    await new Promise((r) => requestAnimationFrame(() => r()));
+  },
+};
+
+ready.then(() => { document.documentElement.setAttribute('data-fm-proto', 'ready'); });
+</script>
+</body>
+</html>

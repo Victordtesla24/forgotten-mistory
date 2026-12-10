@@ -1,0 +1,481 @@
+{
+  "spec": "docs/architecture/CINEMATIC-VFX-v1.md",
+  "version": "v1",
+  "authored": "2026-09-06T06:55Z",
+  "author": "sa-w3-syn (solutions-architect, effort max, task t_w3_syn)",
+  "winner": "B — the simulation school (7.03 vs 6.90)",
+  "verdict": "docs/delivery/evidence/v10-20260905T0515Z/W3-JUDGE/verdict.md",
+  "base_frame": {
+    "doc": "docs/architecture/INTERIM-FRAME.md",
+    "build_commit": "83590944",
+    "description": "Every effect stripped: black ground, the words, the photograph, the ledger, the ten rows. Every slice below builds on this frame; no slice starts from the FAIL baseline.",
+    "note": "If t_w3_rm1/rm2 has already deleted components/sections/Hero/HeroAtmosphere.tsx, w3-s01 re-creates it at the same path. The mount point, not the file, is the contract."
+  },
+  "bundle_ceiling_kb": {
+    "first_load_js_gzip": 200,
+    "first_load_js_raw": 850,
+    "world_chunk_gzip": 260,
+    "world_chunk_raw": 820,
+    "any_single_out_file": 500,
+    "all_section_stills_total": 1100,
+    "net_new_runtime_dependencies": 0,
+    "gate": "T-16 fails the slice that breaches any ceiling"
+  },
+  "reviewer_fail_rows_become_slices": {
+    "rule": "The loop is infinite by Owner instruction (2026-09-06T05:51Z). After every deploy an independent reviewer grades the live URL against every UI/UX requirement and success criterion in docs/prompt.md and the Owner's bar. EVERY FAIL row becomes a new slice appended to this array with the same shape: id, title, minutes <= 30, files, tests, gates, visible_result, removal-inside-replacement. This document never declares done.",
+    "ends_when": "An independent reviewer grades every UI/UX requirement and success criterion PASS on the live URL — then the Fusion Council.",
+    "id_convention": "w3-s16, w3-s17, ... in order of appending"
+  },
+  "every_slice_runs": [
+    "tests/overhaul/scene-error-boundary.spec.ts  (T-20: ?gl=force, 0 pageerrors, canvases >= 1 — the 18c6beb probe)",
+    "scripts/validate/overhaul_static_audit.mjs   (T-15: 10/10, incl. TC-NFR-DEADCSS and TC-NFR-PERF)",
+    "npx tsc --noEmit && npm run lint && npm run build:static",
+    "red run recorded before the green run (docs/architecture/CINEMATIC-VFX-v1.md §6)",
+    "screenshots at 1440, 1280, 834, 390",
+    "its own worktree — nothing is committed from /root/forgotten-mistory directly"
+  ],
+  "host_constraints": {
+    "chrome_heavy_lanes_max": 2,
+    "concurrent_builds_max": 3,
+    "ports_forbidden": [5599, 8080],
+    "ports_for_council_batteries": [5601, 5602],
+    "wait_on": "a file path, never a process name",
+    "encode": "sharp at -threads 2, nice 19, never beside a Playwright lane"
+  },
+  "hard_nos": [
+    "No troika-three-text, no postprocessing, no GSAP/ScrollTrigger, no Text3D typeface JSON.",
+    "No single WebGLRenderer for the whole document. Per-section canvases behind components/gl/Scene.tsx. CQ-15 asserts one shared LIGHT MODEL, not one renderer.",
+    "No gate passed by exposure. CQ-11 lit-mass floor >= 0.045 and CQ-01's triple are checked together on the same build.",
+    "No canvas or MSDF text for the name. The <h1> is the LCP element and the a11y object.",
+    "No text rect whose ground exceeds 0.17 rel. luminance at any t — gated per-pixel.",
+    "No SwiftShader number quoted as an fps claim. __fm.renderer recorded or the row is void.",
+    "Gold stays the sourced-claim mark and nothing else. No shader receives a gold uniform. Hero ledger stays self-reported (CT-10).",
+    "No bare removal. Every slice lands its replacement in the same commit as the element it removes; TC-NFR-DEADCSS kills the styles in that same commit.",
+    "G-MV1 is not negotiable at any slice order: Ask Mini Vic is never display:none below 834 px; painted <=> pressable is one state.",
+    "No Marvel/Disney name, mark, asset or claim in any shipped string."
+  ],
+  "first_ship_slice": "w3-s01",
+  "dependency_order": "w3-s01 -> {w3-s02, w3-s03} -> w3-s04 -> w3-s05 -> w3-s06 -> w3-s07 -> {w3-s08, w3-s09, w3-s10, w3-s11, w3-s12} -> w3-s13 -> w3-s14 -> w3-s15",
+  "total_minutes": 414,
+  "slices": [
+    {
+      "id": "w3-s01",
+      "title": "Hero volume: shared light model, raymarched density, tier ladder, __fm bus",
+      "minutes": 30,
+      "heavy": true,
+      "depends_on": [],
+      "replaces": ["H-1"],
+      "files": [
+        "components/sections/Hero/atmosphere.glsl.ts",
+        "components/sections/Hero/HeroAtmosphere.tsx",
+        "components/gl/world/lightModel.ts",
+        "components/gl/world/tiers.ts",
+        "components/gl/world/instruments.ts",
+        "components/gl/useGLCapability.ts"
+      ],
+      "tests": [
+        "tests/overhaul/cq-luma-range.spec.ts:T-01",
+        "tests/overhaul/cq-volumetric.spec.ts:T-06",
+        "tests/perf/bundle-ceiling.spec.ts:T-16",
+        "tests/overhaul/cq-instruments.spec.ts:T-27",
+        "tests/overhaul/scene-error-boundary.spec.ts:T-20"
+      ],
+      "gates": ["CQ-01", "CQ-05", "CQ-13", "CQ-20"],
+      "seeded_by": "docs/architecture/proto/cinematic-B/index.html — GPGPU field, raymarch loop, Henyey-Greenstein g=0.35, blue-noise jitter",
+      "visible_result": "The black interim frame gains one key light with a readable falloff and dust travelling through it. The grey smear is gone for good.",
+      "notes": "The __fm instrument bus lands HERE, not after the first four visible slices — that ordering cost the losing direction a point in D4. Volume is re-spaced to four layers at z -6.2 / -2.4 / 0 / +1.9 (must-fix M2)."
+    },
+    {
+      "id": "w3-s02",
+      "title": "The five hero plates die; type on the volume under a per-pixel luma ceiling",
+      "minutes": 26,
+      "heavy": false,
+      "depends_on": ["w3-s01"],
+      "replaces": ["H-2", "H-3", "H-4", "H-5", "H-7", "H-8"],
+      "files": [
+        "components/sections/Hero/Hero.module.css",
+        "components/sections/Hero/Hero.tsx",
+        "components/sections/Hero/atmosphere.glsl.ts"
+      ],
+      "tests": [
+        "tests/overhaul/cq-flat-fill.spec.ts:T-02",
+        "tests/overhaul/cq-light-through-type.spec.ts:T-04",
+        "tests/a11y/text-contrast.spec.ts:T-17",
+        "tests/overhaul/scene-error-boundary.spec.ts:T-20"
+      ],
+      "gates": ["CQ-02", "CQ-04a", "CQ-14"],
+      "supersedes_tests": ["tests/overhaul/hero-plates.spec.ts TC-HERO-PLATE-* -> T-02 + T-04, replaced in this same commit"],
+      "visible_result": "Every black rectangle is gone; the name sits in the light and still reads at 4.5:1 at 1440 and 390.",
+      "notes": "Must-fix M3: the shader receives up to 8 vec4 text rects and clamps ground luminance to <= 0.17 rel. lum. inside them PER-PIXEL at every t — not at rest. The clamp's -50% contour must lie inside the union of the fold's text rects dilated 8 px, so it cannot buy contrast by lowering SPD. CQ-11 and CQ-14 must be green on the same build."
+    },
+    {
+      "id": "w3-s03",
+      "title": "The figure into the volume (lit plane z -2.4); four-width geometry; 390 statement off the face",
+      "minutes": 28,
+      "heavy": true,
+      "depends_on": ["w3-s01"],
+      "replaces": ["H-6"],
+      "files": [
+        "components/sections/Hero/HeroPortrait.tsx",
+        "components/sections/Hero/Hero.module.css",
+        "components/gl/world/figure.ts",
+        "public/assets/hero/figure-1100.avif"
+      ],
+      "tests": [
+        "tests/overhaul/cq-depth-layers.spec.ts:T-03",
+        "tests/overhaul/hero-plane-dominance.spec.ts:T-13",
+        "tests/overhaul/cq-hero-geometry.spec.ts:T-29",
+        "tests/overhaul/scene-error-boundary.spec.ts:T-20"
+      ],
+      "gates": ["CQ-03", "CQ-11", "CQ-19"],
+      "supersedes_tests": ["tests/overhaul/hero-setpiece.spec.ts TC-HERO-SET-04/05 -> T-29 + T-11, replaced in this same commit"],
+      "visible_result": "He is IN the frame, not beside it: the key lights him and the volume occludes his edges. At 390 the statement no longer crosses his face.",
+      "notes": "Must-fix M5 + graft G7. CQ-19 asserts (a) H1 crosses the figure plane by >= 40 px at 1440/1280/834/390 — closes rev7 F-5; (b) 0 text rects overlap the face-safe box at 834/390; (c) Download CV is not the lowest-contrast element in the 390 fold. Figure focal at 390 drops to y 660; statement box moves to y 470->560. DOM <img> keeps LCP and the a11y object at the identical screen rect."
+    },
+    {
+      "id": "w3-s04",
+      "title": "The finish: anamorphic streak, halation, grain sigma 0.018 at 12 Hz, cos^4 edge, dither",
+      "minutes": 24,
+      "heavy": false,
+      "depends_on": ["w3-s02", "w3-s03"],
+      "replaces": ["H-9"],
+      "files": [
+        "components/gl/world/finish.glsl.ts",
+        "components/sections/Hero/atmosphere.glsl.ts",
+        "components/sections/Hero/Hero.tsx"
+      ],
+      "tests": [
+        "tests/overhaul/cq-grain.spec.ts:T-07",
+        "tests/overhaul/cq-edge-and-streak.spec.ts:T-30",
+        "tests/content/content-check.spec.ts:T-24",
+        "tests/overhaul/scene-error-boundary.spec.ts:T-20"
+      ],
+      "gates": ["CQ-06", "CQ-17", "CQ-18"],
+      "seeded_by": "docs/architecture/proto/cinematic-A/atmosphere.glsl.js — the one part of the losing direction that measured in band (sigma 0.0128-0.0184 on nine frames)",
+      "visible_result": "The image gains a film finish — grain, halation and edge darkening read as one process. The ledger reads on the volume with no plate.",
+      "notes": "Must-fix M1: grain into band. Graft G4, specified to the tap: streak 2x9 taps at 1/4 res on the L>0.72 mask; halation 5-tap added at 0.18; grain sigma 0.018 stepped at 12 Hz; cos^4 edge, corner 0.86 of the plane's lit mean. CQ-06 is measured at tier A 'high', never at 'proof'. Must-fix M7: CQ-18 measures corner luma / the plane's own LIT MEAN, never the frame centre."
+    },
+    {
+      "id": "w3-s05",
+      "title": "The name assembles out of light (SDF particle entry -> <h1> handoff)",
+      "minutes": 30,
+      "heavy": false,
+      "depends_on": ["w3-s04"],
+      "replaces": [],
+      "files": [
+        "components/gl/world/name.ts",
+        "scripts/assets/name_sdf.mjs",
+        "public/assets/world/name-sdf.png",
+        "components/sections/Hero/HeroAtmosphere.tsx"
+      ],
+      "tests": [
+        "tests/overhaul/cq-name-assembly.spec.ts:T-05",
+        "tests/overhaul/scene-error-boundary.spec.ts:T-20"
+      ],
+      "gates": ["CQ-04b"],
+      "visible_result": "On load the name is built from ~40 k particles, then hands off to real, selectable text at 1.45-1.60 s.",
+      "notes": "Adds the entry beat — removes nothing. The particle layer is aria-hidden; the <h1> is in the server-rendered HTML and painted from first byte, so neither LCP nor the a11y tree ever depends on WebGL. SDF generated at build time from the same Source Serif 4 face the page ships, hashed into the filename."
+    },
+    {
+      "id": "w3-s06",
+      "title": "Tier D: stills rendered from the shader inside build:static; ?gl=off and reduced motion",
+      "minutes": 30,
+      "heavy": true,
+      "depends_on": ["w3-s05"],
+      "replaces": [],
+      "files": [
+        "scripts/build/scene_stills.mjs",
+        "package.json",
+        "components/gl/Scene.tsx",
+        "public/assets/world/still-hero.avif"
+      ],
+      "tests": [
+        "tests/a11y/reduced-motion-choreography.spec.ts:T-11",
+        "tests/perf/performance.spec.ts:T-14",
+        "scripts/validate/overhaul_static_audit.mjs:T-15",
+        "tests/e2e/no-js.spec.ts:T-21"
+      ],
+      "gates": ["CQ-09", "CQ-12", "CQ-13"],
+      "visible_result": "?gl=off and prefers-reduced-motion show a composed still of the same light, not a blank.",
+      "notes": "Graft G3: the still is rendered FROM the shader inside build:static, so drift is structurally impossible. sharp is already in the toolchain. If a still fails its own CQ-01/CQ-02 the slice reports RED with the numbers rather than shipping a blank (R-7)."
+    },
+    {
+      "id": "w3-s07",
+      "title": "The shared camera path, IntersectionObserver parking, DPR 1.5 below 834",
+      "minutes": 28,
+      "heavy": false,
+      "depends_on": ["w3-s06"],
+      "replaces": [],
+      "files": [
+        "components/gl/world/path.ts",
+        "components/gl/world/useWorldCamera.ts",
+        "components/gl/Scene.tsx",
+        "components/gl/GLCanvas.tsx",
+        "app/page.tsx"
+      ],
+      "tests": [
+        "tests/overhaul/cq-boundary.spec.ts:T-09",
+        "tests/overhaul/cq-one-light-model.spec.ts:T-18",
+        "tests/overhaul/scene-error-boundary.spec.ts:T-20"
+      ],
+      "gates": ["CQ-07", "CQ-15"],
+      "visible_result": "Scrolling moves one camera through one volume; no section boundary reads as an edge.",
+      "notes": "Graft G1 + G8, and the judge's hard NO 2. This slice does NOT remove the six canvases — it shares the LIGHT MODEL and the camera across them. CQ-15 asserts identical uKeyPos/uKeyIntensity/uFogSigma/uGrainSigma across every mounted canvas at the same scroll position plus a C1 camera over 200 steps; renderer count is explicitly NOT asserted at 1. Only the section intersecting the viewport renders; DPR capped 1.5 below 834 px; demotion is one-way within a session. This is the slice the losing direction budgeted at 30 min for a much larger job (B-07) and it is here only after the hero is already credible."
+    },
+    {
+      "id": "w3-s08",
+      "title": "About: the ten-spoke particle instrument",
+      "minutes": 30,
+      "heavy": false,
+      "depends_on": ["w3-s07"],
+      "replaces": ["A-1", "A-2", "A-3", "A-4"],
+      "files": [
+        "components/sections/About/About.tsx",
+        "components/sections/About/About.module.css",
+        "components/sections/About/AboutInstrument.tsx",
+        "components/sections/About/about.glsl.ts",
+        "components/sections/About/Compass.tsx",
+        "components/sections/About/Compass.module.css",
+        "components/sections/About/AboutField.tsx",
+        "components/sections/About/field.glsl.ts"
+      ],
+      "deletes": [
+        "components/sections/About/Compass.tsx",
+        "components/sections/About/Compass.module.css",
+        "components/sections/About/AboutField.tsx",
+        "components/sections/About/field.glsl.ts"
+      ],
+      "tests": [
+        "tests/overhaul/scene-about.spec.ts:T-08",
+        "tests/about_sourced_semantics.test.mjs:T-26",
+        "tests/overhaul/scene-error-boundary.spec.ts:T-20"
+      ],
+      "gates": ["CQ-02", "CQ-14", "TC-NFR-DEADCSS"],
+      "visible_result": "The blown-out starburst disc is gone; ten filaments — 7 dense and lit, 3 sparse and unlit — and the list is their read-out.",
+      "notes": "Carried instrument: the ABOUT-STORY-v2 §T-1 story metric, re-expressed on the spoke instrument. min(open structure) >= 3.0 x max(answered structure), >= 0.20 absolute, answeredMean/openMean >= 1.20 (no inversion). Structure is measured frequency-selectively — a plain contrast measure reads the shimmer term as structure. The ten-row list STAYS: it is the content (R7) and no information lives solely in the spoke."
+    },
+    {
+      "id": "w3-s09",
+      "title": "Experience: eight strata to scale, flown through",
+      "minutes": 30,
+      "heavy": false,
+      "depends_on": ["w3-s07"],
+      "replaces": ["E-1", "E-2", "E-3", "E-4", "E-5", "E-6", "E-7", "E-8"],
+      "files": [
+        "components/sections/Experience/Experience.tsx",
+        "components/sections/Experience/Experience.module.css",
+        "components/sections/Experience/Terrain.tsx",
+        "components/sections/Experience/terrain.glsl.ts",
+        "components/sections/Experience/CareerStrata.tsx",
+        "components/sections/Experience/strata.glsl.ts",
+        "components/sections/Experience/CareerDescent.tsx",
+        "components/sections/Experience/descent.glsl.ts"
+      ],
+      "deletes": [
+        "components/sections/Experience/CareerStrata.tsx",
+        "components/sections/Experience/strata.glsl.ts",
+        "components/sections/Experience/CareerDescent.tsx",
+        "components/sections/Experience/descent.glsl.ts"
+      ],
+      "tests": [
+        "tests/experience_sourced_semantics.test.mjs:T-25",
+        "tests/overhaul/cq-boundary.spec.ts:T-09",
+        "tests/overhaul/scene-error-boundary.spec.ts:T-20"
+      ],
+      "gates": ["CQ-07", "CQ-14", "TC-NFR-DEADCSS"],
+      "visible_result": "The framed Gantt box and its sixteen black plates are gone; the camera descends along eight slabs drawn to their real duration, the 7.8-year one obviously nearest.",
+      "notes": "Two scenes become one: the camera's descent along the terrain IS the descent. Three roles are sourced; five carry an OPEN BRACKET — an unlit slab face with the bracket glyph, never an invented number. Gold only on a sourced employer string. [data-chart] keeps its accessible name and table-equivalent text; MiniVic must not occlude [data-chart] or .trackYears (G-E2)."
+    },
+    {
+      "id": "w3-s10",
+      "title": "Skills: the lit lattice, holes where nothing was tested",
+      "minutes": 28,
+      "heavy": false,
+      "depends_on": ["w3-s07"],
+      "replaces": ["S-1", "S-2", "S-3"],
+      "files": [
+        "components/sections/Skills/Skills.tsx",
+        "components/sections/Skills/Bench.module.css",
+        "components/sections/Skills/Lattice.tsx",
+        "components/sections/Skills/lattice.glsl.ts",
+        "components/sections/Skills/BenchField.tsx",
+        "components/sections/Skills/bench.glsl.ts"
+      ],
+      "deletes": [
+        "components/sections/Skills/BenchField.tsx",
+        "components/sections/Skills/bench.glsl.ts"
+      ],
+      "tests": [
+        "tests/overhaul/cq-flat-fill.spec.ts:T-02",
+        "tests/a11y/text-contrast.spec.ts:T-17",
+        "tests/overhaul/scene-error-boundary.spec.ts:T-20"
+      ],
+      "gates": ["CQ-02", "CQ-14", "TC-NFR-DEADCSS"],
+      "visible_result": "The backdrop is gone; a lit lattice where untested cells are holes the key light passes through. The calibration table is still a table.",
+      "notes": "CORRECTION to the winning direction, logged in the spec §1.6/§2.4: B's removal row S-1 deleted Bench.tsx (510 lines). Bench.tsx carries the CONTENT of the calibration card and is the a11y table — it is NOT deleted. Only its backdrop and field shader are. The lattice is aria-hidden decoration bound to the same records. production = lit node + gold mark; non-production = lit node, no mark; pending = a hole. statusLegend glyphs ship verbatim. NO PROFICIENCY BARS, EVER."
+    },
+    {
+      "id": "w3-s11",
+      "title": "Vitrine: six frames in real depth of field",
+      "minutes": 30,
+      "heavy": false,
+      "depends_on": ["w3-s07"],
+      "replaces": ["V-1", "V-2", "V-3", "V-4"],
+      "files": [
+        "components/sections/Vitrine/Vitrine.tsx",
+        "components/sections/Vitrine/Vitrine.module.css",
+        "components/sections/Vitrine/Frames.tsx",
+        "components/sections/Vitrine/frames.glsl.ts",
+        "components/sections/Vitrine/Drawings.tsx",
+        "components/sections/Vitrine/Drawings.module.css",
+        "components/sections/Vitrine/VitrineField.tsx",
+        "components/sections/Vitrine/vitrine.glsl.ts"
+      ],
+      "deletes": [
+        "components/sections/Vitrine/Drawings.tsx",
+        "components/sections/Vitrine/Drawings.module.css",
+        "components/sections/Vitrine/VitrineField.tsx",
+        "components/sections/Vitrine/vitrine.glsl.ts"
+      ],
+      "tests": [
+        "tests/overhaul/cq-defocus.spec.ts:T-19",
+        "tests/overhaul/scene-error-boundary.spec.ts:T-20"
+      ],
+      "gates": ["CQ-16", "CQ-14", "TC-NFR-DEADCSS"],
+      "visible_result": "The 1 px bordered cards and the wireframe clip-art are gone; the read frame is sharp and its neighbours sit in bokeh.",
+      "notes": "DOF is load-bearing here — CQ-16 is the gate that proves the depth is real and not a blur filter. limits keeps its full weight beside what the repo does (non-negotiable). commits/active/stack are null-safe: a null field renders as nothing, never as a zero. A Source URL carries gold only when the deployment is live. Keyboard paging and carousel semantics unchanged; focus moves the carousel and the camera together."
+    },
+    {
+      "id": "w3-s12",
+      "title": "Listen: the camera comes to rest",
+      "minutes": 24,
+      "heavy": false,
+      "depends_on": ["w3-s07"],
+      "replaces": ["L-1", "L-2", "L-3", "L-4"],
+      "files": [
+        "components/sections/Listen/Listen.tsx",
+        "components/sections/Listen/Listen.module.css",
+        "components/sections/Listen/rest.glsl.ts",
+        "components/sections/Listen/ListenField.tsx",
+        "components/sections/Listen/listen.glsl.ts"
+      ],
+      "deletes": [
+        "components/sections/Listen/ListenField.tsx",
+        "components/sections/Listen/listen.glsl.ts"
+      ],
+      "tests": [
+        "tests/overhaul/cq-boundary.spec.ts:T-09",
+        "tests/a11y/text-contrast.spec.ts:T-17",
+        "tests/overhaul/scene-error-boundary.spec.ts:T-20"
+      ],
+      "gates": ["CQ-07", "CQ-14", "TC-NFR-DEADCSS"],
+      "supersedes_tests": ["tests/overhaul/listen-flagship.spec.ts flagship-field assertions -> T-09 + T-17 on the resting plane, replaced in this same commit"],
+      "visible_result": "Particle velocity decays to zero over 1.2 s; only grain and a slow halation breath remain. The shot ends on the closing card.",
+      "notes": "There is no exit beat — this is the end of the shot. Four channels stay as links with visible text; gold jaws on LinkedIn + GitHub held (G-L1). The synthetic introduction stays LABELLED as synthetic. mailto: subject and body identical to the Vitrine engage action — two different mailto promises = FAIL (G-C1). Footer kept verbatim on the darkest exit lobe. Nothing plays by default; no audio autoplay."
+    },
+    {
+      "id": "w3-s13",
+      "title": "Chrome into the world: nav, MiniVic dock, scroll seam",
+      "minutes": 26,
+      "heavy": false,
+      "depends_on": ["w3-s08", "w3-s09", "w3-s10", "w3-s11", "w3-s12", "t_w3_p0a"],
+      "replaces": ["C-1", "C-2", "C-3"],
+      "files": [
+        "components/site/Navigation.tsx",
+        "components/MiniVicBot.tsx",
+        "app/globals.css",
+        "app/page.tsx"
+      ],
+      "tests": [
+        "tests/e2e/minivic-first-fold-click.spec.ts:T-22",
+        "tests/e2e/navigation.spec.ts:T-23",
+        "tests/a11y/accessibility.spec.ts:T-23",
+        "tests/a11y/text-contrast.spec.ts:T-17"
+      ],
+      "gates": ["CQ-14", "G-MV1", "G-NEW-1", "G-E2", "TC-NFR-DEADCSS"],
+      "visible_result": "The nav plate is gone and the wordmark sits on a darkened band of the volume; 'Ask Mini Vic' is still visible and pressable at 390.",
+      "notes": "MUST-FIX M9: the rev7 P0s — the 390 dock swallowing the CV tap, and the 222x352 panel at 1366 — are FUNCTIONAL failures and are NOT owned by this slice. They ship in t_w3_p0a, independently and first; this slice declares that dependency and asserts them only as regressions (T-22). G-MV1 is not negotiable at any slice order. The pill's opacity is frozen so a first-fold keyboard user sees it. The dock never occludes [data-chart] or .trackYears."
+    },
+    {
+      "id": "w3-s14",
+      "title": "Gold out of every shader; the chroma gate moves onto the rendered frame",
+      "minutes": 20,
+      "heavy": false,
+      "depends_on": ["w3-s13"],
+      "replaces": ["C-4"],
+      "files": [
+        "lib/palette.ts",
+        "components/gl/world/lightModel.ts",
+        "components/gl/world/finish.glsl.ts",
+        "components/sections/Hero/atmosphere.glsl.ts",
+        "components/sections/About/about.glsl.ts",
+        "components/sections/Experience/terrain.glsl.ts",
+        "components/sections/Skills/lattice.glsl.ts",
+        "components/sections/Vitrine/frames.glsl.ts",
+        "components/sections/Listen/rest.glsl.ts",
+        "tests/monochrome/monochrome.spec.ts",
+        "tests/monochrome/gold-semantics.spec.ts"
+      ],
+      "tests": [
+        "tests/monochrome/monochrome.spec.ts:T-12",
+        "tests/monochrome/gold-semantics.spec.ts:T-28"
+      ],
+      "gates": ["CQ-10"],
+      "visible_result": "Nothing in the frame is graded gold except a sourced claim: caliper jaws, the 'measured in production' mark, and live repository URLs.",
+      "notes": "Enforces the Owner's 'Only black, white..' half. T-12 extends the monochrome gate from source text onto the RENDERED FRAME (max non-gold chroma <= 2/255). T-28 asserts 0 shader uses of a gold uniform. If the Owner meant no gold at all, this is the single reversible slice: one token, one constant, one assertion (R-12)."
+    },
+    {
+      "id": "w3-s15",
+      "title": "Capture parity at designed quality: 10 frames, the pinned probe, re-baseline, AQ re-score pack",
+      "minutes": 30,
+      "heavy": true,
+      "depends_on": ["w3-s14"],
+      "replaces": [],
+      "files": [
+        "scripts/validate/cq_probe.mjs",
+        "tests/baselines/overhaul",
+        "tests/baselines/visual",
+        "docs/delivery/evidence/v10-20260905T0515Z/W3-SYN"
+      ],
+      "tests": [
+        "tests/perf/cq-frametime.spec.ts:T-10",
+        "T-01 through T-31, full battery, under the pinned instrument"
+      ],
+      "gates": ["CQ-01 through CQ-20"],
+      "supersedes_tests": [
+        "tests/overhaul/cinematic.spec.ts legacy scene assertions -> T-01, T-02, T-05, T-06 under the pinned §5.1 instrument",
+        "Every CQ number in CINEMATIC-VFX-v1-A.md §10 and CINEMATIC-VFX-v1-B.md §9 -> void as a baseline, re-derived here"
+      ],
+      "visible_result": "Every CQ has a number and a frame beside it, measured at designed quality, reproducible by an independent party.",
+      "notes": "MUST-FIX M8 and M4. Delivers 10 frames at tier A 'high': hero at 1440/1280/834/390 x {gl, still} plus reduced-motion at 1440 and 390. A 'proof' frame may never satisfy a gate or feed an AQ score. scripts/validate/cq_probe.mjs is the ONE implementation of the pinned instrument (sRGB -> linear -> WCAG relative luminance; 64x64 tiles anchored at 0,0 with partial edge tiles discarded; ground = outside the text-rect union dilated 8 px). AQ is re-scored by an independent reviewer only from these frames — never by the author."
+    }
+  ],
+  "aq_status": {
+    "ship_bar": "mean >= 4.0 and no criterion below 3",
+    "winner_prototype_mean": 3.625,
+    "loser_prototype_mean": 3.25,
+    "clears_ship_bar": false,
+    "note": "NEITHER direction clears the bar today. Both prototypes were captured at 'proof' quality. The judge named the exact fix: must-fix M1 (grain into band), M2 (layer separation), M3 (the 0.17 ceiling enforced, not reported) and M5 (the 390 composition). Those four are gates in w3-s02, w3-s03 and w3-s04. AQ is re-scored only after w3-s15.",
+    "quality_qualifier": "Every AQ score above is from a 'proof'-quality frame and is qualified by that."
+  },
+  "carried_instruments": [
+    "scripts/validate/hero_plane_dominance.mjs — SPD >= 0.78 AND lit mass >= 0.045, checked together (HERO-SETPIECE-v3 §1.1); also the ink classifier every luminance gate uses",
+    "tests/overhaul/scene-about.spec.ts readAnnulus() + sectorStructure[] — the ABOUT-STORY-v2 §T-1 story metric, frequency-selective, re-expressed on the spoke instrument",
+    "tests/monochrome/monochrome.spec.ts + tests/monochrome/gold-semantics.spec.ts — chroma and gold semantics",
+    "tests/content/content-check.spec.ts CT-10 — the hero ledger stays self-reported",
+    "tests/overhaul/scene-error-boundary.spec.ts — the 18c6beb probe: ?gl=force, 0 pageerrors, canvases >= 1; runs on EVERY slice",
+    "tests/e2e/minivic-first-fold-click.spec.ts — G-MV1 and TC-MV-CLICK-01",
+    "tests/a11y/text-contrast.spec.ts — >= 4.5:1 on /, ?gl=force and ?gl=off",
+    "scripts/validate/overhaul_static_audit.mjs — 10/10 incl. TC-NFR-DEADCSS and TC-NFR-PERF",
+    "tests/about_sourced_semantics.test.mjs + tests/experience_sourced_semantics.test.mjs",
+    "tests/perf/performance.spec.ts — LCP < 2.5 s, CLS < 0.05",
+    "tests/sw_strategy.test.mjs + tests/hosting_cache.test.mjs — the stale-shell control",
+    "tests/e2e/no-js.spec.ts — copy readable with no JS and with ?gl=off"
+  ],
+  "prototype_lineage": {
+    "w3-s01": "docs/architecture/proto/cinematic-B/index.html (836 lines) + capture.mjs — GPGPU field, raymarch loop, Henyey-Greenstein g=0.35, blue-noise jitter",
+    "w3-s04": "docs/architecture/proto/cinematic-A/atmosphere.glsl.js — the finish stack, the one part of A that measured in band (sigma 0.0128-0.0184 on nine frames)",
+    "not_carried": "proto/cinematic-A/measure.mjs — line 17 applies Rec.709 coefficients to gamma-encoded sRGB while the gates specify relative luminance. Replaced by scripts/validate/cq_probe.mjs.",
+    "capture_supersession": "W3-DIR-B's FIRST capture (3 frames, 06:31-06:33Z, mid-grey wash, p99 clipped at 1.0000, no temporal beat) is SUPERSEDED by the 06:37-06:38Z 9-frame set. Any future citation of B's frames must name which capture it means. Both are retained in W3-JUDGE/verdict.md §5."
+  }
+}

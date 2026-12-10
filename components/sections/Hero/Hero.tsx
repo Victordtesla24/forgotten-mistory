@@ -124,6 +124,13 @@ export default function Hero() {
             {nameTail}
           </h1>
 
+          {/* One HUD card for the pitch and the actions — not a stamp per line.
+              The name stands in the light; supporting copy reads on glass. */}
+          <div
+            className={styles.titleCard}
+            data-testid="hero-title-card"
+            style={{ '--step': 3 } as React.CSSProperties}
+          >
           <p className={styles.statement} style={{ '--step': 3 } as React.CSSProperties}>
             {heroContent.statement}
           </p>
@@ -143,6 +150,7 @@ export default function Hero() {
             >
               {heroContent.actions.secondary.label}
             </a>
+          </div>
           </div>
         </div>
         </div>

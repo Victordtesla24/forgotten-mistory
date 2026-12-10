@@ -1,5 +1,7 @@
 # SIGNATURE-SCENES-v2 — the seventh scene is a set piece, and the six stop being wallpaper
 
+> **Superseded by `docs/architecture/CINEMATIC-VFX-v1.md` (2026-09-06)** — carried instruments: `tests/overhaul/scene-error-boundary.spec.ts` (`?gl=force`, 0 pageerrors, canvases >= 1 — the `18c6beb` probe, now run on every slice as v1 T-20); the per-section `components/gl/Scene.tsx` + `useGLCapability.ts` canvas boundary (v1 graft G1, hard NO 2); the reduced-motion and `?gl=off` readability contract (v1 T-11 / T-21). Legacy scene assertions in `tests/overhaul/cinematic.spec.ts` are superseded by v1 T-01/T-02/T-05/T-06 under the pinned instrument, replaced in slice `w3-s15`.
+
 **Author:** solutions-architect (`docs/prompt.md` §5), session `sa-w2-x2` · **Task:** `t_w2_x2sa` · **Written:** 2026-09-06T01:07Z–01:35Z
 **Answers:** ADV-2315Z **R2 FAIL** ("Six `data-scene` slots; GL is wallpaper; not ≥7 cinematic 60 fps HyperFrames scenes")
 and **§14 Marvel FAIL** ("No set-piece WoW"); GAP-BACKLOG **G-X2** (P0), **G-E2 / G-S2 / G-H2** (P1).

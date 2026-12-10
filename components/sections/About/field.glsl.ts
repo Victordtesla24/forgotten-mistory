@@ -338,14 +338,36 @@ export const aboutFieldFragmentShader = /* glsl */ `
     // because it has to start exactly where the bezel ends; its falloff is
     // written in r, because how far it reaches is a fact about the plane.
     float fan = smoothstep(0.94, 1.26, rr) * exp(-pow(r / 1.85, 2.1));
-    sector += fan * band * (0.92 + 0.34 * lit + 0.22 * gleam + 0.34 * sweep) * state;
-    sector += fan * band * (answered * 0.15 + sourced * 0.12) * (0.6 + 0.7 * lit);
+    sector += fan * band * (1.42 + 0.58 * lit + 0.34 * gleam + 0.48 * sweep) * state;
+    sector += fan * band * (answered * 0.28 + sourced * 0.22) * (0.6 + 0.7 * lit);
+
+    // Volumetric spoke: the indexed dimension throws a beam across the plane,
+    // so the field — not the engraving — is what the eye follows.
+    float spokeW = (within - 0.5) / 0.16;
+    float spoke = exp(-spokeW * spokeW)
+      * smoothstep(0.38, 1.15, rr)
+      * exp(-pow(r / 2.35, 1.8))
+      * (0.62 + 0.38 * gleam)
+      * lit
+      * state
+      * 1.28;
+    sector += spoke;
+
+    float motes = 0.0;
+    {
+      vec2 mp = p * 14.0 + vec2(uTime * 0.11, -uTime * 0.07);
+      vec2 mi = floor(mp);
+      vec2 mf = fract(mp) - 0.5;
+      float mh = hash(mi);
+      motes = exp(-dot(mf, mf) * 48.0) * step(0.972, mh) * (0.12 + 0.4 * hash(mi + 4.0));
+    }
+    sector += motes * (0.55 + 0.45 * fan);
 
     // The haze the fan sits in, so the plane is a surface and not ten spokes on
     // bare ink. Very low frequency, very low amplitude, and it reaches further
     // than the fan does — this is the light that makes the section feel lit at
     // all at the far corners, where no spoke arrives.
-    float haze = exp(-pow(r / 2.10, 2.0)) * (0.192 + 0.085 * wash + 0.045 * lit);
+    float haze = exp(-pow(r / 2.10, 2.0)) * (0.24 + 0.10 * wash + 0.06 * lit);
     // The face is recessed. Outside the bezel the haze is the plane's own light
     // and carries the section; under the engraving it is the ground the ten
     // numerals and the hub readout are read against, and a flat wash there is

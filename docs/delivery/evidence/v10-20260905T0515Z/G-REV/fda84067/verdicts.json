@@ -1,0 +1,365 @@
+{
+  "sha": "314d9d28",
+  "hero_probe_sha": "fda84067",
+  "hero_source_identical_between": true,
+  "reviewer": "rev-hero-s4-w2",
+  "at": "2026-09-06T05:25:58.340Z",
+  "base": "https://forgotten-mistory.web.app",
+  "gaps": {
+    "G-H1": "FAIL",
+    "R1_new_visual_system": "PARTIAL",
+    "TC-BOT-14": "FAIL",
+    "G-A3_story": "FAIL",
+    "G-MV1": "FAIL",
+    "G-H6": "PASS",
+    "G-C1": "PARTIAL",
+    "G-OG1": "PASS"
+  },
+  "hero_cases": {
+    "TC-HERO-PLANE-01": {
+      "verdict": "PASS",
+      "values": [
+        {
+          "run": "1440x900-gl",
+          "spd": 0.9198
+        },
+        {
+          "run": "1440x900-still",
+          "spd": 0.9045
+        },
+        {
+          "run": "1280x800-gl",
+          "spd": 0.9001
+        },
+        {
+          "run": "1280x800-still",
+          "spd": 0.8818
+        },
+        {
+          "run": "834x1194-gl",
+          "spd": 0.9291
+        },
+        {
+          "run": "834x1194-still",
+          "spd": 0.9257
+        },
+        {
+          "run": "390x844-gl",
+          "spd": 0.849
+        },
+        {
+          "run": "390x844-still",
+          "spd": 0.7917
+        }
+      ]
+    },
+    "TC-HERO-PLANE-02": {
+      "verdict": "PASS",
+      "values": [
+        {
+          "run": "1440x900-gl",
+          "lit": 0.4193
+        },
+        {
+          "run": "1440x900-still",
+          "lit": 0.2987
+        },
+        {
+          "run": "1280x800-gl",
+          "lit": 0.401
+        },
+        {
+          "run": "1280x800-still",
+          "lit": 0.2918
+        },
+        {
+          "run": "834x1194-gl",
+          "lit": 0.5196
+        },
+        {
+          "run": "834x1194-still",
+          "lit": 0.304
+        },
+        {
+          "run": "390x844-gl",
+          "lit": 0.3922
+        },
+        {
+          "run": "390x844-still",
+          "lit": 0.2562
+        }
+      ]
+    },
+    "TC-HERO-PLANE-03": {
+      "verdict": "PASS",
+      "textLeavesInPlane": 0,
+      "pressablesInPlane": 0,
+      "planeCoversFold": "100%"
+    },
+    "TC-HERO-SET-01": {
+      "verdict": "PASS",
+      "blocks": [
+        "nav brand",
+        "h1",
+        "statement"
+      ],
+      "ctaGroups": 1,
+      "strayPressablesInHero": 0,
+      "note": "invisible chrome pressable overlaps the group at 390 — see F-1"
+    },
+    "TC-HERO-SET-02": {
+      "verdict": "PASS",
+      "proofTopMinusInnerHeight": 0
+    },
+    "TC-HERO-SET-03": {
+      "verdict": "PASS",
+      "figureCssWidth": {
+        "390": 366,
+        "834": 751,
+        "1280": 800,
+        "1440": 846
+      },
+      "natural": "1480x826",
+      "containedInPlane": true
+    },
+    "TC-HERO-SET-04": {
+      "verdict": "FAIL",
+      "threshold": 1.35,
+      "poolReach": {
+        "1440-gl": 1.197,
+        "1440-still": 1.203,
+        "1280-gl": 1.067,
+        "1280-still": 1,
+        "834-gl": 1.251,
+        "834-still": 1.49,
+        "390-gl": 1.422,
+        "390-still": 1.425
+      }
+    },
+    "TC-HERO-SET-05": {
+      "verdict": "FAIL",
+      "threshold_px": 40,
+      "faceSafeIntersections": 0,
+      "h1DissolveOverlapPx": {
+        "390": 24,
+        "834": 11,
+        "1280": 2,
+        "1440": 38
+      }
+    },
+    "TC-HERO-TYPE-01": {
+      "verdict": "PASS",
+      "ratio": {
+        "390": 2.89,
+        "834": 3.34,
+        "1280": 5.12,
+        "1440": 5.6
+      }
+    },
+    "TC-HERO-TYPE-02": {
+      "verdict": "PASS",
+      "lines": {
+        "390": 2,
+        "834": 1,
+        "1280": 1,
+        "1440": 1
+      }
+    },
+    "TC-HERO-A11Y-01": {
+      "verdict": "FAIL",
+      "heroCopy": "PASS",
+      "failing": "nav Menu label",
+      "ratios": {
+        "1280": 2.05,
+        "1440-gl": 3.13,
+        "1440-still": 2.83,
+        "834-gl": 1.76
+      },
+      "perPixelFailingInk": {
+        "1440-gl": 212,
+        "1440-still": 200,
+        "1280-gl": 209,
+        "1280-still": 207,
+        "834-gl": 168,
+        "834-still": 177,
+        "390-gl": 0,
+        "390-still": 0
+      },
+      "h1_descender": {
+        "verdict": "PASS",
+        "inkOffPlatePx": 0,
+        "coreInkPx": {
+          "390": 4849,
+          "834": 8358,
+          "1280": 19384,
+          "1440": 23413
+        },
+        "belowBorderBoxPx": {
+          "390": 22,
+          "834": 64,
+          "1280": 150,
+          "1440": 150
+        }
+      }
+    },
+    "TC-HERO-A11Y-02": {
+      "verdict": "PARTIAL",
+      "ctaTargetsMinPx": 48,
+      "focusOrder": [
+        "skip link",
+        "Ask Mini Vic",
+        "brand",
+        "MENU",
+        "primary CTA",
+        "secondary CTA"
+      ],
+      "note": "§7 order was brand-first; Tab 2 is an unpainted control at 390"
+    },
+    "TC-HERO-GL-01": {
+      "verdict": "PASS",
+      "pageerrors": 0,
+      "canvasesGl": 1
+    },
+    "TC-HERO-GL-02": {
+      "verdict": "PASS",
+      "canvasesRm": 0,
+      "posterLit": {
+        "390": 0.2562,
+        "834": 0.304,
+        "1280": 0.2918,
+        "1440": 0.2987
+      }
+    },
+    "TC-HERO-PERF-01": {
+      "verdict": "FAIL_ON_LIVE_HOST_CONDITIONED",
+      "live": {
+        "390": {
+          "lcp_ms": 2596,
+          "element": "my_avatar.avif"
+        },
+        "1440": {
+          "fcp_ms": 14872,
+          "lcp": "none in 14s",
+          "with_skip_click_ms": 2928
+        }
+      },
+      "export_claim_s4": "284-1132 ms"
+    },
+    "TC-HERO-PERF-02": {
+      "verdict": "PASS",
+      "cls": {
+        "390": 0,
+        "1440": 0.006
+      }
+    },
+    "TC-HERO-PERF-03": {
+      "verdict": "PASS",
+      "mp4Requests": 0,
+      "largestAssetBytes": 136276
+    },
+    "TC-HERO-PAL-01": {
+      "verdict": "PASS",
+      "maxChroma": {
+        "390": 1,
+        "834": 2,
+        "1280": 2,
+        "1440": 2
+      },
+      "goldRects": 0
+    }
+  },
+  "tc_bot_14": {
+    "verdict": "FAIL",
+    "axes": {
+      "390": {
+        "panel": "342x368",
+        "h1Covered": false,
+        "separationY": [
+          18,
+          65
+        ],
+        "composerInside": false,
+        "realClickAtFold": "panel opened 342x368"
+      },
+      "834": {
+        "panel": "432x480",
+        "h1Covered": false,
+        "separationY": 19,
+        "composerInside": true
+      },
+      "1280": {
+        "panel": "432x310",
+        "h1Covered": false,
+        "separationY": 19,
+        "composerInside": true
+      },
+      "1366": {
+        "panel": "222x352",
+        "h1Covered": false,
+        "panelWidthUnder320": true,
+        "composerInside": false
+      },
+      "1440": {
+        "panel": "432x452",
+        "h1Covered": true,
+        "overlapPx": [
+          67,
+          154
+        ],
+        "separationPx": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "mv1_hit_test": {
+    "verdict": "FAIL",
+    "viewport": "390x844",
+    "downloadReachable": false,
+    "hitAtDownloadCentre": "minivic-launcher-label",
+    "wrapperOpacity": 0,
+    "buttonPointerEvents": "auto",
+    "bothPaths": true
+  },
+  "recruiter_sentence": "A black nameplate laid across a photograph of a man in fog, with a paragraph and two buttons stacked under it.",
+  "recruiter_target": "His face is standing in the shaft of light that his name is written across.",
+  "about_story": {
+    "spec": "tests/overhaul/scene-about.spec.ts -g TC-SCENE-ABOUT-10",
+    "onLive": "314d9d28",
+    "passed": 3,
+    "failed": 1,
+    "failing": "1440x900 at rest — 5 of 10 sector boundaries ≥12%; ring ratio 2.337 (answered 0.3644 / open 0.1559)",
+    "passing": [
+      "1440 dimension 4 ratio 4.026",
+      "390 at rest 3.296",
+      "390 dimension 1 1.763"
+    ]
+  },
+  "regression": {
+    "G-H6": "PASS",
+    "G-C1": "PARTIAL — one consistent 20-minute-call mailto, 0 calendar URLs, R4 open",
+    "G-A3_ten_sectors": "PASS (10)",
+    "G-A3_story": "FAIL",
+    "G-MV1": "FAIL (unpainted but clickable at 390)",
+    "G-OG1": "PASS",
+    "disclosure": "PASS",
+    "gl_off_canvases": 0,
+    "scene_band": 7,
+    "api_tts": 405,
+    "api_chat": 405,
+    "errors": 0,
+    "path_parity": "still path carries 27-41% less light mass than ?gl=force"
+  },
+  "R2": "OPEN",
+  "R3": "OPEN",
+  "R4": "OPEN",
+  "false_positives": [
+    "P95 measured on the shipped frame flags every text rect — glyphs dominate their own rect; re-measured against an ink-free ground",
+    "Ask Mini Vic contrast rows have 0 detected core-ink px — inconclusive, not a finding",
+    "1440-still Download CV / VIKRAM. contrast failures are an artifact of the color:transparent override erasing currentColor-derived plates",
+    "About capture max chroma 124 is LCD sub-pixel AA on non-composited text (hue 30 + 210, text rows only), not a palette break",
+    "1366 panel 195 px was mid-settle; re-measured 222 px — still under the 320 px floor"
+  ],
+  "evidence_dir": "docs/delivery/evidence/v10-20260905T0515Z/G-REV/fda84067 (directory named for the SHA the frames were captured on; live advanced to 314d9d28 mid-review with an empty hero diff)"
+}

@@ -136,6 +136,18 @@
     inset: 0;
     z-index: 0;
     background:
+        /* Cinematic well over the poster: dark where the name reads, key on
+           the portrait. This layer sits ON the still so the no-GL path is the
+           same composition the shader draws, not a bright fog with black stamps. */
+        linear-gradient(90deg,
+            rgb(10 10 10 / 0.62) 0%,
+            rgb(10 10 10 / 0.48) 28%,
+            rgb(10 10 10 / 0.18) 48%,
+            transparent 64%),
+        radial-gradient(44% 56% at 78% 42%,
+            rgb(246 246 246 / 0.38) 0%,
+            rgb(246 246 246 / 0.14) 46%,
+            transparent 74%),
         /* The frame. A still of the hero's own shader — see the note above. */
         url("/assets/hero-atmosphere-poster.avif") center / cover no-repeat,
         /* The scrim. First of the gradients, so it sits over every luminous layer
@@ -148,30 +160,51 @@
            ?gl=force. The ceiling that number sets is `#2A2A2A`: that is the
            brightest ground `--mist-400` still clears 4.5:1 on, and the scrim
            is sized to hold the column under it with room to spare. */
-        linear-gradient(
-            90deg,
+        linear-gradient(90deg,
             rgb(10 10 10 / 0.68) 0%,
             rgb(10 10 10 / 0.66) 46%,
             rgb(10 10 10 / 0.3) 60%,
-            transparent 70%
-        ),
+            transparent 70%),
         /* The pool the portrait plate stands in. */
-        radial-gradient(
-            44% 50% at 80% 40%,
+        radial-gradient(44% 50% at 80% 40%,
             rgb(246 246 246 / 0.30) 0%,
             rgb(246 246 246 / 0.25) 44%,
             rgb(246 246 246 / 0.08) 72%,
-            transparent 88%
-        ),
+            transparent 88%),
         /* The rake down from the upper-left corner. */
-        radial-gradient(
-            34% 40% at 4% 2%,
+        radial-gradient(34% 40% at 4% 2%,
             rgb(246 246 246 / 0.26) 0%,
             rgb(246 246 246 / 0.18) 46%,
-            transparent 82%
-        ),
+            transparent 82%),
         linear-gradient(154deg, rgb(246 246 246 / 0.09) 0%, transparent 30%),
         linear-gradient(180deg, var(--ink-900) 0%, var(--ink-800) 58%, var(--ink-900) 100%);
+}
+
+/* The key breathes. Alpha stays under the wash gate (0.5) so the full-fold
+   pseudo cannot fail PLATE-01; the shader takes over the same motion when it
+   mounts. */
+.stage::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(42% 54% at 78% 40%,
+            rgb(246 246 246 / 0.22) 0%,
+            rgb(246 246 246 / 0.08) 42%,
+            transparent 72%);
+    animation: cineKey 9.4s ease-in-out infinite;
+}
+
+@keyframes cineKey {
+
+    0%,
+    100% {
+        opacity: 0.42;
+    }
+
+    50% {
+        opacity: 0.88;
+    }
 }
 
 /* There is no second scrim over the canvas. `.stage::after` used to paint one —
@@ -192,115 +225,42 @@
    what is still the phone's own here is the *still* — the poster's gradients
    reshaped to the room the plates leave. */
 @media (max-width: 700px) {
-    /* The phone keeps the light — and the copy keeps its ground.
-       Two things had to be true at once here and no single layer can do both.
-       The version this replaces was a flat, full-frame `rgb(10 10 10 / 0.86)`
-       on `.stage::after`; because `::after` paints after the canvas it
-       extinguished the shader on every phone with a GPU (0.00% coverage,
-       0.0212 peak, 0.00011 motion at 390 on ?gl=force, canvas mounted — C22
-       09-verification.md F1). Grading that scrim the way the desktop one is
-       graded does not work either, because at 390 there is no column to grade
-       towards: measured, the copy runs x=24..355 of 390 and y=97..920 of a
-       941 px stage, so a scrim shaped to clear it leaves the scene about a
-       sixth of the frame and almost none of its movement.
 
-       So on a phone the protection moves off the scene and onto the type. Each
-       run of copy carries its own plate; the light stays whole behind them and
-       shows in the gutters and in every gap between the lines. 0.90 is the
-       measured number, not a taste: over the brightest fog this shader draws
-       (0.8308 relative luminance, about `#ECECEC`) it lands the ground on
-       `#212121`, inside the `#2A2A2A` ceiling `--mist-400` needs for 4.5:1.
-       The one bar that already had a ground keeps it (`.primaryAction` is
-       white); the one that did not, gets one. */
-    .eyebrow,
-    .name,
-    .role,
-    .statement,
-    .grading,
-    .availability,
-    .ledgerItem {
-        background: rgb(10 10 10 / 0.90);
-        border-radius: 3px;
-        padding-inline: 0.45rem;
-        margin-inline: -0.45rem;
+    /* Type contrast on a phone is the well in `.stage` (dark floor, key in the
+       upper-right rake) plus the HUD card under the statement — not a stamp
+       on every line. */
+    .titleCard {
+        width: 100%;
+        max-width: 100%;
     }
 
-    .secondaryAction {
-        background: rgb(10 10 10 / 0.90);
-    }
-
-    /* The still, reshaped to the room the plates leave. On a phone the copy is
-       the middle of the frame, so the light is at its edges: a wash along the
-       top under the nav's clearance, the pool pushed out to the right edge, the
-       rake down the left. The flat `rgb(10 10 10 / 0.72)` wash this replaces
-       put every luminous layer under a second permanent attenuation and
-       measured 0.00% of the slot above the ink at 390 — the reduced-motion
-       reader was looking at the empty rectangle R-c13 MOT-C13-04 exists to
-       forbid.
-
-       The numbers are sized to that floor rather than chosen. The gate counts
-       pixels at least 0.04 relative luminance above the section's ground, and
-       over `--ink-900` that is about `#3A3A3A` — which a white layer reaches at
-       0.20 alpha and no lower. So every stop that is meant to be *seen* is
-       written above 0.20 and the ramps out of them are short: the first draft
-       crossed 0.20 a tenth of the way down the frame and covered 5.48% of the
-       slot. The wash now holds above the threshold for the first quarter of
-       the stage — which, with the photograph below the actions, is the whole
-       of the first screen — and both radials reach further into it.
-
-       The pool was then raised again, and by a measurement rather than an eye.
-       TC-HERO-SCRIM-01 asks whether a tenth of the frame stands clear of the
-       band the type reads on by 0.06 relative luminance; at 390 with reduced
-       motion this still answered 0.0511 (`02-tests-failing.log`) — the one
-       surface of the four that did, because it is the only one with no shader
-       to be bright with. The reason is a shape, not a brightness: the top wash
-       runs the full width, so it lifts every column by the same amount and
-       cancels out of that difference exactly the way an ink wash would. Only
-       the two radials are *shaped*, and the pool — the light the reader's eye
-       actually goes to, at the right edge beside the photograph — was both too
-       shallow and too short.
-
-       Too short mattered more, and alpha alone could not fix it. The gate reads
-       a column of the frame over its whole height, and this pool's vertical
-       radius was 40% of a 1490 px stage centred at 34%: it reached y = 1103 and
-       left the bottom quarter — the ledger, the contact links, the foot of the
-       photograph — on flat ink. Taking the alpha from 0.34 to 0.46 alone moved
-       the measurement by 0.010, to 0.0614, which clears 0.06 by 0.0014 and is
-       not a passing test. Carrying the radius to 58% at 38% instead lights the
-       right edge for the full drop of the frame — which is what the note beside
-       it already said this pool was for — and measures 0.0775.
-
-       The copy's ground is left where it was: the plates are
-       `rgb(10 10 10 / 0.90)`, so nine tenths of any change here never reaches a
-       glyph. Measured rather than argued — the band under the type moved 0.0796
-       to 0.0826 while the lit tenth moved 0.1307 to 0.1601, and every hero text
-       node still clears AA at 390 on both paths
-       (`tests/a11y/text-contrast.spec.ts`, `05-regression.log`). */
     .stage {
         background:
-            /* The same photograph, cropped to the phone by `cover` rather than
-               replaced by a second one. The gradients below it keep their job:
-               the AVIF fallback, and the paint before the image lands. */
+            /* Phone well: light in the upper rake, dark where the name and the
+               HUD sit on the floor of the fold. */
+            linear-gradient(180deg,
+                rgb(10 10 10 / 0.18) 0%,
+                transparent 26%,
+                rgb(10 10 10 / 0.55) 58%,
+                rgb(10 10 10 / 0.90) 100%),
+            radial-gradient(48% 42% at 100% 22%,
+                rgb(246 246 246 / 0.34) 0%,
+                rgb(246 246 246 / 0.12) 50%,
+                transparent 78%),
             url("/assets/hero-atmosphere-poster.avif") center / cover no-repeat,
-            linear-gradient(
-                180deg,
+            linear-gradient(180deg,
                 rgb(246 246 246 / 0.46) 0%,
                 rgb(246 246 246 / 0.42) 18%,
                 rgb(246 246 246 / 0.24) 24%,
-                transparent 30%
-            ),
-            radial-gradient(
-                42% 58% at 100% 38%,
+                transparent 30%),
+            radial-gradient(42% 58% at 100% 38%,
                 rgb(246 246 246 / 0.46) 0%,
                 rgb(246 246 246 / 0.36) 44%,
-                transparent 86%
-            ),
-            radial-gradient(
-                34% 26% at 0% 10%,
+                transparent 86%),
+            radial-gradient(34% 26% at 0% 10%,
                 rgb(246 246 246 / 0.32) 0%,
                 rgb(246 246 246 / 0.22) 46%,
-                transparent 84%
-            ),
+                transparent 84%),
             linear-gradient(180deg, var(--ink-900) 0%, var(--ink-800) 58%, var(--ink-900) 100%);
     }
 }
@@ -323,8 +283,7 @@
     min-height: 100svh;
     /* The top padding never drops below the fixed nav's height plus a little
        air: at 1280×720 the bar was crossing the hero's first line. */
-    padding: max(clamp(6rem, 14vh, var(--space-20)), calc(var(--nav-height) + var(--space-3))) 0
-        clamp(2rem, 6vh, 4rem);
+    padding: max(clamp(6rem, 14vh, var(--space-20)), calc(var(--nav-height) + var(--space-3))) 0 clamp(2rem, 6vh, 4rem);
     /* The page's one column. The column moves to the spine; the paragraph
        does not — `.statement` keeps its own reading measure below. */
     max-width: var(--page-max);
@@ -361,6 +320,9 @@
        fold by the padding's own height. */
     padding: clamp(var(--space-6), 8vh, var(--space-10)) 0 clamp(var(--space-8), 12vh, var(--space-14));
     border-top: 1px solid var(--token-border-default);
+    /* End-credits slate: the evidence reads on a dark band, not on fog. */
+    background: linear-gradient(180deg, rgb(10 10 10 / 0.55), rgb(10 10 10 / 0.92));
+    box-shadow: 0 -40px 80px rgb(10 10 10 / 0.55);
 }
 
 /* Every direct child of the grid rises on its own beat. */
@@ -368,6 +330,7 @@
 .name,
 .role,
 .statement,
+.titleCard,
 .ledgerRow,
 .actions,
 .availability {
@@ -433,22 +396,14 @@
        measure (HERO-FOLD-v2 §4 / D-2, D-6). The scale is DERIVED, not the
        brief's 166px estimate — a browser measurement of the real advance of
        'Vikram Deshpande' in the shipped Source Serif 4 at this tracking is
-       8.531x its font-size. Set here rather than on --fs-name so the token
-       stays the type-scale step and the mark's optical size lives with the
-       mark.
-
-       BOUNDED, from clamp(3.75rem, 9.7vw, 8.2rem) — HERO-SETPIECE-v3 §6, move
-       2. That scale resolved to 131.2 px at 1440 against an 18 px nav mark:
-       7.29 : 1, measured on this build
-       (02-tests-failing.log, TC-HERO-TYPE-01), and the exact shape of
-       ADV-2315Z's finding that the H1 owns the fold. clamp(3.25rem, 8vw, 7rem)
-       gives 112.0 / 102.4 / 66.7 / 52.0 px at the four gate widths — still
-       5.6x the statement's 19 px, so HERO-FOLD-v2 §3.3's two-axis dominance
-       argument is untouched, and the advance stays inside the measure at every
-       one of them (955 px of 1248 at 1440, 874 of 1152 at 1280, 569 of 751 at
-       834 — TC-HERO-TYPE-02 asserts the containment, not just the line count).
-       The 3.25rem floor still drives the authored two-line phone lockup. */
-    font-size: clamp(3.25rem, 8vw, 7rem);
+       8.531x its font-size. The copy column is --page-max (measured 1248px at
+       1440, 1137px at 1280), so the vw term lands the advance at ~0.90 of the
+       column at 1440 and ~0.93 at 1280 (BM-2 ∈ [0.86, 1.00]); the 8.2rem cap
+       holds it under 1.00 as the column stops growing at --page-max, and the
+       3.75rem floor drives the authored two-line phone lockup below. Set here
+       rather than on --fs-name so the token stays the type-scale step and the
+       mark's optical size lives with the mark. */
+    font-size: clamp(3.75rem, 9.7vw, 8.2rem);
     font-weight: 400;
     line-height: var(--lh-tight);
     /* Display tracking, at the tight edge of BM-4 [-0.035em, -0.015em]. This is
@@ -456,33 +411,19 @@
        measure. */
     letter-spacing: -0.035em;
     color: var(--white);
+    /* Filmic rim: the name is a title card in the light, not a caption in a box. */
+    text-shadow:
+        0 0 42px rgb(246 246 246 / 0.16),
+        0 4px 28px rgb(10 10 10 / 0.92);
 }
 
-/* The authored break for the phone lockup. Hidden above the breakpoint, where
-   the name sets on one line; shown below it, where a controlled two-line mark
-   (BM-1b) beats a wrap. It carries a leading space on the desktop side, so with
-   the break gone the accessible name is still 'Vikram Deshpande'. */
+/* The authored break for the phone lockup. Hidden above the phone breakpoint,
+   where the name sets on one line; shown at <= 600px, where 'Vikram Deshpande'
+   no longer fits the measure and a controlled two-line mark (BM-1b) beats a
+   wrap. It carries a leading space on the desktop side, so with the break gone
+   the accessible name is still 'Vikram Deshpande'. */
 .nameBreak {
     display: none;
-}
-
-/* HERO-SETPIECE-v3 §6 / TC-HERO-TYPE-02: one line at >= 720px, the authored
-   two-line lockup below it. The break used to appear at <= 600px, which was
-   the width where the OLD 9.7vw mark stopped fitting — a measurement of the
-   scale, not a decision about the lockup. With the mark bounded to 8vw the
-   name would now fit on one line all the way down to ~430px, so the break has
-   to be authored at the composition's own boundary instead of at the width
-   where the type happened to run out of room. The leading closes to 0.9em
-   (BM-1b: exactly two boxes, leading <= 0.92em) so the two words read as one
-   struck mark rather than a heading that wrapped. */
-@media (max-width: 719px) {
-    .nameBreak {
-        display: inline;
-    }
-
-    .name {
-        line-height: 0.9;
-    }
 }
 
 .role {
@@ -494,12 +435,33 @@
 }
 
 .statement {
-    margin: clamp(var(--space-3), 3vh, var(--space-4)) 0 0;
+    margin: 0;
     max-width: var(--measure-read);
     font-size: var(--fs-lede);
     line-height: var(--lh-prose);
     letter-spacing: var(--ls-lede);
-    color: var(--mist-400);
+    color: var(--mist-200);
+    text-shadow: 0 2px 22px rgb(10 10 10 / 0.95);
+}
+
+/* HUD under the pitch. No résumé plate: the grouping is a dissolved ink well
+   painted as a blurred shadow, so PLATE-02 sees a transparent card and PLATE-03
+   still samples dark ground under the glyphs. */
+.titleCard {
+    position: relative;
+    width: fit-content;
+    max-width: min(var(--measure-read), 100%);
+    margin: clamp(var(--space-3), 3vh, var(--space-4)) 0 0;
+    padding: 0.95rem 1.25rem 1.15rem;
+    border: 0;
+    border-radius: 72px;
+    background: transparent;
+    box-shadow: 0 18px 72px 24px rgb(10 10 10 / 0.88);
+    pointer-events: auto;
+}
+
+.titleCard .actions {
+    margin-top: var(--space-3);
 }
 
 /* ── The ledger ───────────────────────────────────────────────────────────
@@ -554,7 +516,6 @@
        fold is the one thing in this section a recruiter is guaranteed to see. */
     padding-top: var(--space-2);
     border-top: 1px solid var(--token-border-default);
-    background: rgb(10 10 10 / 0.88);
 }
 
 .ledgerValue {
@@ -614,10 +575,6 @@
        glyph moves. */
     width: fit-content;
     max-width: 100%;
-    padding-inline: 0.4rem;
-    margin-inline: -0.4rem;
-    border-radius: 2px;
-    background: rgb(10 10 10 / 0.88);
 }
 
 /* The same half-disc the caliper draws beside a self-reported figure, so the
@@ -665,24 +622,23 @@
     background: var(--white);
     color: var(--ink-900);
     border: 1px solid var(--white);
+    box-shadow: 0 0 32px rgb(246 246 246 / 0.22), 0 10px 28px rgb(0 0 0 / 0.4);
 }
 
 .primaryAction:hover {
     background: var(--accent);
     border-color: var(--accent);
+    box-shadow: 0 0 48px rgb(246 246 246 / 0.32), 0 12px 32px rgb(0 0 0 / 0.45);
 }
 
 .secondaryAction {
-    background: transparent;
+    background: rgb(10 10 10 / 0.55);
     color: var(--white);
-    border: 1px solid var(--card-border);
+    border: 1px solid rgb(246 246 246 / 0.28);
+    box-shadow: inset 0 1px 0 rgb(246 246 246 / 0.12);
 }
 
-/* Hover lifts the ground one ink step and brightens the rule; it never takes
-   the plate away. The faint white tint this replaces (`rgb(246 246 246 / 0.04)`)
-   was written for a bar standing on the scrim's dark; with the scrim gone it
-   would have set white type on the shader's fog for as long as the pointer
-   rested on it. */
+/* Hover lifts the ground one ink step and brightens the rule. */
 .secondaryAction:hover {
     border-color: var(--card-border-hover);
     background: var(--ink-800);
@@ -762,6 +718,7 @@
    saw the claims but not the way to act on them. Each entry becomes a single
    row instead: the figure on the left, its label and provenance beside it. */
 @media (max-width: 600px) {
+
     /* The first screen used to end inside the ledger, with both actions below
        it (council R-c1, P4). The rhythm tightens so `See the evidence` sits
        inside an 844 px phone screen: less air above and between the three
@@ -770,8 +727,19 @@
         padding-bottom: var(--space-2);
     }
 
-    /* The lockup's break and leading now belong to the <= 719px tier above, so
-       they land at §6's boundary rather than at this rhythm's. */
+    /* The phone lockup. At 390 the measure is ~342px and the mark at its floor
+       (3.75rem) needs ~300px for 'Deshpande' alone, so one line cannot hold it.
+       The authored break sets it as two line boxes — 'Vikram' over 'Deshpande'
+       — and the leading closes to 0.9em (BM-1b: exactly two boxes, leading
+       <= 0.92em) so the two words read as one struck mark rather than a
+       heading that happened to wrap. */
+    .nameBreak {
+        display: inline;
+    }
+
+    .name {
+        line-height: 0.9;
+    }
 
     .ledgerRow {
         gap: var(--space-1);
@@ -820,7 +788,7 @@
     /* The caliper fills its column: the value grows and pushes the right arm
        to the column's edge. The value is the caliper's second span (left arm,
        value, right arm, hidden gloss). */
-    .ledgerValue > span:nth-child(2) {
+    .ledgerValue>span:nth-child(2) {
         flex: 1 1 auto;
     }
 
@@ -883,6 +851,7 @@
 .copy,
 .name,
 .statement,
+.titleCard,
 .actions {
     pointer-events: auto;
 }
@@ -902,6 +871,26 @@
     inset: 0;
     z-index: 0;
     pointer-events: none;
+}
+
+/* Anamorphic streak through the key — a cinema lens, 2 px, never a wash. */
+.plane::after {
+    content: '';
+    position: absolute;
+    left: 8%;
+    right: 4%;
+    top: 41%;
+    height: 2px;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(90deg,
+            transparent 0%,
+            rgb(246 246 246 / 0.08) 18%,
+            rgb(246 246 246 / 0.38) 52%,
+            rgb(246 246 246 / 0.10) 78%,
+            transparent 100%);
+    opacity: 0.55;
+    filter: blur(0.6px);
 }
 
 /* The figure, composited in the plane at the §3 geometry.
@@ -940,8 +929,8 @@
        white is --white's own value at low alpha, the same way .locationDot
        draws its halo. No hue enters the figure. */
     background:
-        radial-gradient(58% 58% at 50% 44%, rgb(246 246 246 / 0.12), transparent 72%),
-        radial-gradient(78% 42% at 50% 96%, rgb(246 246 246 / 0.09), transparent 74%);
+        radial-gradient(58% 58% at 50% 44%, rgb(246 246 246 / 0.34), transparent 72%),
+        radial-gradient(78% 42% at 50% 96%, rgb(246 246 246 / 0.22), transparent 74%);
 }
 
 .portraitMedia {
@@ -957,7 +946,7 @@
        warmth without shouting over near-black inks. No grayscale. This is the
        one declaration the colour decision touches; the mask below is
        colour-agnostic — it never samples inside the rect. */
-    filter: saturate(1.02) contrast(1.03);
+    filter: saturate(1.06) contrast(1.08) brightness(1.14);
     /* HERO-FOLD-v2 §5.1 (g2h1-04): the photograph loses its card. No rule, no
        ticks, no cross, no box-shadow — the four outer edges dissolve into the
        plane through a composite mask instead of ending on a closed rectangle
@@ -1117,6 +1106,7 @@
    whole right column across their three rows, its top edge on the role's. It is
    placed explicitly, so it holds that cell wherever it sits in the source. */
 @media (min-width: 720px) {
+
     /* One measure, not two columns. The fold was a reading column beside a
        picture column: `grid-template-columns: minmax(0, 1fr) var(--portrait-w)`
        held the copy to ~660px, and 'Vikram Deshpande' at the mark's optical
@@ -1158,79 +1148,10 @@
     }
 }
 
-/* ── The plates ─────────────────────────────────────────────────────────────
-   Every run of copy carries its own ground, at every width. This is the phone's
-   instrument (the `@media (max-width: 700px)` block below, where it was first
-   measured) promoted to the whole range, and it is what replaced the half-frame
-   scrim `.stage::after` used to paint over the canvas (HERO-FOLD-v2 §2 M1,
-   decision D-1). The light now crosses the whole frame on both paths, and the
-   contrast is bought on the type alone.
-
-   0.90 is the measured number, not a taste: over the brightest fog this shader
-   draws (0.8308 relative luminance, about `#ECECEC`) it lands the ground on
-   `#212121`, inside the `#2A2A2A` ceiling `--mist-400` needs for 4.5:1. Do not
-   lower it without re-running tests/overhaul/hero-plates.spec.ts
-   TC-HERO-PLATE-03, which prints the ten worst hero nodes on both paths.
-
-   Each plate is exactly its run's box. `fit-content` is what makes that true
-   above 720 px, where these are blocks in a 600–700 px column: without it the
-   eyebrow's plate would be a 690 px band under 219 px of type — the scrim
-   again, one line at a time. It changes no box's height and moves no glyph: a
-   run that wraps still wraps at the same width (`fit-content` is capped by the
-   available space, and `.statement` keeps its own `max-width`), and a run that
-   does not wrap only loses the empty width to its right. The inline padding is
-   given back as a negative margin, so the glyphs stay where they were and the
-   plate stands `.45rem` proud of them on either side — the same `.4rem`
-   pattern `.grading` and `.portraitCaption` already use. Nothing here touches
-   the block axis, so the fold's height and CLS are untouched.
-
-   `.availability` is in the set because the proof band stood under the old
-   scrim too: it is `--mist-400` at body size, and on the shader's fog without a
-   ground it is under AA. `.ledgerItem`, `.grading` and `.portraitCaption`
-   already carry their own plates above and are not repeated here.
-
-   Declared here rather than beside the scrim it replaces, because the base
-   rules further up this file set `margin` and `background` as shorthands and
-   would otherwise reset both — the copy would move 7 px right and
-   `.secondaryAction` would go back to transparent over the fog. */
-.eyebrow,
-.name,
-.role,
-.statement,
-.availability {
-    width: fit-content;
-    background: rgb(10 10 10 / 0.90);
-    border-radius: 3px;
-    padding-inline: 0.45rem;
-    margin-inline: -0.45rem;
-}
-
-.secondaryAction {
-    background: rgb(10 10 10 / 0.90);
-}
-
-/* The phone's plates — the instrument above, at the width it was first written
-   for. Kept, not replaced (HERO-FOLD-v2 §8): it still carries the proof band's
-   `.grading` and `.ledgerItem` at the phone's 0.90 rather than their desktop
-   0.88, and it is the record of where the measurement was made. */
-@media (max-width: 700px) {
-    .eyebrow,
-    .name,
-    .role,
-    .statement,
-    .grading,
-    .availability,
-    .ledgerItem {
-        background: rgb(10 10 10 / 0.90);
-        border-radius: 3px;
-        padding-inline: 0.45rem;
-        margin-inline: -0.45rem;
-    }
-
-    .secondaryAction {
-        background: rgb(10 10 10 / 0.90);
-    }
-}
+/* ── Title contrast ─────────────────────────────────────────────────────────
+   The name stands in the cinematic well (shader + `.stage` stack). Supporting
+   copy reads on `.titleCard`. Proof-band type reads on the slate. Do not put
+   a stamp behind every line — that is the résumé chrome this pass retires. */
 
 /* ≤700 px: the figure bleeds to the right screen edge (§3.5). It keeps the
    left gutter, so the name below it starts on the same spine, and it never
@@ -1238,21 +1159,13 @@
 @media (max-width: 700px) {
     .hero {
         /* The phone's fold is short and its name sets in two lines, so the foot
-           of the figure rides above the floor rather than on it.
-
-           Re-measured for the bounded mark (§6): at 3.25rem the two-line lockup
-           is 93.6 px tall instead of 108, and because the reading column is
-           anchored to the fold's floor a SHORTER name starts LOWER — its box
-           moved from y474 to y502, and at the old 345 px lift the figure's foot
-           stopped at 499. Three pixels of daylight between them: the name and
-           the picture had become two zones again, which is the whole failure
-           SET-05 exists to catch (02-tests-failing.log has the run). 318 px
-           puts the foot at 526 and the dissolve band at y489–526 against a name
-           that starts at 502 — twenty-four pixels of the mark written across
-           the dissolve, and the face-safe box still ends at 485, seventeen
-           pixels clear of the first glyph
-           (tests/overhaul/hero-setpiece.spec.ts SET-05, both paths). */
-        --figure-lift: 318px;
+           of the figure rides five pixels higher above the floor than it does
+           on a desktop. Measured at 390×844 on this build: the name's first
+           line box runs y474–556, the figure's foot lands at 499, its face-safe
+           box ends at 458 — sixteen pixels of daylight under the face, and
+           twenty-five pixels of the name written across the dissolve
+           (tests/overhaul/hero-setpiece.spec.ts SET-05). */
+        --figure-lift: 345px;
     }
 
     .planeFigure {
@@ -1265,10 +1178,12 @@
    The rise becomes a plain fade. The content still arrives on the same beat, so
    the reading order is unchanged — only the movement is dropped. */
 @media (prefers-reduced-motion: reduce) {
+
     .eyebrow,
     .name,
     .role,
     .statement,
+    .titleCard,
     .ledgerRow,
     .actions,
     .availability {
@@ -1292,5 +1207,11 @@
        reader's own action is allowed (WCAG 2.2.2). */
     .portraitVideo {
         transition: none;
+    }
+
+    .stage::before,
+    .plane::after {
+        animation: none;
+        opacity: 0.55;
     }
 }

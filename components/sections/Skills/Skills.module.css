@@ -57,10 +57,19 @@
 
 /* ── The card ────────────────────────────────────────────────────────────── */
 .card {
-    border: 1px solid var(--token-border-default);
-    border-radius: 4px;
-    background: rgb(246 246 246 / 0.015);
+    border: 1px solid rgb(246 246 246 / 0.14);
+    border-radius: var(--card-radius);
+    background:
+        radial-gradient(90% 55% at 50% -8%, rgb(246 246 246 / 0.16), transparent 52%),
+        var(--card-sheen),
+        rgb(246 246 246 / 0.035);
+    box-shadow:
+        var(--card-shadow),
+        var(--card-rim),
+        0 0 80px rgb(246 246 246 / 0.06),
+        inset 0 0 80px rgb(246 246 246 / 0.03);
     animation: cardSettle var(--motion-fast) var(--motion-ease-standard) both;
+    overflow: hidden;
 }
 
 @keyframes cardSettle {
@@ -257,19 +266,14 @@
     color: var(--mist-200);
 }
 
-/* A caveat is not small print — it is the reason the row is believable.
-   --mist-400 for the same reason the Vitrine exclusion list carries it
-   (t_w1_mv3, TC-MV-OCCLUDE-01): on b9f5195 this is the node the launcher
-   actually lands on at 390 — scrollY 14348, ink rgb(125,125,125) on the
-   launcher-painted ground rgb(31,31,31) = 4.00:1, needs 4.5. #909090 on that
-   same ground is 5.16:1 and 6.20:1 on --ink-900. */
+/* A caveat is not small print — it is the reason the row is believable. */
 .caveat {
     display: block;
     margin-top: var(--space-05);
     font-family: var(--font-mono);
     font-size: var(--fs-caption);
     line-height: var(--lh-label);
-    color: var(--mist-400);
+    color: var(--ink-300);
 }
 
 .where {

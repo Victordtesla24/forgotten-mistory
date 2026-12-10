@@ -1,0 +1,311 @@
+{
+  "task": "t_w3_m4r",
+  "gap": "G-M4",
+  "reviewer": "rev-w3-m4 (independent; wrote none of the code under test)",
+  "built_at": "2026-09-06T06:45:08.752Z",
+  "live_build_commit": "83590944",
+  "live_url": "https://forgotten-mistory.web.app",
+  "origin_url": "https://minivicchat-hjdyjsrzvq-uc.a.run.app",
+  "bar_ms": 1500,
+  "rule": "PASS only if first token < 1.5 s on BOTH routes in the cold (no warm-prime) run",
+  "origin": [
+    {
+      "file": "02-origin-cold.json",
+      "label": "02-origin-cold",
+      "at": "2026-09-06T06:31:40.261Z",
+      "target": "origin",
+      "warm": false,
+      "warm_status": null,
+      "warm_ms": null,
+      "status": 200,
+      "content_type": "text/event-stream; charset=utf-8",
+      "first_byte_s": 1.9,
+      "first_token_s": 1.9,
+      "last_token_s": 2.204,
+      "total_s": 2.205,
+      "deltas": 52,
+      "chars": 287,
+      "route": "origin",
+      "max_tokens": 128,
+      "provider": "openai",
+      "model": "gpt-4.1-mini",
+      "attempts": [
+        {
+          "provider": "openrouter",
+          "outcome": "cooling_down",
+          "ms": 0
+        },
+        {
+          "provider": "deepseek",
+          "outcome": "cooling_down",
+          "ms": 0
+        },
+        {
+          "provider": "zai",
+          "outcome": "cooling_down",
+          "ms": 0
+        },
+        {
+          "provider": "openai",
+          "outcome": "answered",
+          "ms": 1119
+        }
+      ],
+      "ladder_walked": false,
+      "buffered": false,
+      "under_bar": false,
+      "answer_raw_tail": "hile driving delivery past 95% completion and resolving environment instability.",
+      "error": null
+    },
+    {
+      "file": "03-origin-warm.json",
+      "label": "03-origin-warm",
+      "at": "2026-09-06T06:32:06.143Z",
+      "target": "origin",
+      "warm": true,
+      "warm_status": 204,
+      "warm_ms": 1328,
+      "status": 200,
+      "content_type": "text/event-stream; charset=utf-8",
+      "first_byte_s": 0.818,
+      "first_token_s": 0.818,
+      "last_token_s": 1.101,
+      "total_s": 1.119,
+      "deltas": 27,
+      "chars": 134,
+      "route": "origin",
+      "max_tokens": 128,
+      "provider": "openai",
+      "model": "gpt-4.1-mini",
+      "attempts": [
+        {
+          "provider": "openrouter",
+          "outcome": "cooling_down",
+          "ms": 0
+        },
+        {
+          "provider": "deepseek",
+          "outcome": "cooling_down",
+          "ms": 0
+        },
+        {
+          "provider": "zai",
+          "outcome": "cooling_down",
+          "ms": 0
+        },
+        {
+          "provider": "openai",
+          "outcome": "answered",
+          "ms": 1021
+        }
+      ],
+      "ladder_walked": false,
+      "buffered": false,
+      "under_bar": true,
+      "answer_raw_tail": " Australian Taxation Office on the Payday Super reform program since March 2026.",
+      "error": null
+    },
+    {
+      "file": "07-origin-cold-spaced.json",
+      "label": "07-origin-cold-spaced",
+      "at": "2026-09-06T06:44:31.156Z",
+      "target": "origin",
+      "warm": false,
+      "warm_status": null,
+      "warm_ms": null,
+      "status": 200,
+      "content_type": "text/event-stream; charset=utf-8",
+      "first_byte_s": 1.172,
+      "first_token_s": 1.172,
+      "last_token_s": 1.557,
+      "total_s": 1.559,
+      "deltas": 50,
+      "chars": 165,
+      "route": "origin",
+      "max_tokens": 128,
+      "provider": "openai",
+      "model": "gpt-4.1-mini",
+      "attempts": [
+        {
+          "provider": "openrouter",
+          "outcome": "cooling_down",
+          "ms": 0
+        },
+        {
+          "provider": "deepseek",
+          "outcome": "cooling_down",
+          "ms": 0
+        },
+        {
+          "provider": "zai",
+          "outcome": "cooling_down",
+          "ms": 0
+        },
+        {
+          "provider": "openai",
+          "outcome": "answered",
+          "ms": 934
+        }
+      ],
+      "ladder_walked": false,
+      "buffered": false,
+      "under_bar": true,
+      "answer_raw_tail": ", LinkedIn linkedin.com/in/vikramd-profile, or GitHub github.com/Victordtesla24.",
+      "error": null
+    }
+  ],
+  "hosting": [
+    {
+      "file": "01-hosting-cold-strict.json",
+      "label": "01-hosting-cold-strict",
+      "at": "2026-09-06T06:31:21.027Z",
+      "target": "hosting",
+      "warm": false,
+      "warm_status": null,
+      "warm_ms": null,
+      "status": 200,
+      "content_type": "text/event-stream; charset=utf-8",
+      "first_byte_s": 1.793,
+      "first_token_s": 1.793,
+      "last_token_s": 1.794,
+      "total_s": 1.797,
+      "deltas": 48,
+      "chars": 202,
+      "route": "hosting",
+      "max_tokens": 48,
+      "provider": "openai",
+      "model": "gpt-4.1-mini",
+      "attempts": [
+        {
+          "provider": "openrouter",
+          "outcome": "cooling_down",
+          "ms": 0
+        },
+        {
+          "provider": "deepseek",
+          "outcome": "cooling_down",
+          "ms": 0
+        },
+        {
+          "provider": "zai",
+          "outcome": "cooling_down",
+          "ms": 0
+        },
+        {
+          "provider": "openai",
+          "outcome": "answered",
+          "ms": 1278
+        }
+      ],
+      "ladder_walked": false,
+      "buffered": true,
+      "under_bar": false,
+      "answer_raw_tail": "e, PI planning, capacity, and executive reporting, and delivered over 95% of the",
+      "error": null
+    },
+    {
+      "file": "04-hosting-warm.json",
+      "label": "04-hosting-warm",
+      "at": "2026-09-06T06:32:21.043Z",
+      "target": "hosting",
+      "warm": true,
+      "warm_status": 204,
+      "warm_ms": 1295,
+      "status": 200,
+      "content_type": "text/event-stream; charset=utf-8",
+      "first_byte_s": 1.319,
+      "first_token_s": 1.32,
+      "last_token_s": 1.32,
+      "total_s": 1.327,
+      "deltas": 42,
+      "chars": 206,
+      "route": "hosting",
+      "max_tokens": 48,
+      "provider": "openai",
+      "model": "gpt-4.1-mini",
+      "attempts": [
+        {
+          "provider": "openrouter",
+          "outcome": "cooling_down",
+          "ms": 0
+        },
+        {
+          "provider": "deepseek",
+          "outcome": "cooling_down",
+          "ms": 0
+        },
+        {
+          "provider": "zai",
+          "outcome": "cooling_down",
+          "ms": 0
+        },
+        {
+          "provider": "openai",
+          "outcome": "answered",
+          "ms": 1142
+        }
+      ],
+      "ladder_walked": false,
+      "buffered": true,
+      "under_bar": true,
+      "answer_raw_tail": "nblocking stalled NTP function testing by escalating L2 environment instability.",
+      "error": null
+    },
+    {
+      "file": "06-hosting-cold-spaced.json",
+      "label": "06-hosting-cold-spaced",
+      "at": "2026-09-06T06:44:29.625Z",
+      "target": "hosting",
+      "warm": false,
+      "warm_status": null,
+      "warm_ms": null,
+      "status": 200,
+      "content_type": "text/event-stream; charset=utf-8",
+      "first_byte_s": 1.108,
+      "first_token_s": 1.108,
+      "last_token_s": 1.108,
+      "total_s": 1.11,
+      "deltas": 22,
+      "chars": 114,
+      "route": "hosting",
+      "max_tokens": 48,
+      "provider": "openai",
+      "model": "gpt-4.1-mini",
+      "attempts": [
+        {
+          "provider": "openrouter",
+          "outcome": "cooling_down",
+          "ms": 0
+        },
+        {
+          "provider": "deepseek",
+          "outcome": "cooling_down",
+          "ms": 0
+        },
+        {
+          "provider": "zai",
+          "outcome": "cooling_down",
+          "ms": 0
+        },
+        {
+          "provider": "openai",
+          "outcome": "answered",
+          "ms": 865
+        }
+      ],
+      "ladder_walked": false,
+      "buffered": true,
+      "under_bar": true,
+      "answer_raw_tail": ") certification and am currently pursuing AWS and GCP cloud/data certifications.",
+      "error": null
+    }
+  ],
+  "summary": {
+    "origin_cold_worst_first_token_s": 1.9,
+    "hosting_cold_worst_first_token_s": 1.793,
+    "origin_warm_worst_first_token_s": 0.818,
+    "hosting_warm_worst_first_token_s": 1.32
+  },
+  "disclosure_text": "· short answer on the proxy route",
+  "verdict": "FAIL"
+}

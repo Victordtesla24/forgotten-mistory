@@ -137,13 +137,21 @@ export const vitrineFieldFragmentShader = /* glsl */ `
     // The neighbours are *waiting*, not absent (G-V1) — but only just: at this
     // level the still and the shader together leave a --mist-200 caption on an
     // unlit plate at better than 4.7:1.
-    float ambient = cabinet * (0.055 + 0.035 * wash);
+    float ambient = cabinet * (0.08 + 0.05 * wash);
     float gather = cabinet * pool * core
-      * (0.56 + 0.16 * seed)
-      * (0.80 + 0.26 * breath)
-      * (0.86 + 0.20 * drift);
+      * (0.92 + 0.22 * seed)
+      * (0.80 + 0.32 * breath)
+      * (0.86 + 0.22 * drift);
 
     float luma = ambient + gather;
+    float motes = 0.0;
+    {
+      vec2 mp = p * vec2(22.0, 10.0) + vec2(uScroll * 2.0, uTime * 0.06);
+      vec2 mi = floor(mp);
+      vec2 mf = fract(mp) - 0.5;
+      motes = exp(-dot(mf, mf) * 42.0) * step(0.97, hash(mi)) * 0.28;
+    }
+    luma += cabinet * motes * (0.35 + 0.65 * pool);
 
     // Grain, from the cheap hash rather than a fourth noise lookup.
     luma += (hash(vUv * uResolution + fract(uTime)) - 0.5) * 0.012;

@@ -55,7 +55,7 @@
     color: var(--mist-200);
 }
 
-.lede + .lede {
+.lede+.lede {
     color: var(--mist-400);
 }
 
@@ -204,35 +204,27 @@
     inset: 0;
     pointer-events: none;
     background:
-        radial-gradient(
-            circle 19rem at var(--about-field-x) var(--about-field-y),
-            rgb(246 246 246 / 0.30) 0 55%,
-            rgb(246 246 246 / 0.16) 78%,
-            rgb(246 246 246 / 0.06) 92%,
-            transparent 100%
-        ),
-        radial-gradient(
-            circle 46rem at var(--about-field-x) var(--about-field-y),
-            rgb(246 246 246 / 0.05) 0,
-            rgb(246 246 246 / 0.02) 58%,
-            transparent 100%
-        );
+        radial-gradient(circle 22rem at var(--about-field-x) var(--about-field-y),
+            rgb(246 246 246 / 0.44) 0 42%,
+            rgb(246 246 246 / 0.22) 68%,
+            rgb(246 246 246 / 0.08) 88%,
+            transparent 100%),
+        radial-gradient(circle 52rem at var(--about-field-x) var(--about-field-y),
+            rgb(246 246 246 / 0.09) 0,
+            rgb(246 246 246 / 0.03) 52%,
+            transparent 100%);
     /* Gone at both gutters, so the plane's own rectangle is never a seam a
        reader can find down the side of the section. */
-    -webkit-mask-image: linear-gradient(
-        90deg,
-        transparent 0,
-        rgb(0 0 0) 7%,
-        rgb(0 0 0) 93%,
-        transparent 100%
-    );
-    mask-image: linear-gradient(
-        90deg,
-        transparent 0,
-        rgb(0 0 0) 7%,
-        rgb(0 0 0) 93%,
-        transparent 100%
-    );
+    -webkit-mask-image: linear-gradient(90deg,
+            transparent 0,
+            rgb(0 0 0) 7%,
+            rgb(0 0 0) 93%,
+            transparent 100%);
+    mask-image: linear-gradient(90deg,
+            transparent 0,
+            rgb(0 0 0) 7%,
+            rgb(0 0 0) 93%,
+            transparent 100%);
 }
 
 /* And it is only the no-GL path. Left under a live canvas the two lights add,
@@ -254,12 +246,20 @@
     --dial-ink: var(--white);
 }
 
+.body:not(:has(canvas)) .instrumentStage>svg {
+    opacity: 1;
+    filter: none;
+}
+
 /* The engraving fills its stage again, and the stage stands on the plane. */
-.instrumentStage > svg {
+.instrumentStage>svg {
     position: relative;
     z-index: 1;
     display: block;
     width: 100%;
+    /* Chrome, not the subject: the field is the section. */
+    opacity: 0.52;
+    filter: saturate(0.65) contrast(0.9) brightness(0.96);
 }
 
 .instrumentCaption {
@@ -459,6 +459,7 @@
    (RM-3), and the entrance becomes an opacity-only fade, staggered so the
    section still arrives in an order (RM-1). Mirrors Hero.module.css. */
 @media (prefers-reduced-motion: reduce) {
+
     .kicker,
     .title,
     .lede,
@@ -556,11 +557,9 @@
    it replaced, so the key reads exactly as heavy as it did. */
 .keySwatch[data-state='role'] {
     border-style: dashed;
-    background-image: repeating-linear-gradient(
-        45deg,
-        rgb(144 144 144 / 0.34) 0 1px,
-        transparent 1px 4px
-    );
+    background-image: repeating-linear-gradient(45deg,
+            rgb(144 144 144 / 0.34) 0 1px,
+            transparent 1px 4px);
 }
 
 @media (max-width: 900px) {

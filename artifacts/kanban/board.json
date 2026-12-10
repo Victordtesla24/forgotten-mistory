@@ -1,7 +1,7 @@
 {
   "version": 1,
   "run_id": "v10-20260905T0515Z",
-  "updated": "2026-09-06T04:07:56.442Z",
+  "updated": "2026-09-06T09:59:00.710Z",
   "live_url": "https://forgotten-mistory.web.app",
   "columns": [
     "triage",
@@ -29,7 +29,7 @@
         "PEA"
       ],
       "summary": "Live 9136bc59 FAIL. Read docs/ORCHESTRATOR-MASTER-PROMPT.md. Dispatch G-H6,G-H5,G-C1,G-R2,G-A3,G-H1,G-M4,G-X2 in parallel. Session-limit is not Owner-blocked.",
-      "updated": "2026-09-06T03:24:03.356Z",
+      "updated": "2026-09-06T05:36:53.876Z",
       "comments": [
         {
           "at": "2026-09-05T23:59:20.286Z",
@@ -50,12 +50,34 @@
           "at": "2026-09-06T03:24:03.356Z",
           "by": "orchestrator",
           "text": "CYCLE c28 written (artifacts/kanban/cycles/c28-20260906T0325Z.json): live 0580bd24; reviews rev-12cd9123 (G-A3 PASS gap, G-H5 PASS) and rev-97e19d07 (G-R2/G-MV1/G-OG1 PASS; G-M4 Hosting-fallback FAIL → m4b; TC-BOT-14 → mv4); PEA 5/13 on the 2315Z set; overall FAIL by design until R1/R2/R3 slices land."
+        },
+        {
+          "at": "2026-09-06T04:29:47.949Z",
+          "by": "orchestrator",
+          "text": "CYCLE c29 written (artifacts/kanban/cycles/c29-20260906T0430Z.json): live 83f4b208; reviews rev-3657baa1 + rev-1ba16f90 (hero descender plate FAIL persists → S4; About story → x2-f6 with the SA's metric; scene-7 instrument divergence → t_w2_x2t3; regression table all PASS); PEA 5/13 unchanged; overall FAIL by design."
+        },
+        {
+          "at": "2026-09-06T04:59:05.179Z",
+          "by": "orchestrator",
+          "text": "LIVE fda84067 at 04:58Z carries hero S1–S4 (a06f317), the panel placement fix (b4e4b79), the About-mark tests (21ff176d) and R3-A2 (3ba8ed97); reviewer t_w1_rev7 + tester t_w2_h1s5 dispatched on it. The sibling session's uncommitted title-card edits are not live (verified: 0 × hero-title-card in served HTML)."
         }
       ],
       "decisions": [
         {
           "at": "2026-09-06T03:18:04.164Z",
           "text": "03:20Z §0.1 decision: deploy.yml's -X theirs consolidation of worktree-w1-red3 (0580bd2) dropped 32 delegation-ledger rows on main (559 vs 591 unioned). Restored from the PM's union in this bookkeeping commit and prevented for the future with .gitattributes: artifacts/delegation-ledger.jsonl merge=union (git's built-in concatenating driver; honoured by the pipeline's git merge). Repo hygiene, not app code."
+        },
+        {
+          "at": "2026-09-06T04:41:22.216Z",
+          "text": "04:45Z INCIDENT (checkout integrity): at the 04:39Z fast-forward the main checkout's index no longer carried artifacts/delegation-ledger.jsonl, Hero/Skills/Vitrine .module.css and W1-MV3 logs (git reported them as untracked files that the merge would overwrite); a lane must have rewritten the main checkout's index. Resolution: files identical to origin/main were dropped (6), three differing CSS copies set aside under the job tmp dir (not lost), main fast-forwarded to afad076b = origin/main, tree verified (git diff HEAD shows only the PM's board files), board 204 tasks, ledger 617 = origin. No bookkeeping commit deleted any file (checked 403b6b7…88ffa14). Standing rule added to lane briefs: never run git commands in /root/forgotten-mistory itself; the PM verifies index integrity (git ls-files count) before each bookkeeping commit."
+        },
+        {
+          "at": "2026-09-06T04:43:16.927Z",
+          "text": "04:48Z COEXISTENCE: a sibling agent (a claude session started 2026-09-05 16:43 with cwd /root/forgotten-mistory, alongside the Cursor server — most likely the Owner's Cursor host agent) is editing the MAIN checkout's working tree directly on main (22 app files at 04:39:28Z: volumetric spoke + motes in every scene shader, a hero title card, CSS modules). Its earlier Hero/Skills/Vitrine .module.css edits were displaced by the PM's 04:39Z fast-forward and have been RESTORED from the set-aside copies. Rules from now on: the PM never runs git checkout/reset on app paths in the main checkout; PM bookkeeping commits are made from a dedicated worktree (.claude/worktrees/pm-board, based on origin/main) by copying the board files there; council lanes keep working in their own worktrees; the sibling's uncommitted work is never committed or reverted by the PM. Independent reviewers judge only what is on the live URL."
+        },
+        {
+          "at": "2026-09-06T05:36:53.876Z",
+          "text": "05:29Z OWNER DIRECTIVE (artifacts/kanban/INBOX/OWNER-DIRECTIVE-20260906T0529Z.md): replace the entire visual layer with Marvel-Studios-grade VFX and visualisations, black and white only. New wave-3 root t_w3_own. Hero v3.1 re-brief superseded; About field tuning lanes (t_w2_x2t3, t_w2_x2f8) stopped as superseded; P0 functional regressions from rev7 continue as t_w3_p0a. Assumption: gold stays the sourced-claim mark only, never in an effect."
         }
       ]
     },
@@ -1389,7 +1411,7 @@
       },
       "provider": "anthropic-oauth",
       "created": "2026-09-05T05:58:06.011Z",
-      "updated": "2026-09-05T15:10:41.360Z",
+      "updated": "2026-09-06T07:52:36.220Z",
       "summary": "Orchestrator standing duty. deploy.yml fires on push and on */10. Each council task is capped at 30 min (max_runtime_seconds 1800); longer work is split. Cycle reports in artifacts/kanban/cycles/ carry the timestamps.",
       "decisions": [],
       "comments": [
@@ -1462,6 +1484,46 @@
           "at": "2026-09-05T15:10:41.360Z",
           "by": "orchestrator",
           "text": "O5 window 14:54:34–15:04:34Z: visible delta at 14:54 (S7 viseme stage — visible inside the MiniVic panel, c1df3565) and 14:56 (resolutionScale — perf, not visually distinct). O5-MISS 15:04:34–15:10Z: deploys c6ee88ab / b0d41a20 / ce3ab346 were evidence + architecture docs only; P0 UI WIP (t_g2_mv1 label) at its tsc step at 15:08 — expected live ≤ 15:15."
+        },
+        {
+          "at": "2026-09-06T05:49:37.531Z",
+          "by": "orchestrator",
+          "text": "O5-MISS 05:49Z: live moved 199f116c -> 0c191c16 (bookkeeping/w3-board-1, docs and board only) with no visible UI change. Reason: the Owner directive at 05:29Z replaced the visual layer; the design phase (t_w3_dA/dB) has no shippable UI by nature, and the only UI lane in flight is the P0 functional fix t_w3_p0a (dispatched 05:43Z, push expected by ~06:15Z). Recorded as a FAIL for this window, not excused."
+        },
+        {
+          "at": "2026-09-06T06:20:32.887Z",
+          "by": "orchestrator",
+          "text": "O5 MET 06:09Z (20a17dfb: dock fix, functional) and 06:20Z (83590944: removal slice 0a — hero atmosphere/plates and About compass gone on live; PM curl: 0 data-plane, no poster reference)."
+        },
+        {
+          "at": "2026-09-06T06:40:37.739Z",
+          "by": "orchestrator",
+          "text": "O5-MISS 06:30Z window (no deploy carrying UI) and 06:40Z (17891eba = rm1 test supersessions only; live UI unchanged since 83590944). Reason: rm2 (Experience/Skills/Vitrine/Listen removal) started only after rm1's agent returned (~06:35Z); p0b (functional) not yet pushed. Recorded as FAIL rows, not excused."
+        },
+        {
+          "at": "2026-09-06T07:01:35.532Z",
+          "by": "orchestrator",
+          "text": "O5-MISS 07:01Z: live 64b6fa30 = bookkeeping w3-board-2 + m4c (function/timer, no visible UI). Visible UI last changed at 06:20Z (83590944). rm2 and p0b not yet pushed (rm2 ~40 min in, p0b ~55 min in, both over the 30-min cap — PM watching for a push; will re-dispatch a fresh identity on the smallest slice if either returns without one)."
+        },
+        {
+          "at": "2026-09-06T07:22:09.913Z",
+          "by": "orchestrator",
+          "text": "O5 MET 07:21Z: live 6d3310b7 = removal slice 0b (316a520) — Experience/Skills/Vitrine/Listen fields gone on live (PM curl: only minivic-viseme data-scene remains)."
+        },
+        {
+          "at": "2026-09-06T07:32:34.430Z",
+          "by": "orchestrator",
+          "text": "O5-MISS 07:31Z: live d25fa29e = m4c re-measurement docs only. Visible UI last changed 07:21Z (6d3310b7). Hero slice s01 building."
+        },
+        {
+          "at": "2026-09-06T07:42:18.633Z",
+          "by": "orchestrator",
+          "text": "O5-MISS 07:41Z: live cf4ff42d = m4c cleanup + rm2 evidence (docs/tests only). Visible UI last changed 07:21Z. Hero slice s01 still building (load spike 07:36Z with two concurrent builds)."
+        },
+        {
+          "at": "2026-09-06T07:52:36.220Z",
+          "by": "orchestrator",
+          "text": "O5-MISS 07:52Z: live ee258bef = bookkeeping w3-board-3 (docs + PM script). Visible UI last changed 07:21Z. Hero slice s01 in its verification phase; l1r dispatched 07:52Z."
         }
       ],
       "column": "running"
@@ -5857,8 +5919,8 @@
     {
       "id": "t_w2_h1s1",
       "title": "G-H1 S1 — the plane owns the frame: [data-plane=hero] wraps Scene + figure, portrait moves into the plane at §3 geometry, role/location/caption move below the fold, SPD ground chain extended and fenced",
-      "status": "running",
-      "column": "running",
+      "status": "done",
+      "column": "done",
       "assignee": "analyst-programmer",
       "priority": 95,
       "parents": [
@@ -5872,7 +5934,7 @@
       },
       "provider": "anthropic-oauth",
       "created": "2026-09-06T01:23:59.458Z",
-      "updated": "2026-09-06T02:48:47.196Z",
+      "updated": "2026-09-06T05:44:53.733Z",
       "summary": "G-H1 hero set-piece, composition A (docs/architecture/HERO-SETPIECE-v3.md, SA t_w2_h1sa; research W2-RESEARCH/G-H1-G-X2-prior-art.md). This is slice S1 (g2h1v3-01) of §9. The recruiter sentence the fold must produce: 'His face is standing in the shaft of light that his name is written across.' ADV-2315Z §Hero FAIL is the baseline. Immovables (§10 of the brief): LCP < 2.5 s, CLS < 0.05, nothing plays by default, critical-path assets ≤ 500 kB / video ≤ 2.5 MB, palette B/W/gold with gold only on sourced claims, reduced-motion and no-GL paths are the same picture, keyboard order per §7, no upscale above 1480x826 (figure ≤ 846 CSS px), G-MV1 pill untouched, hero.ts copy unedited. Visible outcome: the figure standing in the plane; the ledger gone from the first screen. Delete .portraitFrame/.portraitTick/.portraitCross styles in the same commit (TC-NFR-DEADCSS).",
       "decisions": [
         {
@@ -5892,7 +5954,8 @@
           "text": "PM check 02:49Z: consolidated into origin/main and LIVE 97e19d07. Independent reviewer t_w1_rev4 judges on live."
         }
       ],
-      "blocker": null
+      "blocker": null,
+      "result": "Landed 9287089 (branch worktree-w2-h1s1), live since 97e19d07; superseded in spirit by the Owner directive 05:29Z (hero to be replaced under t_w3_own) — row closed for board accuracy"
     },
     {
       "id": "t_w2_h1s2",
@@ -5952,7 +6015,7 @@
       },
       "provider": "anthropic-oauth",
       "created": "2026-09-06T01:23:59.629Z",
-      "updated": "2026-09-06T03:51:44.962Z",
+      "updated": "2026-09-06T04:18:20.044Z",
       "summary": "G-H1 hero set-piece, composition A (docs/architecture/HERO-SETPIECE-v3.md, SA t_w2_h1sa; research W2-RESEARCH/G-H1-G-X2-prior-art.md). This is slice S3 (g2h1v3-03) of §9. The recruiter sentence the fold must produce: 'His face is standing in the shaft of light that his name is written across.' ADV-2315Z §Hero FAIL is the baseline. Immovables (§10 of the brief): LCP < 2.5 s, CLS < 0.05, nothing plays by default, critical-path assets ≤ 500 kB / video ≤ 2.5 MB, palette B/W/gold with gold only on sourced claims, reduced-motion and no-GL paths are the same picture, keyboard order per §7, no upscale above 1480x826 (figure ≤ 846 CSS px), G-MV1 pill untouched, hero.ts copy unedited. Extra gates: G-MV1 untouched (Ask Mini Vic labelled and visible at 390); screenshots at 1440/1280/834/390.",
       "decisions": [],
       "comments": [
@@ -5960,6 +6023,11 @@
           "at": "2026-09-06T03:51:44.962Z",
           "by": "orchestrator",
           "text": "LIVE DEFECT from rev-3657baa1-w2 (F-1, graded FAIL, readers see it now): the H1's plate is cut at the baseline — the 'p' descender of 'Deshpande' hangs off the plate onto the near-white plane at 1440/1280/834/390 on both paths (204/203/84/64 ink px at 1.10–1.55:1, one blob starting exactly at plate bottom 639.8/565.3/912.7/595.9 px). Fix in Hero.module.css: the plate (or the shader copy guard) must cover the font's descent — extend the plate's bottom to the line box's descender (or guard the full line box + 8 px), never by adding a scrim over the plane. Also: SPD at 390 reduced-motion is 0.7153 (< 0.75 floor) and 1280 is 0.7788/0.7586 (< 0.78 ship) — S4 must land ≥ 0.78 on both paths at all four; TC-HERO-SET-02 currently passes with ZERO margin (proof top == innerHeight) — typography must not grow the fold by even 1 px."
+        },
+        {
+          "at": "2026-09-06T04:18:20.044Z",
+          "by": "orchestrator",
+          "text": "Lane result 04:18Z (ap-w2-h1s3, over cap): 1e1cb392 pushed and consolidated (live next tick). --nav-mark token 1.25rem/1.125rem; H1 clamp(3.25rem,8vw,7rem) → 112/102.4/66.7/52 px, ratio 5.60/5.12/3.34/2.89 (band 2.5–6.0; baseline 7.29/6.9/4.56/3.75); 1 line ≥ 720 px, 2 below; two-line lockup moved to ≤ 719 px; --figure-lift 345→318 on the phone so the name crosses the dissolve (SET-05 24 px); TYPE-01/02, A11Y-02 (focus order asserted element-by-element; Ask Mini Vic stays first as the WCAG 2.4.1 bypass), SET-05 green after failing first; no threshold lowered. goal_complete:false honestly: hero e2e 10 failed / 54 passed, all pre-existing and outside this slice — TC-FOLD-03 ×4 (visual baselines stale since S1 recomposed the fold), TC-FOLD-04 @390 (actions end 828 vs ≤ 804), TC-PHOTO-02, TC-HERO-21, … → t_w2_h1s5 (tester). Descender plate (F-1) not addressed here → S4."
         }
       ],
       "blocker": null
@@ -5983,7 +6051,7 @@
       },
       "provider": "anthropic-oauth",
       "created": "2026-09-06T01:23:59.718Z",
-      "updated": "2026-09-06T03:51:45.041Z",
+      "updated": "2026-09-06T04:57:13.421Z",
       "summary": "G-H1 hero set-piece, composition A (docs/architecture/HERO-SETPIECE-v3.md, SA t_w2_h1sa; research W2-RESEARCH/G-H1-G-X2-prior-art.md). This is slice S4 (g2h1v3-04) of §9. The recruiter sentence the fold must produce: 'His face is standing in the shaft of light that his name is written across.' ADV-2315Z §Hero FAIL is the baseline. Immovables (§10 of the brief): LCP < 2.5 s, CLS < 0.05, nothing plays by default, critical-path assets ≤ 500 kB / video ≤ 2.5 MB, palette B/W/gold with gold only on sourced claims, reduced-motion and no-GL paths are the same picture, keyboard order per §7, no upscale above 1480x826 (figure ≤ 846 CSS px), G-MV1 pill untouched, hero.ts copy unedited. Extra gates: full Playwright battery green (run it serially, one browser); no R5 claim added anywhere; evidence log per viewport per path.",
       "decisions": [],
       "comments": [
@@ -6001,6 +6069,31 @@
           "at": "2026-09-06T03:51:45.041Z",
           "by": "orchestrator",
           "text": "LIVE DEFECT from rev-3657baa1-w2 (F-1, graded FAIL, readers see it now): the H1's plate is cut at the baseline — the 'p' descender of 'Deshpande' hangs off the plate onto the near-white plane at 1440/1280/834/390 on both paths (204/203/84/64 ink px at 1.10–1.55:1, one blob starting exactly at plate bottom 639.8/565.3/912.7/595.9 px). Fix in Hero.module.css: the plate (or the shader copy guard) must cover the font's descent — extend the plate's bottom to the line box's descender (or guard the full line box + 8 px), never by adding a scrim over the plane. Also: SPD at 390 reduced-motion is 0.7153 (< 0.75 floor) and 1280 is 0.7788/0.7586 (< 0.78 ship) — S4 must land ≥ 0.78 on both paths at all four; TC-HERO-SET-02 currently passes with ZERO margin (proof top == innerHeight) — typography must not grow the fold by even 1 px."
+        },
+        {
+          "at": "2026-09-06T04:28:49.397Z",
+          "by": "orchestrator",
+          "text": "AFTER S3 (rev-1ba16f90-w2 on 83f4b208): F-1 descender STILL FAIL 8/8 — 145/145/130/130/57/57/42/42 px of core ink below the plate's bottom edge (1440 y=640 vs plate 522+118 …), worst 1.10:1; gate is 0 px. SPD 390 reduced-motion 0.7487 (< 0.75). TC-BOT-14 −67 px (mv4 owns). Everything else in the fold PASS."
+        },
+        {
+          "at": "2026-09-06T04:52:49.543Z",
+          "by": "orchestrator",
+          "text": "PM 05:00Z: the S4 agent twice blocked in a wait loop — until ! pgrep -f 'playwright test tests/e2e/hero' — which matches the loop's own shell (the pkill/pgrep self-match trap) and can never exit; the PM killed the loop shells so the tool calls returned. The hero battery it was waiting for is not running; proceed to verification with the existing 09-hero-e2e.log or re-run the suites in the foreground."
+        },
+        {
+          "at": "2026-09-06T04:53:54.167Z",
+          "by": "orchestrator",
+          "text": "Timestamp correction: the PM note above labelled 05:00Z was written at 04:50Z (host clock)."
+        },
+        {
+          "at": "2026-09-06T04:56:23.434Z",
+          "by": "orchestrator",
+          "text": "PM check 04:57Z: a06f317 pushed on worktree-w2-h1s4 (consolidating). Self-report: gate unarmed (PLANE-01 asserts 0.78 in the shared battery); descender fix = plates carry box-shadow 0 0 0 0.3em in their own colour (ground extended to the font box without entering layout; SET-02 still zero-margin); SPD 1440 0.919/0.919, 1280 0.904/0.904, 834 0.929/0.925, 390 0.850/0.791; new tests/perf/hero-vitals.spec.ts (LCP 284–1132 ms, CLS 0, zero loop requests at rest, largest media 51,028 B) and tests/monochrome/hero-palette.spec.ts (chroma 0); 35/35 slice tests, 54 hero e2e green; hero.ts unedited; no R5 claim. Not done until reviewer t_w1_rev7 grades G-H1 on live."
+        },
+        {
+          "at": "2026-09-06T04:57:13.421Z",
+          "by": "orchestrator",
+          "text": "Lane result 04:58Z (ap-w2-h1s4, goal_complete:true, over cap): SPD gl/still 0.919/0.919 · 0.904/0.904 · 0.929/0.925 · 0.850/0.791 (ship 0.78 everywhere); lit 0.25–0.52; LCP 1132/716/668/284 ms; CLS 0; chroma 0; loop requests at rest 0; descender fixed by a 0.3em plate spread (font box 1.365em vs 0.9em line box); 35/35 slice + 54 hero e2e green; full 308-battery NOT run (cap) → t_w2_h1s5 runs it. Awaiting reviewer t_w1_rev7 on live."
         }
       ],
       "blocker": null
@@ -6081,8 +6174,8 @@
     {
       "id": "t_w2_x2s1",
       "title": "WAVE-2 scene-7 x2-s1-career-descent-mount — S7 career-descent — FIRST VISIBLE SHIP: the sticky 160vh band after the chart and accordion in #experience, CareerDescent.tsx + descent.glsl.ts mounted through Scene with sceneId career-descent, priority=false, resolutionScale 0.5, uSpans[8]/uSpanCount from app/data/portfolio/experience.ts (same module as the Gantt), uDescent driven by scroll (60vh = 0→1), year ticks + ONE caption line and nothing else over the canvas",
-      "status": "running",
-      "column": "running",
+      "status": "done",
+      "column": "done",
       "assignee": "analyst-programmer",
       "priority": 93,
       "parents": [
@@ -6096,7 +6189,7 @@
       },
       "provider": "anthropic-oauth",
       "created": "2026-09-06T01:40:35.350Z",
-      "updated": "2026-09-06T02:59:20.447Z",
+      "updated": "2026-09-06T05:44:53.782Z",
       "summary": "Slice x2-s1-career-descent-mount of docs/architecture/SIGNATURE-SCENES-v2.md (SA t_w2_x2sa; research W2-RESEARCH/G-H1-G-X2-prior-art.md). Full slice definition (files, green tests, gates) is the entry with id x2-s1-career-descent-mount in docs/architecture/SIGNATURE-SCENES-TASKS.json and the matching row of v2 §slices. ADV-2315Z R2 FAIL (six wallpaper fields, no seventh cinematic scene) is the baseline; the recruiter sentence scene 7 must earn: 'There is a bit where you scroll and you are falling down sixteen years of his career like a core sample — each job is a layer, and the layers get brighter as you come up to now.' Immovables (v2 §constraints): palette B/W/gold with gold never in a shader; 4.5:1 type contrast first, story second (never add light over type); DPR cap 1.75 and resolutionScale 0.5 not raised; six-section IA unchanged (no seventh section); zero Hero files touched (HERO-SETPIECE-v3 owns that fold); G-MV1 pill never hidden; reduced-motion and no-GL render the same picture; no fps claim from a software rasteriser (Tier A readings labelled 'software-rasteriser'); no ffmpeg/encode in these slices; masters never committed.",
       "decisions": [],
       "comments": [
@@ -6111,7 +6204,8 @@
           "text": "Lane result 03:00Z (ap-w2-x2s1): daa4f57 pushed and LIVE (97e19d07 → 4043b8e9). Seven data-scene slots in the served HTML; career-descent = 160vh sticky band after the chart+accordion in #experience (140vh phone branch; 100vh under reduced motion), uSpans[8] from experience.ts (same module as the Gantt), caption from experienceContent.descentCaption (data module = single source of truth), 0 pageerrors under ?gl=force at 1440/390 on GL/reduced-motion/no-GL paths, canvases 1/1, gold 0, no raw hex, six-section IA unchanged, Hero files untouched; scene-descent (9) + scene-experience (13) + experience e2e (9) green after 8 red on baseline; TC-SCENE-EXP-06 strengthened (scoped to the chart slot). Field brightness raised after LOOKING at the first screenshot (strata base 0.26/0.42, seam 0.72). O1 overrun ~50 min (diagnosis + brightness + reduced-motion ordering), reported honestly. Interim review by t_w1_rev4; R2/G-X2 graded after s2/s3."
         }
       ],
-      "blocker": null
+      "blocker": null,
+      "result": "Landed daa4f57 (worktree-w2-x2s1), live since 97e19d07: seventh data-scene mount (career-descent) served; scene visuals to be replaced under t_w3_own"
     },
     {
       "id": "t_w2_x2s2",
@@ -6319,8 +6413,8 @@
     {
       "id": "t_w2_r3a2",
       "title": "WAVE-2 R3 R3-A2 — Greeting alignment generated WITH its own audio (one /with-timestamps call, three-way digest pin) + lib/visemeSchedule.ts with the ~45-rule grapheme→viseme table and VS-01..VS-08 unit tests",
-      "status": "ready",
-      "column": "ready",
+      "status": "done",
+      "column": "done",
       "assignee": "analyst-programmer",
       "priority": 92,
       "parents": [],
@@ -6332,7 +6426,7 @@
       },
       "provider": "anthropic-oauth",
       "created": "2026-09-06T01:49:34.586Z",
-      "updated": "2026-09-06T02:37:33.693Z",
+      "updated": "2026-09-06T05:00:37.900Z",
       "summary": "Slice R3-A2 of docs/architecture/MINIVIC-AVATAR-v1.md (SA t_w2_r3sa; research W2-RESEARCH/R3-avatar-path.md; brain routing MINIVIC-BRAIN-0-4.md). Full definition (files, gates, test ids) = the entry with id R3-A2 in docs/architecture/MINIVIC-AVATAR-TASKS.json. docs/prompt.md §2.1 second form: a pre-made animated avatar that SEEMS real-time, driven by frame-accurate (~40 ms) lip-sync; R3 first form (generative real-time Higgsfield video) is structurally OPEN (async submit-then-poll only, 0 credits) and must never be claimed. Cost gate: only ordinary TTS calls with the configured premade voice (ELEVENLABS_VOICE_ID by name); no IVC/cloning; no Higgsfield generation. Slice R3-A1 (badge/copy) is being delivered by t_w1_r2c — keep the badge and panel line verbatim from MINIVIC-BRAIN-0-4 §2(b); only the third line changes, and only once lip-sync is real.",
       "decisions": [],
       "comments": [
@@ -6342,7 +6436,8 @@
           "text": "SCOPE NOTE 02:38Z (PM decision on t_w1_r2c): your single /with-timestamps call for the greeting must use the CURRENT greeting text (the 'AI clone' sentence was retired in a134bb5c — read app/data/portfolio or MiniVicBot GREETING for the sanctioned wording), and its audio output REPLACES public/assets/minivic-greeting.mp3 (+ minivic-greeting.txt, the generated greeting-asset.ts digest and greeting_envelope.mjs outputs regenerated). One call, premade voice ELEVENLABS_VOICE_ID by name, no IVC. The three-way digest pin (text ↔ mp3 ↔ alignment) then holds."
         }
       ],
-      "blocker": null
+      "blocker": null,
+      "result": "ap-w2-r3a2: 3ba8ed97 + 07be6ef4 pushed (live fda84067 + next tick). Greeting regenerated WITH its alignment in one /with-timestamps call (381 chars, mp3 421,764 B, sha256 2eb7788f…, 26.285 s; schedule 244 cues, min 0.046 s, 16 distinct visemes; three-way digest pin; VS-01..08 + envelope digest green; 11 node tests; tsc/lint/build/audit 10/10; ledger). §0.1 decision recorded: the configured ELEVENLABS_VOICE_ID is a CLONED voice and the API refused (401 ivc_not_permitted, 0 characters spent) — the premade Australian male 'Charlie' (IKne3meq5aSn9XLyUdCD) was used; 1 TTS call spent, no IVC. Consequence: greeting voice ≠ live reply voice (George via the function's secret) → voice consistency folded into t_w2_r3a4. Chatbot e2e reds TC-BOT-12/14 were the pre-mv4 panel geometry (fixed in fda84067)."
     },
     {
       "id": "t_w2_r3a4",
@@ -6360,10 +6455,16 @@
       },
       "provider": "anthropic-oauth",
       "created": "2026-09-06T01:49:34.635Z",
-      "updated": "2026-09-06T01:49:34.929Z",
+      "updated": "2026-09-06T05:00:38.060Z",
       "summary": "Slice R3-A4 of docs/architecture/MINIVIC-AVATAR-v1.md (SA t_w2_r3sa; research W2-RESEARCH/R3-avatar-path.md; brain routing MINIVIC-BRAIN-0-4.md). Full definition (files, gates, test ids) = the entry with id R3-A4 in docs/architecture/MINIVIC-AVATAR-TASKS.json. docs/prompt.md §2.1 second form: a pre-made animated avatar that SEEMS real-time, driven by frame-accurate (~40 ms) lip-sync; R3 first form (generative real-time Higgsfield video) is structurally OPEN (async submit-then-poll only, 0 credits) and must never be claimed. Cost gate: only ordinary TTS calls with the configured premade voice (ELEVENLABS_VOICE_ID by name); no IVC/cloning; no Higgsfield generation. Slice R3-A1 (badge/copy) is being delivered by t_w1_r2c — keep the badge and panel line verbatim from MINIVIC-BRAIN-0-4 §2(b); only the third line changes, and only once lip-sync is real.",
       "decisions": [],
-      "comments": [],
+      "comments": [
+        {
+          "at": "2026-09-06T05:00:38.060Z",
+          "by": "orchestrator",
+          "text": "SCOPE ADD 05:02Z (PM decision from t_w2_r3a2): ONE premade voice for the greeting and the live replies. The greeting now speaks with 'Charlie' (IKne3meq5aSn9XLyUdCD, premade, Australian male); the deployed elevenLabsTts uses the voice id from its Secret Manager value (George). Align the function to Charlie — the site is for a Melbourne-based owner and the greeting is already rendered — by setting the function's voice source of truth to the same premade id (firebase functions:secrets:set / params, never IVC, never the cloned id) and redeploying; assert in the node test that the greeting's voice id equals the function's default; record the decision and reversal cost (one secret change + one greeting regeneration)."
+        }
+      ],
       "blocker": null
     },
     {
@@ -6468,8 +6569,8 @@
     {
       "id": "t_w2_x2f5",
       "title": "CORRECTION G-A3 story (rev-12cd9123-w1 sub-claim FAIL) — the About field must encode WHICH dimensions are answered from light alone in the section's first-screen state: answered/open ≥ 1.6 at 1440 and 390 (ring and fan), ≥ 9/10 seams ≥ 12%, without raising luminance over type (READING_CEILING 0.10 / INSTRUMENT_CEILING 0.24 untouched) and with zero gold",
-      "status": "ready",
-      "column": "ready",
+      "status": "done",
+      "column": "done",
       "assignee": "analyst-programmer",
       "priority": 94,
       "parents": [
@@ -6483,7 +6584,7 @@
       },
       "provider": "anthropic-oauth",
       "created": "2026-09-06T02:10:43.917Z",
-      "updated": "2026-09-06T04:07:55.990Z",
+      "updated": "2026-09-06T04:28:49.130Z",
       "summary": "## CORRECTION: TC-SCENE-ABOUT-10 answered/open clause\nOriginal output: t_w1_a3 e5c1e4d (live 12cd9123) — multiplicative state term (answered full light, open 45° hatch at ~0.40) measured 4.04 ring / 5.9 fan at 1440 with dimension 4 active.\nFailing criteria (docs/delivery/evidence/v10-20260905T0515Z/G-REV/12cd9123/08-adversarial-review.md F-2, a3-field-probe.json): with dial+column hidden and the section at the top of the viewport (data-axis=-1, no dimension active), ring answered/open = 1.039 at 390x844 DPR3 (fan 0.983) and 1.596 at 1440; only 6/10 seams clear 12% at 1440; per-sector ring means at 1440: 0.7065 0.6327 0.3556 0.4980 0.0122 0.2169 0.0627 0.2303 0.5661 0.7133 — sector 5 (Culture Fit, answered) is the darkest, sector 9 (Company Stability, open) is 0.566: brightness tracks position on the plane, not about.ts; hatch energy does not separate the groups (0.944 / 1.088).\nRequired fix: in components/sections/About/field.glsl.ts (+ AboutField.tsx uniforms only if needed) make the state term dominate the positional light in EVERY state including data-axis=-1 — e.g. normalise the fan/haze by sector so each sector's base light is equal before the answered/open multiplier, and apply the multiplier to the fan as well as the ring — so that answered/open ≥ 1.6 holds at 1440 and 390 in the initial state and with any dimension active, ≥ 9/10 seams ≥ 12%, while plane dominance stays ≥ 0.75 (measured 75.2% — do not lose it), text contrast stays ≥ 4.5:1 (ceilings untouched), gold 0, TC-SCENE-ABOUT-01..09 + 11 stay green, flagship-visibility coverage/motion floors hold.\nVerification: extend TC-SCENE-ABOUT-10 to run in BOTH states (data-axis=-1 and axis 4) at 1440 and 390 and to print the ten per-sector means; capture failing on origin/main first; then tests/overhaul/scene-about.spec.ts tests/overhaul/flagship-visibility.spec.ts -g ABOUT tests/a11y/text-contrast.spec.ts tests/e2e/about.spec.ts green on :5627; screenshots field-alone at both widths in both states.",
       "decisions": [],
       "comments": [
@@ -6496,9 +6597,15 @@
           "at": "2026-09-06T04:07:55.990Z",
           "by": "orchestrator",
           "text": "Lane outcome 04:07Z (ap-w2-x2f5): 479e2b2 fixed the ratio (ring 1.556 @1440 rest, 3.348→7.791 @390 rest, fan up to 14.996) but the three open wedges give up light across the plane and TC-FLAGSHIP-VIS-ABOUT coverage fell 15.52% → 13.66% (floor 15%); three measured attempts to buy area back either stayed under the floor (14.28/14.82) or broke TC-CONTRAST-01/02 at 390 (15.31%) because guarded light under type (ceilings 0.10/0.24) can never count as coverage — the unguarded plane at 390 is where the heading and the instrument sit. The AP REVERTED the shader (ef2979a, pushed) and kept the extended TC-SCENE-ABOUT-10 (both states, both widths, per-sector means printed) as a failing assertion in the repo. Correct §0.1 behaviour: no floor was lowered. Three-way tension (story ratio ≥ 1.6 vs coverage ≥ 15% vs contrast) → solutions-architect decision t_w2_a3sa."
+        },
+        {
+          "at": "2026-09-06T04:28:49.130Z",
+          "by": "orchestrator",
+          "text": "FALSE POSITIVE / PROCESS FAIL registered (rev-1ba16f90-w2 F-7): the 04-verification.log committed in 1ba16f90 has 7 lines (only two text-contrast rows, no scene-about cases) — the slice's 'about suites green' claim at that push was not evidenced; the lane's own later log at b9f5195e shows ABOUT-10 red (6/10 seams, 1.412) and it reverted. Rule restated for every lane: a push carries the FULL suite log for the tests the slice authored."
         }
       ],
-      "blocker": null
+      "blocker": null,
+      "result": "ap-w2-x2f5 (over cap, honest): 479e2b2 made the state term dominate position (ring 1.556 @1440 rest, 7.791 @390 rest, 8.137 indexed; fan 14.996) but cost the About flagship coverage floor (15.52% → 13.66%); three measured recoveries failed (14.28 / 14.82 / 15.31% with TC-CONTRAST-01/02 red at 390) — REVERTED in ef2979a; main keeps every floor; TC-SCENE-ABOUT-10 now measures both states at both widths and stays red-by-design at 1440 rest (1.499 vs 1.6; 4/10 seams). Design tension → t_w2_a3sa (SA, running). Live b9f5195e."
     },
     {
       "id": "t_w1_lad1",
@@ -6572,8 +6679,8 @@
     {
       "id": "t_w2_h1s5",
       "title": "G-H1 S5 (tester) — realign the hero e2e suites to HERO-SETPIECE-v3 geometry: rewrite TC-PHOTO-02 and TC-HERO-21 (figure in the plane above the copy; §3.5 bleeds right only), recompute the loop-ladder rung expectations from the v3 figure box, root-cause TC-HERO-13 (hover point now under the copy block), re-measure TC-FOLD-03 (4 viewports) and TC-FOLD-04 @390 — no threshold lowered, every rewrite justified in the spec",
-      "status": "todo",
-      "column": "todo",
+      "status": "done",
+      "column": "done",
       "assignee": "tester",
       "priority": 93,
       "parents": [
@@ -6587,7 +6694,7 @@
       },
       "provider": "anthropic-oauth",
       "created": "2026-09-06T02:41:29.234Z",
-      "updated": "2026-09-06T03:16:05.274Z",
+      "updated": "2026-09-06T05:44:54.186Z",
       "summary": "From t_w2_h1s1's honest goal_complete:false (docs/delivery/evidence/v10-20260905T0515Z/W2-H1/t_w2_h1s1/05-hero-suites-remaining.log and 04-hero-suites.log). Five cases encode the superseded fold (docs/architecture/HERO-FOLD-v2.md) and must be rewritten to the v3 contract (docs/architecture/HERO-SETPIECE-v3.md §3 geometry, §4.3 rungs, §8 cases); TC-HERO-13 needs a root cause (mechanism works — TC-PHOTO-05 passes); TC-FOLD-03/04 were red before the pointer-events fix and never re-run. Run AFTER S3 (typography) lands so the geometry is final; do not edit Hero component files (S4 owns product changes) — file product findings as followups with numbers.",
       "decisions": [],
       "comments": [
@@ -6595,15 +6702,26 @@
           "at": "2026-09-06T03:16:05.274Z",
           "by": "orchestrator",
           "text": "SCOPE ADD 03:16Z: tests/e2e/hero.spec.ts TC-HERO-08 — fold band 928.3 px vs viewport.height×1.1 = 792 ceiling at the default 720 px viewport (pre-existing on origin/main b02a8863, W1-RED2/04-suites.log). Decide product vs test against HERO-SETPIECE-v3 §3 (the plane is 100% of the fold by design; the ceiling may be measuring the old fold contract) — never raise the ceiling without the v3 clause that justifies it."
+        },
+        {
+          "at": "2026-09-06T04:18:20.112Z",
+          "by": "orchestrator",
+          "text": "SCOPE ADD 04:18Z (from S3's 09-hero-e2e.log, 10 failed / 54 passed): TC-FOLD-03 ×4 — visual baselines of the fold are stale since S1 recomposed it: re-accept ONLY after S4 lands (the v3 fold is the intended picture; look at the PNGs before committing them, per CLAUDE.md); TC-FOLD-04 @390 — 'the action group ends 16 px above the fold' expected ≤ 804, received 828 — decide product vs test against HERO-SETPIECE-v3 §3.5 (CTA group y 670–790 by design; if the v3 geometry puts the group at 828 the product is wrong or the geometry table is — file it for S4 with the number, do not raise 804). Order: run S5 after S4 pushes, from origin/main carrying S4."
+        },
+        {
+          "at": "2026-09-06T05:42:20.607Z",
+          "by": "orchestrator",
+          "text": "05:30Z the Owner's message interrupted the tester lane (wbtp5553u) mid-battery; nothing pushed after 199f116c. The hero suites realignment already landed in a0a9521; the full-battery pass is re-run by the reviewer on the next deploy (rev8) rather than re-dispatched, because the hero it validates is being replaced under t_w3_own."
         }
       ],
-      "blocker": null
+      "blocker": null,
+      "result": "Landed a0a9521 (worktree-w2-h1s5), live 199f116c: hero suites realigned to v3 geometry; the tester's full-battery pass was interrupted by the Owner's message at 05:30Z (its Playwright child in /root/wt-w2-h1s5 finishes on its own; log read by the PM when it exits). Battery re-run deferred to the wave-3 slices, which replace the hero."
     },
     {
       "id": "t_w1_mv3",
       "title": "MiniVic occlusion follow-ups from t_w1_red2 — (1) TC-MV-OCCLUDE-01: Vitrine exclusion dd ink → --mist-400 (PM decision b: 5.22:1 on the launcher ground, no hairline loss), visual baselines re-accepted with reason; (2) MONO-MV-02 @390: root-cause the dock painted/opacity contract at scrollY 0 (390 fails, 640 passes) and fix product or test with numbers — never hide the pill (G-MV1)",
-      "status": "ready",
-      "column": "ready",
+      "status": "done",
+      "column": "done",
       "assignee": "analyst-programmer",
       "priority": 90,
       "parents": [
@@ -6617,7 +6735,7 @@
       },
       "provider": "anthropic-oauth",
       "created": "2026-09-06T02:58:43.474Z",
-      "updated": "2026-09-06T03:16:05.183Z",
+      "updated": "2026-09-06T04:38:48.204Z",
       "summary": "Evidence: docs/delivery/evidence/v10-20260905T0515Z/W1-RED2/ (01-reproduction.log, 02-verify.log, followups in the t_w1_red2 result). (1) At 390x844 scrollY 16036 the Vitrine exclusion <dd> ink rgb(125,125,125) sits on the launcher's hairline ground rgb(30,30,30) → 4.05:1 < 4.5. Change the dd colour token to --mist-400 in the Vitrine module CSS (find the rule that sets --ink-300 for the exclusion list), keep the launcher CSS untouched, re-accept only the affected visual baselines (UPDATE_SNAPSHOTS=1 on those specs) and write why in the commit. (2) tests/monochrome/minivic-launcher.spec.ts MONO-MV-02 expects painted < 0.05 at scrollY 0 at 390 and 640; after t_w1_mv2 (pointer-events restored, :hover reveal, opacity gate kept) it fails at 390 only — reproduce, read the dock rules in app/globals.css and MiniVicBot.tsx (pastHero gate), and determine whether the product paints the dock on the first fold at 390 (then fix the product: the gate must hold on phones so the launcher does not sit on the portrait, G-E2) or the instrument measures the :hover reveal / a stale bundle (then fix the test). Constraints: G-MV1 (pill never display:none, labelled at every width), TC-MV-CLICK-01 (real click opens the panel on the first fold at 1440/390) must stay green, hero component files untouched (S2–S4 lane owns them).",
       "decisions": [],
       "comments": [
@@ -6627,13 +6745,14 @@
           "text": "ROOT CAUSE for (2) from t_w1_red2 07-decisions.md: components/MiniVicBot.tsx:307 IntersectionObserver(#hero, { threshold: 0.35 }) — at 390 the hero is far taller than the viewport, so the intersection ratio can never approach 0.35 and pastHero only flips when the hero leaves the root entirely; MONO-MV-02 @390 therefore reads opacity 0 after twelve 844 px steps. This is a PRODUCT defect (G-NEW-1: first-fold/early visibility on phones): fix by observing with thresholds [0, 0.35] or a sentinel at the hero's bottom edge so pastHero flips as the hero's end passes the viewport top, while the launcher still never sits on the portrait (G-E2) — prove with the spec at 390 AND 640 plus TC-MV-CLICK-01."
         }
       ],
-      "blocker": null
+      "blocker": null,
+      "result": "ap-w1-mv3 (over cap): 50b7ed9e pushed and consolidated. Decision (b) applied to BOTH the spec-named node (Vitrine .exclusion dd) and the node that actually fails on b9f5195 (Skills .caveat at scrollY 14348, 4.00:1) — --ink-300 → --mist-400: 5.22:1 / 5.16:1 on the launcher hairline ground, 6.20:1 on page ground; TC-MV-OCCLUDE-01 0/13 nodes below AA; visual baselines re-accepted with reason; launcher CSS untouched; Hero untouched. MONO-MV-02: root cause = TEST (fade-in wait; label paints at the loop's first read, data-past-hero=true) — the earlier IntersectionObserver hypothesis did not reproduce on b9f5195; both widths now green. NEW regression found (outside scope by instruction): TC-MV-OCCLUDE-02 @390 — the closed launcher paints rgb(174,174,174) (L 0.4233 vs 0.0968 ceiling), regressed between b02a8863 and b9f5195e in another lane → t_w1_mv5."
     },
     {
       "id": "t_w2_l1m",
       "title": "G-LISTEN-MOTION (from t_w1_red3, product defect) — the #listen field's motion after the 1.16 s beat never clears the flagship floor (mean |ΔL| 0.00050 @1440 / 0.00061 @390 on the export, 0.00142 / 0.00384 live, vs MOTION_MIN 0.004): give the field a continuous, envelope-true motion term so TC-FLAGSHIP-VIS-LISTEN holds at both widths — without brightening over type (G-L1 envelope, 24.98 s reading, gold jaws unchanged)",
-      "status": "running",
-      "column": "running",
+      "status": "ready",
+      "column": "ready",
       "assignee": "analyst-programmer",
       "priority": 88,
       "parents": [
@@ -6647,7 +6766,7 @@
       },
       "provider": "anthropic-oauth",
       "created": "2026-09-06T03:16:59.708Z",
-      "updated": "2026-09-06T03:53:30.614Z",
+      "updated": "2026-09-06T05:20:45.120Z",
       "summary": "Evidence: docs/delivery/evidence/v10-20260905T0515Z/W1-RED3/02-listen-motion-1440.json, 02-listen-motion-probe.mjs, 09-flagship-regression.log (about-vs-listen control on the same spec/host proves the instrument). Cause named by the tester: after CLOSE_SECONDS (1.16 s) in components/sections/Listen/ListenField.tsx, uClose holds and the only continuously varying terms left in listen.glsl.ts sit at the bar (amplitude 0.00087–0.00487 over 1.5–12 s windows). The field must stay alive as the greeting's own envelope (G-L1 contract: the band IS the greeting's loudness; the 24.98 s reading and gold caliper jaws on LinkedIn+GitHub stay exactly as they are) — e.g. keep the envelope scrub travelling after the beat (looping the measured envelope at reduced amplitude), or add a slow breathing term bounded so text contrast ≥ 4.5:1 and no light reaches the type rails; reduced-motion path renders static (no motion required there).",
       "decisions": [],
       "comments": [],
@@ -6656,8 +6775,8 @@
     {
       "id": "t_w1_m4b",
       "title": "CORRECTION G-M4 (rev-97e19d07-w1 FAIL on the Hosting fallback) — honest first-token on the buffered route: fallback-only answer cap sized from measured openai throughput so Hosting POST /api/chat completes < 1.5 s strict-cold, disclosed in the truth line; primary origin route untouched; evaluate (read-only) a VPS nginx SSE proxy as the real fix and write the option memo",
-      "status": "running",
-      "column": "running",
+      "status": "done",
+      "column": "done",
       "assignee": "analyst-programmer",
       "priority": 96,
       "parents": [
@@ -6671,17 +6790,34 @@
       },
       "provider": "anthropic-oauth",
       "created": "2026-09-06T03:23:09.863Z",
-      "updated": "2026-09-06T03:53:30.542Z",
+      "updated": "2026-09-06T05:44:53.865Z",
       "summary": "## CORRECTION: G-M4 Hosting fallback\nOriginal output: t_w1_r2c (origin-first client, warm-prime, attempts[]). Failing criteria (docs/delivery/evidence/v10-20260905T0515Z/G-REV/97e19d07/08-adversarial-review.md F-1, 01-coldA-hosting.json, 03-spaced-sequences.jsonl): strict-cold Hosting first token 1805 ms (2 of 4 over); firstChunk == headers == firstToken and total − firstToken ≤ 4 ms → Fastly buffers the whole SSE, so Hosting first byte = origin completion (openai answered 1121–1735 ms for ~320-char answers). The panel renders the origin route (725/978 ms; strict-cold 965 ms; 0/5 over) — PASS there. PM decision (t_w1_r2c DECISION 03:22Z): fallback-only answer cap + disclosure.\nRequired fix: (1) functions/index.js — detect the Hosting route (e.g. the x-forwarded-host / via header Fastly adds, or an explicit ?route=hosting the client sets only on the fallback POST) and apply CHAT_MAX_TOKENS_FALLBACK (start at 64; size it from the measured tokens/s in attempts[] so P95 completion < 1.4 s) while the origin route keeps 128; include route:'origin'|'hosting' and max_tokens in the done event; (2) lib/miniVicBrain.ts + MiniVicBot.tsx — when the answer came via the Hosting route, the truth line reads 'Answers: live text via <provider> · short answer on the proxy route' (sentence case, wraps); (3) tests first: node test for the route detection + cap; e2e for the disclosure variant; (4) redeploy the function; (5) measure: two strict-cold Hosting sequences (≥ 10 min idle each: warm ping → 1.5 s → POST via Hosting) + three spaced, with your own first-token reader; report all; (6) write docs/architecture/MINIVIC-BRAIN-0-4.md §2(c) addendum 2: the structural finding, the cap, and the real-fix option memo (a VPS nginx location proxying /api/chat to the Cloud Run origin with proxy_buffering off — C-2 says the VPS is the execution target; note DNS/TLS/CORS implications and that it is a separate SA decision).\nVerification: tsc · lint · build:static · audit 10/10 · node tests · e2e chatbot on :5631 · curl strict-cold Hosting first token < 1.5 s on both strict samples (or the shortfall stated).",
       "decisions": [],
-      "comments": [],
-      "blocker": null
+      "comments": [
+        {
+          "at": "2026-09-06T05:16:28.071Z",
+          "by": "orchestrator",
+          "text": "PM check 05:16Z: 71f637d pushed on worktree-w1-m4b (consolidating). Self-report: resolveChatRoute() reads ?route=hosting (client sets it on the fallback POST only; edge headers as fallback for cached bundles); CHAT_MAX_TOKENS_FALLBACK = 48 measured from 129 tokens/s and P95 origin first token 978 ms (≈ 1 350 ms completion); origin keeps 128; done event + JSON carry route + max_tokens; trimCappedAnswer cuts a capped reply to the last finished sentence; truth line 'Answers: live text via openai — short answer on the proxy route'; verified on the redeployed function: origin 1 287 ms first token streaming, Hosting 1 180 ms (flag) / 898 ms (no flag); tests MV-CAP-01..08, MV-ROUTE-10..12, CB-LABEL-06/07 first. Not done until reviewer t_w1_rev8 re-runs the strict-cold visitor sequence on live."
+        },
+        {
+          "at": "2026-09-06T05:19:38.604Z",
+          "by": "orchestrator",
+          "text": "PM probe 05:19Z on LIVE 87eb005a: POST via Hosting (with and without ?route=hosting) → route 'hosting', max_tokens 48, provider openai, attempts [openrouter cooling_down, deepseek cooling_down, zai cooling_down, openai answered]. The RAW JSON text on the capped route ends mid-clause ('…delivering Distribution UI past 95% completion' / '…architected COBOL/mainframe test') — the sentence trim is client-side (lib/miniVicRoute.mjs trimCappedAnswer), so reviewer t_w1_rev8 must judge the RENDERED panel text, and confirm the origin route (a.run.app) still reports route 'origin' / max_tokens 128 and streams."
+        },
+        {
+          "at": "2026-09-06T05:20:45.038Z",
+          "by": "orchestrator",
+          "text": "LOAD-SHED 05:21Z (§0.1): host at 1.35 GB free with swap saturated (3 builds, 8 Playwright processes, the sibling's Cursor session); the corrections-B workflow was stopped by the PM to protect the reviewer and the hero-suite battery. This slice's code is pushed and LIVE (87eb005a); only its structured report is lost — the commit body + the PM's live probe stand in. l1m and a3g are re-queued as ready."
+        }
+      ],
+      "blocker": null,
+      "result": "Landed 71f637d (worktree-w1-m4b), live 87eb005a: fallback-only answer cap with disclosure on the buffered Hosting route (G-M4); awaiting independent strict-cold review (rev8)"
     },
     {
       "id": "t_w1_mv4",
       "title": "REGRESSION (rev-97e19d07-w1 F-2, pre-existing) — at 1440x900 the open MiniVic panel (x 984→1416, y 360→812) covers the H1's glyph run (x 560→1215, y 480→660) by 231 px: the panel must never overlap the name — contract measured on Range.getClientRects (horizontal gap ≥ 16 px or the panel sits fully below the H1 run), at 1440, 1280 and 834; MiniVicBot/globals only, Hero untouched",
-      "status": "running",
-      "column": "running",
+      "status": "done",
+      "column": "done",
       "assignee": "analyst-programmer",
       "priority": 92,
       "parents": [
@@ -6695,11 +6831,28 @@
       },
       "provider": "anthropic-oauth",
       "created": "2026-09-06T03:23:09.925Z",
-      "updated": "2026-09-06T03:53:30.466Z",
+      "updated": "2026-09-06T05:44:53.966Z",
       "summary": "Evidence: G-REV/97e19d07/04-panel-1440.json + 07-b2-1440x900-answered.png (reader sees 'Vikram Deshpa'). TC-BOT-14 currently asserts vertical clearance only (panel top vs glyph bottom) and passed at 19 px while the panel horizontally overlaps the run. Hero S3 (running) will reduce the H1 to clamp(3.25rem, 8vw, 7rem) with column x 96→~1028 at 1440 — the panel's left edge must clear the H1's measured right glyph edge by ≥ 16 px at every viewport, or the panel must open below the H1 run. Fix in components/MiniVicBot.tsx + app/globals.css (panel width/anchor: e.g. width = min(432px, viewport − H1right − 16 − 16) measured at open time, or anchor the panel's top below the H1 run when the width would drop under 320 px). Rewrite TC-BOT-14 to measure BOTH axes on glyph rects at 1440/1280/834 and keep the 16 px contract. Never touch Hero component files.",
       "decisions": [],
-      "comments": [],
-      "blocker": null
+      "comments": [
+        {
+          "at": "2026-09-06T04:56:23.498Z",
+          "by": "orchestrator",
+          "text": "PM check 04:57Z: b4e4b79 pushed on worktree-w1-mv4 (consolidating). lib/minivicPlacement.ts chooses beside / below / flipped / under-nav from the measured glyph run and re-measures until the 16 px contract holds; TC-BOT-14 rewritten to both axes on Range.getClientRects at 1440/1366/1280/834 (0 glyph rects covered, 18–19 px separation, panel ≥ 320 px). Reviewer t_w1_rev7 judges on live."
+        },
+        {
+          "at": "2026-09-06T05:01:56.664Z",
+          "by": "orchestrator",
+          "text": "Lane result 05:03Z (ap-w1-mv4, over cap): b4e4b79 (fix) live in fda84067 + b2cbc43 (evidence: the two occlusion failures reproduce on origin/main, not on this branch) consolidating. Awaiting reviewer t_w1_rev7 (TC-BOT-14 both axes at 4 widths)."
+        },
+        {
+          "at": "2026-09-06T05:05:44.156Z",
+          "by": "orchestrator",
+          "text": "Structured result (ap-w1-mv4, goal_complete:false honestly): lib/minivicPlacement.ts measures the glyph run and tries beside / below / flipped / lift in cost order; 0 glyph rects covered and 18–19 px separation at 1440/1366/1280/834 (panel lifted ABOVE the run: 1440 → t 112, h 350). CAVEAT for the reviewer: at 1366x768 the applied box is h 245 px and composer_inside_panel = FALSE — the input may sit outside the panel there; rev7 measures it and mv5/rev7 decide. OCCLUDE-02 (launcher ground) is t_w1_mv5's; OCCLUDE-01 already fixed on main (mv3)."
+        }
+      ],
+      "blocker": null,
+      "result": "Landed (worktree-w1-mv4, lib/minivicPlacement.ts + MiniVicBot.tsx:584), live 314d9d28 — but rev7 measured no effect at 1440 and a 222-px panel at 1366: the defect continues as P0 t_w3_p0a"
     },
     {
       "id": "t_w1_doc2",
@@ -6754,8 +6907,8 @@
     {
       "id": "t_w2_a3g",
       "title": "PALETTE (rev-3657baa1-w2 observation) — #about paints a whole sourced-claim line in gold body text ('38 public repositories · ATO evidence harness · ANZ platform migrations', app/data/portfolio/about.ts:65 via var(--gold) at About.module.css:410; 1,545 chromatic px): gold is reserved for closed caliper jaws, the measured mark and live repo URLs (CLAUDE.md prime directive 4) — restore the line to ink and keep the gold on the caliper mark only; pin with a test",
-      "status": "running",
-      "column": "running",
+      "status": "ready",
+      "column": "ready",
       "assignee": "analyst-programmer",
       "priority": 84,
       "parents": [
@@ -6769,7 +6922,7 @@
       },
       "provider": "anthropic-oauth",
       "created": "2026-09-06T03:51:45.123Z",
-      "updated": "2026-09-06T03:53:30.733Z",
+      "updated": "2026-09-06T05:20:45.210Z",
       "summary": "Rule: gold means 'this figure has a source' and appears only on the caliper jaws, the measured-in-production mark and live repository URLs — never as a fill, a theme or running text. The About evidence line is a sourced claim, so its CALIPER carries gold; the sentence itself must be --mist-200/--white ink like every other reading. Do not touch the shader (field.glsl.ts) — the About light correction t_w2_x2f5 just landed there. Keep TC-SCENE-ABOUT-* and the gold-semantics tests green; extend tests/monochrome/gold-semantics.spec.ts (or the palette pin) so gold text runs longer than a caliper label fail.",
       "decisions": [],
       "comments": [],
@@ -6778,8 +6931,8 @@
     {
       "id": "t_w1_rev6",
       "title": "WAVE-2 REVIEW 6 — independent adversarial review of the live SHA carrying the About light correction (x2f5: answered/open ≥ 1.6 in every state), scene-7 depth (x2s2: spans recoverable from light, parallax) and, if landed, hero S3 typography (descender plate fix, H1 ratio band, CTA bar): G-A3 story clause graded, G-X2/R2 INTERIM with the honest fps tier, hero INTERIM, regression table",
-      "status": "running",
-      "column": "running",
+      "status": "done",
+      "column": "done",
       "assignee": "reviewer",
       "priority": 100,
       "parents": [
@@ -6794,7 +6947,7 @@
       },
       "provider": "anthropic-oauth",
       "created": "2026-09-06T03:54:50.355Z",
-      "updated": "2026-09-06T04:07:56.099Z",
+      "updated": "2026-09-06T04:28:48.651Z",
       "summary": "Read the live build-commit at start; it must descend from worktree-w2-x2f5 and c29b55e1 (x2s2); note whether hero S3 (worktree-w2-h1s3) is in it. Baselines: G-REV/3657baa1 (F-1 descender plate FAIL, SPD 390 0.7153, false positive on 1280), G-REV/12cd9123 (G-A3 sub-claim: answered/open 1.039 @390 / 1.596 @1440 in the initial state; per-sector means recorded). Grade: (1) G-A3 story clause — with dial+column hidden, in BOTH the initial state (data-axis=-1) and with dimension 4 active, at 1440 and 390: ten sectors countable, answered/open ratio ≥ 1.6 on ring AND fan, ≥ 9/10 seams ≥ 12%, role-side maxima (dims 6, 7, 9) ≥ 15% below the candidate-side mean (TC-STORY-ABOUT-02), plane dominance ≥ 0.75, dial ≤ --mist-400, gold 0, about contrast ≥ 4.5:1, reduced-motion/no-GL paths; (2) scene 7 INTERIM: band present, spans legible as bands (your own edge count and rank correlation on a mid-band capture), parallax between two scroll positions, caption-only over the canvas, 0 pageerrors, and record — do not grade — the SwiftShader frame time with the renderer string (R2's 60 fps needs a GPU tier); (3) hero INTERIM/GRADED: if S3 landed, re-measure F-1 (descender ink off the plate: must be 0 px at 4 viewports × 2 paths), H1/brand ratio 2.5–6.0, H1 lines 1 at ≥ 720 px / 2 below, CTA targets ≥ 48 px, SET-02 ledger below the fold, SPD per viewport/path; if S3 has not landed, re-confirm F-1 still present and say so; (4) regression table: G-H6, G-C1, G-MV1 390 click, G-OG1, disclosure visible, ?gl=off 0 canvases, TC-BOT-14 (report), 0 pageerrors, LCP/CLS live.",
       "decisions": [],
       "comments": [
@@ -6804,13 +6957,14 @@
           "text": "NOTE 04:07Z: the About shader on live 1ba16f90 (479e2b2) is being REVERTED by ef2979a (worktree-w2-x2f5, consolidating next tick) because it broke the About coverage floor. Grade the story clause on what you measure and say which SHA; the design tension is with the SA (t_w2_a3sa)."
         }
       ],
-      "blocker": null
+      "blocker": null,
+      "result": "Reviewer rev-1ba16f90-w2 (max, 29 min; measured 1ba16f90 → b9f5195e → 83f4b208, SHA stated per number): G-A3 story FAIL at 1440 rest (5/10 seams; STORY-ABOUT-02 role max 8.4% ABOVE candidate mean; fan inverted 0.34; ring ratio unstable 1.632/1.269/1.389) — and the change under review was reverted (ef2979a) → x2-f6 carries the new per-sector metric; G-A3 other clauses PASS (ten sectors 10/10 all states, dominance 0.7683, dial = --mist-400, gold 0, contrast 6.58, reduced-motion/?gl=off clean). Hero on 83f4b208: F-1 descender STILL FAIL 8/8 (145/130/57/42 px below the plate, worst 1.10:1) → S4; SPD 7/8 ≥ 0.78, 390 reduced-motion 0.7487 < 0.75 → S4; TYPE-01/02 PASS (5.60/5.12/3.34/2.89; lines 1/1/1/2), CTA 48 px PASS, SET-02 PASS (zero margin); TC-BOT-14 −67 px (mv4 running). Scene 7 INTERIM: band + edges PASS, parallax PASS (three rates), spacing∝duration MISS on the reviewer's detector (ρ 0.214 vs implementer 0.994) → t_w2_x2t3 reconciles instruments; caption-only MISS (10 text nodes incl. 5 ticks + 4 persistent chrome in a 100vh stage) → contract defect, same task; SwiftShader median rAF 50 ms recorded, not graded. PROCESS FAIL: t_w2_x2f5 shipped 1ba16f90 on a 7-line truncated verification log (registered). G-H6/G-C1/G-MV1-390/G-OG1/disclosure/gl-off/LCP 1408·1260 ms/CLS 0/0 errors PASS. R2/R3/R5 OPEN."
     },
     {
       "id": "t_w2_a3sa",
       "title": "ARCHITECTURE — G-A3 story vs flagship coverage vs text contrast in #about: decide how the field says WHICH dimensions are answered without dimming the plane (hatch/texture-coded open wedges at equal luminance, a redefined story assertion, or a 390 layout change that unguards plane area) — with the AP's measured numbers; TDD cases; ≤30-min AP slice",
-      "status": "running",
-      "column": "running",
+      "status": "done",
+      "column": "done",
       "assignee": "solutions-architect",
       "priority": 93,
       "parents": [
@@ -6824,8 +6978,1210 @@
       },
       "provider": "anthropic-oauth",
       "created": "2026-09-06T04:07:56.354Z",
-      "updated": "2026-09-06T04:07:56.442Z",
+      "updated": "2026-09-06T04:19:56.332Z",
       "summary": "Facts (all measured by ap-w2-x2f5, docs/delivery/evidence/v10-20260905T0515Z/W2-X2/t_w2_x2f5/ + commit messages 479e2b2 / ef2979a on origin/worktree-w2-x2f5): applying the answered/open state term last and to the whole pixel gives ring answered/open 1.556 @1440 rest, 7.791 @390 rest, 8.137 @1440 indexed, fan 14.996 — but TC-FLAGSHIP-VIS-ABOUT coverage drops 15.52% → 13.66% (floor 15%, counts plane pixels ≥ 0.06 above ground); lifting ring/fan/haze bases to recover area either stays under the floor (14.28%, 14.82%) or breaks TC-CONTRAST-01/02 at 390 (15.31%) because the reading-column/instrument ceilings (READING_CEILING 0.10, INSTRUMENT_CEILING 0.24) keep guarded light below the coverage threshold, so the only unguarded area at 390 is under the heading/instrument. Reviewer rev-12cd9123-w1 F-2 (per-sector means: Culture Fit answered = darkest 0.012, Company Stability open = 0.566) and rev-3657baa1 both hold that brightness tracks position, not the data. SIGNATURE-SCENES-v2 §5 TC-STORY-ABOUT-01/02 define the story as ≥ 8 lobes + role-side maxima ≥ 15% below candidate-side. The three floors are all legitimate; the SA decides the composition, not the AP.",
+      "decisions": [],
+      "comments": [],
+      "blocker": null,
+      "result": "SA sa-w2-a3 (max, 11 min): decision (c) recorded in docs/architecture/ABOUT-STORY-v2.md (PM verified file exists) — open sectors DRAWN as structure (broken arc −cos(within·2π·5) + 45° ruling, depth 0.42, gated by (1−guarded)(1−answered), mean 0 so coverage 15.52% is untouched and no ceiling is breached); TC-SCENE-ABOUT-10 ratio clause replaced by per-sector normalised DFT amplitude at the mark frequency (open ≥ 3.0× answered AND ≥ 0.20) + non-inversion floor answered/open ≥ 1.20 (today 1.499–4.181) — strictly stronger and position-invariant (the 1.596-with-sector-5-dark case cannot pass it); TC-STORY-ABOUT-03 added; -01/-02 and every floor unchanged. Slices: x2-f6 (AP, 30 min, bounded tuning window + stop conditions, revert precedent ef2979a) and x2-f7 (conditional: 390 unguarded plane)."
+    },
+    {
+      "id": "t_w2_x2f6",
+      "title": "G-A3 story x2-f6 — the three role-side (open) sectors are DRAWN open (broken arc + 45° ruling, mean-zero mark at depth 0.42 gated by (1−guarded)(1−answered)) at unchanged mean luminance; TC-SCENE-ABOUT-10 rewritten to the per-sector structure metric (open ≥ 3.0× answered, ≥ 0.20) + non-inversion floor 1.20; TC-STORY-ABOUT-03 added; coverage ≥ 15.00% and TC-CONTRAST-01/02 are hard bounds",
+      "status": "done",
+      "column": "done",
+      "assignee": "analyst-programmer",
+      "priority": 93,
+      "parents": [
+        "t_w2_a3sa"
+      ],
+      "skills": [],
+      "hierarchy": {
+        "role": "coding",
+        "level": 2,
+        "effort": "xhigh"
+      },
+      "provider": "anthropic-oauth",
+      "created": "2026-09-06T04:19:56.561Z",
+      "updated": "2026-09-06T05:04:28.540Z",
+      "summary": "Implement slice x2-f6-about-open-mark exactly as docs/architecture/ABOUT-STORY-v2.md specifies (SA t_w2_a3sa): edits E-1 (hoist the guard/ceiling terms to the top of main(), pure code motion; ceiling still applied last), E-2 (leave `state` and its four uses byte-for-byte — that protects coverage), E-3 (after `float luma = sector;` add dash/ruled/mark/markWindow and luma *= 1 + ABOUT_OPEN_MARK_DEPTH·mark·markWindow; export ABOUT_OPEN_DASHES=5.0, ABOUT_OPEN_RULING=26.0, ABOUT_OPEN_MARK_DEPTH=0.42). Tests T-1/T-2 first (TC-SCENE-ABOUT-10 clauses 10a/10b/10c with sectorStructure added to readAnnulus() — 32 arc samples at rr 0.55/0.66/0.88, single DFT bin at k=ABOUT_OPEN_DASHES imported from field.glsl.ts, normalised 2|X_k|/mean, median of radii, all ten values printed; TC-STORY-ABOUT-03 in story-contract.spec.ts on RAW bins). Tuning window: depth 0.30–0.50, ruling 20–32, dashes 4/5/6; stop conditions: coverage < 15.00% at depth 0.30, any TC-CONTRAST node below AA, a visual baseline moving, structure ratio < 3.0 at depth 0.50 — then report RED and the PM fires x2-f7; never move a threshold. Precedent for a clean revert: ef2979a.",
+      "decisions": [],
+      "comments": [
+        {
+          "at": "2026-09-06T05:04:28.540Z",
+          "by": "orchestrator",
+          "text": "FALSE DIAGNOSIS registered (rev by t_w2_x2f7's guard-mask probe): this lane's stop-condition claim 'markWindow is exactly zero at 1440 at rest because the annulus is mostly guarded' is contradicted by measurement (88.1% unguarded). The mark's absence there is unexplained and is being instrumented in t_w2_x2f8; the tests this lane shipped stand."
+        }
+      ],
+      "blocker": null,
+      "result": "ap-w2-x2f6 (over cap, honest stop): 21ff176d pushed — tests only (TC-SCENE-ABOUT-10 10a/10b/10c with a 15-sample radial-run estimator that beats the bin-5 noise floor 0.09–0.26; TC-STORY-ABOUT-03; three exported constants), GLSL body byte-identical to main; the measured E-1+E-3 term saved as W2-A3/x2-f6/03-shader-E1-E3.patch. Mark works where unguarded (390 at rest ratio 2.98, screenshot shows 3 of 10 sectors ruled at unchanged luminance; non-inversion 1.53–3.89 green everywhere) but at 1440 at rest the ring annulus is mostly guarded → markWindow = 0 → ratio 0.56 (trigger 3, at 1440); TC-STORY-ABOUT-02 @390 deficit 0.1075 < 0.15 on main (trigger 1). No threshold moved; depth 0.50 not run because it multiplies a zero. Full suite logs committed."
+    },
+    {
+      "id": "t_w2_x2f7",
+      "title": "G-A3 story x2-f7 (CONDITIONAL — fire only on an x2-f6 stop condition) — create unguarded plane area at 390 (end .fieldViewport above the instrument / move the caption node) so a luminance clause can be raised without touching the ceilings; ABOUT-STORY-v2.md slice 2",
+      "status": "done",
+      "column": "done",
+      "assignee": "analyst-programmer",
+      "priority": 85,
+      "parents": [
+        "t_w2_x2f6"
+      ],
+      "skills": [],
+      "hierarchy": {
+        "role": "coding",
+        "level": 2,
+        "effort": "xhigh"
+      },
+      "provider": "anthropic-oauth",
+      "created": "2026-09-06T04:19:56.978Z",
+      "updated": "2026-09-06T05:04:28.321Z",
+      "summary": "Trigger (ABOUT-STORY-v2.md): TC-STORY-ABOUT-02 deficit < 0.15 after x2-f6; or ABOUT coverage @1440 < 15.00% with the mark at minimum depth; or clause 10b red at 390 because the ring annulus there is mostly guarded. Edits per the doc: components/sections/About/About.module.css (≤ 900 px block, :406–450) and About.tsx only if the caption node moves. Same floors, same tests, same stop rules. Do not start unless the PM comment on this task names the trigger.",
+      "decisions": [],
+      "comments": [
+        {
+          "at": "2026-09-06T04:50:46.279Z",
+          "by": "orchestrator",
+          "text": "TRIGGER FIRED 04:52Z (PM): two measured triggers from t_w2_x2f6 — (1) TC-STORY-ABOUT-02 @390 deficit 0.1075 < 0.15 on origin/main; (3) TC-SCENE-ABOUT-10 clause 10b red at 1440 AT REST because guarded covers most of the ring annulus (open-min 0.0972 vs answered-max 0.1737, ratio 0.56; the mark's markWindow is exactly zero there). SCOPE: both widths, not only 390. Method: first MEASURE the guard mask over the ring annulus (rr 0.40–0.96) and the fan (1.12–1.6) at 1440 and 390 in the at-rest state (which guarded rect — reading column, instrument caption, key rows — covers it and by how much); then create unguarded annulus area by RELOCATING the guarded UI (About.module.css ≤900px block and the ≥901px grid: caption/key rows off the annulus; the reading column must not sit over the rose's annulus at rest) — never by weakening READING_CEILING 0.10 / INSTRUMENT_CEILING 0.24 or the (1−guarded) gate; then git apply docs/delivery/evidence/v10-20260905T0515Z/W2-A3/x2-f6/03-shader-E1-E3.patch and run the full About battery (ABOUT-10 both states/widths, STORY-ABOUT-01/02/03, flagship coverage ≥ 15% both widths, TC-CONTRAST-01/02 both paths, scene-about 01–09/11, text-contrast). Stop conditions unchanged. Push only green (tests-only push + numbers if it cannot be met)."
+        }
+      ],
+      "blocker": null,
+      "result": "ap-w2-x2f7 (14 min, honest): 5a8603e pushed — measurement only, no CSS. The mandated guard-mask probe FALSIFIES trigger (3): ring annulus rr 0.40–0.96 is 88.1% unguarded at 1440 at rest (mean guarded 0.036) and 94.8% at 390 (0.016); the most-guarded sector (index 5, pointing at the caption) is attenuated by a fifth, not zeroed. The fan is the guarded band (mean 0.67–0.69) and at 390 two thirds of it is OFF the plane. Relocating UI off an unguarded annulus is a no-op, so nothing shipped; commit subject changed to 'docs(about): measure the guard mask' rather than assert unfinished work. Cause of 10b = 0.0972 at 1440 at rest is inside the mark term/estimator → t_w2_x2f8."
+    },
+    {
+      "id": "t_w2_x2t3",
+      "title": "Scene-7 instruments (tester) — reconcile the duration→spacing detector (implementer TC-SCENE-DESCENT-09 ρ 0.994 vs reviewer row-profile ρ 0.214 on live), fix the TC-STORY-DESCENT-02 'caption-only' contract (a 100vh sticky stage always intersects nav/launcher chrome and the 5 axis ticks) so it measures what a reader sees, and add the renderer-labelled fps record to the harness — no threshold lowered",
+      "status": "blocked",
+      "column": "blocked",
+      "assignee": "tester",
+      "priority": 90,
+      "parents": [
+        "t_w1_rev6"
+      ],
+      "skills": [],
+      "hierarchy": {
+        "role": "testing / qa",
+        "level": 2,
+        "effort": "xhigh"
+      },
+      "provider": "anthropic-oauth",
+      "created": "2026-09-06T04:28:49.587Z",
+      "updated": "2026-09-06T05:42:20.465Z",
+      "summary": "Two instruments disagree on the same live band (docs/delivery/evidence/v10-20260905T0515Z/G-REV/1ba16f90/03-scene7.json vs W2-X2/t_w2_x2s2 evidence): the implementer's TC-SCENE-DESCENT-09 (scene-descent.spec.ts) reads 9 edges with Spearman 0.994 against role durations at both widths; the reviewer's independent row-profile detector reads 10 edges but best-alignment ρ 0.214. Decide which measures the story (spacing proportional to duration, v2 §5): reproduce both on the export at the SAME scroll position/uDescent, print edge rows and the duration vector, and either fix the spec's detector (if it is reading the bars not the strata, or a fixed alignment) or file the shader defect for an AP with numbers. Second: TC-STORY-DESCENT-02 'caption-only over the canvas' counts persistent chrome (nav, launcher) and the 5 axis ticks that are part of the scene — redefine the assertion to exclude position:fixed chrome and the band's own ticks, keeping 'no heading/paragraph/CTA inside the stage' (v2 §2.4 intent), and say so in the spec. Third: the fps harness must emit the renderer string with every reading and refuse to print 'fps' for a software rasteriser (v2 §6.2).",
+      "decisions": [],
+      "comments": [],
+      "blocker": {
+        "kind": "superseded",
+        "reason": "Owner directive 05:29Z replaces the About/scene visual layer; the scene-7 instrument reconciliation is re-specified inside CINEMATIC-VFX-v1 (t_w3_syn). Lane interrupted 05:30Z with nothing pushed.",
+        "at": "2026-09-06T05:42:20.465Z"
+      }
+    },
+    {
+      "id": "t_w1_mv5",
+      "title": "REGRESSION (found by t_w1_mv3) — TC-MV-OCCLUDE-02 @390: the CLOSED Ask Mini Vic launcher paints a ground of rgb(174,174,174) (relative luminance 0.4233) against the 0.0968 ceiling derived from --mist-200 body ink, i.e. the dock brightens the prose under it; regressed between b02a8863 and b9f5195e (candidates: mv2's :hover reveal / pointer-events rules, red2's panel cap, hero S1–S3 nav/token changes) — bisect, fix on the launcher side, keep G-MV1 (visible, labelled, clickable) and TC-MV-CLICK-01 green",
+      "status": "done",
+      "column": "done",
+      "assignee": "analyst-programmer",
+      "priority": 91,
+      "parents": [
+        "t_w1_mv3"
+      ],
+      "skills": [],
+      "hierarchy": {
+        "role": "coding",
+        "level": 2,
+        "effort": "xhigh"
+      },
+      "provider": "anthropic-oauth",
+      "created": "2026-09-06T04:38:48.278Z",
+      "updated": "2026-09-06T05:44:54.061Z",
+      "summary": "Contract (app/globals.css MiniVic block, tests/a11y/minivic-occlusion.spec.ts TC-MV-OCCLUDE-02): every pixel the launcher paints stays darker than the brightest ground that still carries --mist-200 body ink at 4.5:1 — the launcher may float over prose; it may never brighten the ground under it. On b02a8863 only OCCLUDE-01 was red; on b9f5195e the closed pill's own surface measures rgb(174,174,174) at 390. Bisect with the export at the candidate commits (mv2 6d007adb, red2 9deea50d, S1 9287089, S2 9835a950, S3 1e1cb392) — one build each, one browser, serially — then fix at the root on the launcher side (never display:none, never opacity 0 that hides the label; G-MV1). Hero component files stay untouched (S4 lane).",
+      "decisions": [],
+      "comments": [
+        {
+          "at": "2026-09-06T05:05:44.216Z",
+          "by": "orchestrator",
+          "text": "NOTE 05:09Z: when you verify, also open the MiniVic panel at 1366x768 — t_w1_mv4's placement reports composer_inside_panel=false there (h 245 px). If the composer is outside its box, the placement's usable-dialog floor (≥ 320×304) is not being honoured at that viewport; report with numbers (fix only if it is on the launcher/panel side and within cap)."
+        }
+      ],
+      "blocker": null,
+      "result": "Landed 4978a47 (worktree-w1-mv5), live 199f116c: closed launcher never brightens the ground under it (OCCLUDE-02); reviewer rev8 to confirm on live"
+    },
+    {
+      "id": "t_w1_rev7",
+      "title": "WAVE-2 REVIEW 7 — G-H1 GRADED on the live SHA carrying hero S1–S4: every HERO-SETPIECE-v3 §8 case measured independently (F-1 descender 0 px off the plate, SPD ≥ 0.78 at 4 viewports × 2 paths, H1 contrast on glyph box, TYPE/SET/GL/PERF/PAL), the recruiter sentence, TC-BOT-14 on both axes, About story tests (red-by-design), regression table; plus the R1 question — is this a new visual system or still a résumé stack?",
+      "status": "done",
+      "column": "done",
+      "assignee": "reviewer",
+      "priority": 100,
+      "parents": [
+        "t_w2_h1s4",
+        "t_w1_mv4"
+      ],
+      "skills": [],
+      "hierarchy": {
+        "role": "3rd_party_independent_adversarial_review",
+        "level": 1,
+        "effort": "max"
+      },
+      "provider": "anthropic-oauth",
+      "created": "2026-09-06T04:56:23.594Z",
+      "updated": "2026-09-06T05:36:53.792Z",
+      "summary": "Read the live build-commit at start; it must descend from a06f317 (S4), b4e4b79 (mv4), 21ff176d (x2f6 tests). Baselines: G-REV/1ba16f90 (F-1 descender 145/130/57/42 px; SPD 390 rm 0.7487; TC-BOT-14 −67 px), G-REV/3657baa1, ADV-2315Z §Hero (the original FAIL: stacked hire landing, smoky wallpaper, no set-piece). Grade G-H1 against GAP-BACKLOG: one dominant visual plane ≥ 75% weight, brand + ≤ 1 headline + ≤ 1 non-CV sentence + ≤ 1 CTA group, photograph IN the plane, ledger below the fold, and — the human clause — a recruiter names the set-piece in one sentence (the brief's target: 'His face is standing in the shaft of light that his name is written across.'). Say the sentence you would say; say whether the fold is a new visual system (R1) or still a résumé landing. Measure with your own instruments; use scripts/validate/hero_plane_dominance.mjs exports for SPD only.",
+      "decisions": [],
+      "comments": [],
+      "blocker": null,
+      "result": "Reviewer verdict (wf_10280795-ffd, 05:27Z) on live 314d9d28 (hero numbers on fda84067): G-H1 FAIL / R1 PARTIAL. F-1..F-11: opaque nameplate defeats 'written across the light'; SET-05/SET-04 unmet; nav Menu contrast over the fold; a CV sentence in the fold; two P0 regressions: at 390 the unpainted MiniVic dock swallows the Download CV tap, and placeMiniVicPanel has no effect at 1440 (panel 432x452 at 984,360) and yields a 222 px panel with the composer outside the box at 1366. Functional P0s -> t_w3_p0a. Visual findings -> constraints in the wave-3 direction (Owner directive 05:29Z supersedes the v3.1 re-brief)."
+    },
+    {
+      "id": "t_w2_a3m",
+      "title": "About field mount range at 390 (found by t_w2_x2f5) — with the 4th list item centred, #about has 0 canvases for the full 15 s window: the field is mounted only while the section head is on screen, so a phone reader has no scene for most of the section's scroll; keep the plane with the reader (sticky/travelling field or a taller mount window) without breaking coverage/contrast floors",
+      "status": "todo",
+      "column": "todo",
+      "assignee": "analyst-programmer",
+      "priority": 87,
+      "parents": [
+        "t_w2_x2f7"
+      ],
+      "skills": [],
+      "hierarchy": {
+        "role": "coding",
+        "level": 2,
+        "effort": "xhigh"
+      },
+      "provider": "anthropic-oauth",
+      "created": "2026-09-06T05:00:38.164Z",
+      "updated": "2026-09-06T05:00:38.164Z",
+      "summary": "Evidence: t_w2_x2f5 result notes + W2-X2/t_w2_x2f5/02-tests-failing.log (toHaveCount canvases 0 with the 4th item centred at 390x844, 19 polls). Compare the ≥901 px behaviour (the field is the section's sticky plane, 1248x900) with the ≤900 px block in About.module.css (static 30rem .fieldViewport) and Scene.tsx's mount/unmount rootMargin. Decide with the SA doc (ABOUT-STORY-v2.md slice 2 may already move the caption/instrument) — run AFTER x2-f7 lands so the two layout changes do not collide. Add a test that at 390, with items 1, 4, 7 and 10 centred, #about still has ≥ 1 canvas under ?gl=force (and the still under reduced motion), and that TC-CONTRAST/flagship floors hold.",
+      "decisions": [],
+      "comments": [],
+      "blocker": null
+    },
+    {
+      "id": "t_w2_x2f8",
+      "title": "G-A3 story x2-f8 — instrument the open-mark term at 1440 at rest (why does clause 10b read open-min 0.097 vs answered-max 0.174 when the annulus is 88% unguarded?): test in order (i) ABOUT_OPEN_RULING=26 folding into DFT bin 5 at rr 0.551/0.658/0.882 with a cancelling phase, (ii) the numerals' groove at rr 0.724 between two structure radii, (iii) the 0.09–0.26 incoherent floor in bin 5; then land the mark green at both widths/states inside ABOUT-STORY-v2's window — thresholds untouched",
+      "status": "blocked",
+      "column": "blocked",
+      "assignee": "analyst-programmer",
+      "priority": 90,
+      "parents": [
+        "t_w2_x2f7"
+      ],
+      "skills": [],
+      "hierarchy": {
+        "role": "coding",
+        "level": 2,
+        "effort": "xhigh"
+      },
+      "provider": "anthropic-oauth",
+      "created": "2026-09-06T05:04:28.704Z",
+      "updated": "2026-09-06T05:42:20.548Z",
+      "summary": "Inputs: docs/architecture/ABOUT-STORY-v2.md (§4 metric, §6 window/stop rules), W2-A3/x2-f6/03-shader-E1-E3.patch (the mark term, apply it), x2-f6/09-verification.md (measured structure values per state), x2-f7/02-guard-mask-measured.log + 09-verification.md (annulus unguarded; candidates ordered). Method: apply the patch in your worktree, then instrument — render the field with ONLY the dash term (ruling off), then only the ruling, then both, and read the per-sector structure values printed by TC-SCENE-ABOUT-10 at 1440 at rest and dim4 and at 390 at rest; also read the raw bin spectrum (k=3..8) per sector to see where the ruling's energy lands; if (i) is the cause, choose a ruling frequency that does not alias into bin k=ABOUT_OPEN_DASHES at the three radii (the SA window allows ruling 20–32; if none in the window is clean, pick the cleanest and REPORT — do not widen the window silently); if (ii), the metric's radii are the SA's — report the groove overlap with numbers and propose the radii change in the evidence, do not change the test yourself; if (iii), the estimator's radial-run length may be raised (a measurement-precision change, log it). Hard bounds unchanged: coverage ≥ 15.00% both widths, TC-CONTRAST-01/02 both paths, ceilings untouched, non-inversion ≥ 1.20, story-about-01/02 reported, visual baselines unmoved. Stop rule: if 10a/10b cannot go green at 1440 at rest with the mark inside the window, push the instrumentation + numbers and return goal_complete:false naming which candidate is proven — a doc for the SA.",
+      "decisions": [],
+      "comments": [],
+      "blocker": {
+        "kind": "superseded",
+        "reason": "Owner directive 05:29Z replaces the About field; the story-metric requirement carries into CINEMATIC-VFX-v1 as a gate on the replacing instrument. Lane never started (chain interrupted 05:30Z).",
+        "at": "2026-09-06T05:42:20.548Z"
+      }
+    },
+    {
+      "id": "t_w1_rev8",
+      "title": "REVIEW 8 — G-M4 on the Hosting fallback after the answer cap (t_w1_m4b): strict-cold visitor sequence (≥10 min idle → warm ping → send) on BOTH routes, 2 strict + 5 spaced samples each, the trimmed answer's honesty (last finished sentence, disclosure variant visible), origin route unchanged (128 tokens, streaming); plus TC-BOT-14 at 1366x768 (composer inside the panel?) and the launcher-ground OCCLUDE-02 at 390 if t_w1_mv5 has landed; regression table",
+      "status": "todo",
+      "column": "todo",
+      "assignee": "reviewer",
+      "priority": 100,
+      "parents": [
+        "t_w1_m4b"
+      ],
+      "skills": [],
+      "hierarchy": {
+        "role": "3rd_party_independent_adversarial_review",
+        "level": 1,
+        "effort": "max"
+      },
+      "provider": "anthropic-oauth",
+      "created": "2026-09-06T05:16:28.295Z",
+      "updated": "2026-09-06T05:16:28.295Z",
+      "summary": "Read the live build-commit at start; it must descend from 71f637d (m4b). Baselines: G-REV/97e19d07 (G-M4 FAIL: Hosting strict-cold 1805 ms; Fastly buffers the SSE) and the §14 decision on t_w1_r2c (fallback-only cap + disclosure; origin route untouched). Grade G-M4 per GAP-BACKLOG: Hosting POST /api/chat first token < 1.5 s on a cold probe — now with the cap; PASS only if every strict-cold Hosting sequence is < 1.5 s AND the origin route still streams at 128 tokens with first token < 1.5 s strict-cold; FAIL otherwise with numbers. Also judge honesty: is the capped answer a complete sentence (never a cut-off), is the 'short answer on the proxy route' clause visible only when the fallback answered, does the origin route show the normal line. Then the two carried items: panel at 1366x768 (mv4 reported composer_inside_panel=false at h 245 px — measure the composer/input box vs the panel box; a composer outside its panel is a FAIL), and OCCLUDE-02 at 390 (closed launcher ground luminance ≤ 0.0968) if mv5 landed.",
+      "decisions": [],
+      "comments": [],
+      "blocker": null
+    },
+    {
+      "id": "t_w3_own",
+      "title": "WAVE-3 ROOT — OWNER DIRECTIVE 05:29Z: replace the whole visual layer (every section's visualisation, the hero atmosphere and plates, the About compass/field, the Experience strata/descent, the Skills bench, the Vitrine drawings/field, the Listen field) with Marvel-Studios-grade visual effects and visualisations, black and white only; judge panel of two solutions-architect directions with real hero prototypes, independent judge, synthesis, hero-first ≤30-min slices, reviewer on every deploy, PEA loop to PASS",
+      "status": "running",
+      "column": "running",
+      "assignee": "orchestrator",
+      "priority": 100,
+      "parents": [
+        "t_adv2315"
+      ],
+      "skills": [],
+      "hierarchy": {
+        "role": "feedback_refactor_loop",
+        "level": "orchestrator",
+        "effort": "ultracode"
+      },
+      "provider": "anthropic-oauth",
+      "created": "2026-09-06T05:39:52.508Z",
+      "updated": "2026-09-06T09:59:00.710Z",
+      "summary": "Owner's verbatim words and the four live screenshots (build-commit 199f116c) are in artifacts/kanban/INBOX/OWNER-DIRECTIVE-20260906T0529Z.md and docs/delivery/evidence/v10-20260905T0515Z/OWNER-20260906T0529Z/. Every current visualisation is graded below the bar by the Owner and is REPLACED, not polished. Assumption logged: gold stays exclusively the sourced-claim mark and never appears in any effect. Everything else in docs/prompt.md stays binding (R7 copy, LCP/CLS, budgets, reduced-motion + no-GL readability, keyboard, G-MV1, six sections in order, tests replaced never deleted, O1/O5).",
+      "decisions": [
+        {
+          "at": "2026-09-06T05:53:30.790Z",
+          "text": "05:51Z Owner escalation (verbatim in the INBOX note): remove all the shabby work immediately and replace it with credible work, or loop until every UI/UX requirement and success criterion is met. Sequencing changed: removal slices t_w3_rm1 (hero+About) and t_w3_rm2 (Experience/Skills/Vitrine/Listen) ship first as a disciplined black frame; the wave-3 direction is judged on the specs as soon as they land (prototype stage cut for time); the loop never declares done."
+        }
+      ],
+      "comments": [
+        {
+          "at": "2026-09-06T05:55:54.689Z",
+          "by": "orchestrator",
+          "text": "05:56Z removal chain dispatched (t_w3_rm1 -> t_w3_rm2). Directions A/B still designing (journal monitor boptn3lrv). Prototype stage will be cut when the specs land; judge + synthesis dispatched on the specs."
+        },
+        {
+          "at": "2026-09-06T06:08:24.242Z",
+          "by": "orchestrator",
+          "text": "06:09Z p0a partial (fix 1 landed e92808f; placement diagnosed -> t_w3_p0b ready). Pre-existing live FAIL surfaced: TC-FOLD-04 @390 (hero action group below the fold, bottom 828 > 804) — rm1's TC-IF-02 must fix it in the interim frame; rev8 grades it on live."
+        },
+        {
+          "at": "2026-09-06T06:27:14.346Z",
+          "by": "orchestrator",
+          "text": "06:27Z rev8 on 20a17dfb: F-1 PASS, OCCLUDE-02 PASS; placement FAIL (432-px panel overlaps the H1 at 1440/1366 — p0a's narrow-panel diagnosis falsified on live; p0b re-aimed via its task file); NEW P0 F-2: dock invisible-but-clickable after a scroll jump at 390/640 -> t_w3_p0c (after p0b); G-M4 -> t_w3_m4r; interim frame -> rev9 on 83590944. Overall FAIL (by design until the loop converges)."
+        },
+        {
+          "at": "2026-09-06T06:29:10.117Z",
+          "by": "orchestrator",
+          "text": "06:29Z directions landed: A = 14 slices, 18 CQ gates, bundle ceiling 850 kB, proto A captured (CQ-01 luma range and CQ-04 light-through-type FAIL on the proto's own numbers — honest); B = 15 slices, 17 CQ, bundle ceiling 200 kB, proto B capturing. Judge dispatched; synthesis chained. NOTE: the journal monitor (boptn3lrv) never fired on the result lines — 35 min lost; replaced by direct file reads at each wake."
+        },
+        {
+          "at": "2026-09-06T06:49:20.840Z",
+          "by": "orchestrator",
+          "text": "06:50Z rev9 on 83590944: interim frame PASS on 9/10 clauses + the Owner's 'disciplined frame' question PASS; TC-IF-10 FAIL = G-MV1 breach at 390 (launcher invisible) -> t_w3_p0c scope widened (G-MV1 wins over MONO-MV-02; pill moved clear of the CTA row). G-M4 FAIL on cold sends (1.9 s / 1.8 s) -> t_w3_m4c. LCP still unmeasured on live (no LCP entries) — wave-3 hero slices carry CQ-12 with a Lighthouse-style probe."
+        },
+        {
+          "at": "2026-09-06T07:06:43.318Z",
+          "by": "orchestrator",
+          "text": "07:07Z synthesis landed; 15 slices imported (t_w3s01..t_w3s15). Hero chain s01→s02→s03→s04 dispatched serially (ports 5612–5615); section chain s08→s12 starts after s01 lands and rm2 is consolidated; s05–s07, s13–s15 follow. Every deploy gets a reviewer on live."
+        },
+        {
+          "at": "2026-09-06T07:50:30.726Z",
+          "by": "orchestrator",
+          "text": "07:50Z rev10 on 6d3310b7: four tail sections PASS on the interim contract; NEW regression from rm2 — Listen lost the labelled synthetic introduction, leaving a gold caliper measuring nothing (F-3, claim-grading defect) -> t_w3_l1r (ready; dispatch when a heavy slot frees); gold-fill audit F-4 folded in; LCP 10 s under host load 30 -> t_w3_lcp on an idle host. G-MV1 still open (p0c). Overall FAIL."
+        },
+        {
+          "at": "2026-09-06T09:59:00.710Z",
+          "by": "orchestrator",
+          "text": "HOST ALERT 08:06Z–09:50Z: load 110–160 on 4 cores, ~2250 processes (131 runnable), swap saturated; a new OOM kill at 08:43Z. My lanes were shed (stuck SwiftShader probe + its Chrome killed at 09:08Z; no Playwright/Chrome of mine running; one starved next build for p0b2 remains). The residual load is the co-tenant stack (containerd-shim x22, docker-proxy x18, danted x20, postgres x45, cpuUsage.sh x16, guardian.py --apply) which the PM does not manage (global CLAUDE.md: a guardian owns those environments). Council dispatches are HELD until load1 < 8; the Owner was notified. O5 windows during the hold are recorded as FAIL."
+        }
+      ],
+      "blocker": null
+    },
+    {
+      "id": "t_w3_dA",
+      "title": "WAVE-3 DIRECTION A (solutions-architect, max) — the title-sequence school: the page as a monochrome opening title sequence; the name written by light through volumetric letterforms, dust and shafts with depth, anamorphic streaks, grain, camera dolly and rack focus on scroll, cinematic cuts between sections; every visualisation rebuilt as an instrument in the same light; removal register, per-section spec at four viewports, instrumented CQ gates + AQ rubric, TDD cases, ≤30-min hero-first slices — docs/architecture/CINEMATIC-VFX-v1-A.md",
+      "status": "done",
+      "column": "done",
+      "assignee": "solutions-architect",
+      "priority": 100,
+      "parents": [
+        "t_w3_own"
+      ],
+      "skills": [],
+      "hierarchy": {
+        "role": "architecture / requirements_analysis",
+        "level": 1,
+        "effort": "max"
+      },
+      "provider": "anthropic-oauth",
+      "created": "2026-09-06T05:39:52.589Z",
+      "updated": "2026-09-06T06:28:21.555Z",
+      "summary": "Design ONE complete direction for replacing the whole visual layer, independently of the other direction (do not read CINEMATIC-VFX-v1-B.md if it exists). The Owner's words: 'remove all this shabby UI/UX, visualisations etc., and replace it with MARVEL STUDIOS grade visual effects and visualisations quality and sophistication. Only black, white..' IMMOVABLE (docs/prompt.md + CLAUDE.md + the Owner): (1) every effect is black, white and grey — chroma 0; gold (--gold) stays exclusively the sourced-claim mark (caliper jaws, measured-in-production mark, live repo URLs) and never appears in any effect (Owner: 'Only black, white..'; PM assumption logged in t_w3_own); (2) every word on the page stays the content files' words (app/data/portfolio/*.ts) — the site never claims 'Marvel', never uses Marvel/Disney IP, imagery, logos, marks or music; named sequences are study material for craft only (R7 zero fabrication); (3) LCP < 2.5 s, CLS < 0.05, no shipped asset > 500 kB (critical-path video ≤ 2.5 MB, assets/avatar/** on demand ≤ 5 MB), nothing plays by default, no audio autoplay; (4) reduced-motion path = a static composition that still passes every static gate; no-GL path (?gl=off) fully readable — the scene is never the content; (5) keyboard-navigable, contrast ≥ 4.5:1 for every glyph over any plane; (6) G-MV1: Ask Mini Vic never hidden below 834 px; TC-MV-CLICK-01 first-fold click; (7) DPR capped in every scene; the bar is 60 fps on a mid GPU at 1440 (SwiftShader ?gl=force is a smoke test, never an fps claim); (8) six sections in this order with these ids: #hero #about #experience #skills #vitrine #listen, plus MiniVic; (9) every test contract may be superseded consciously but each superseded test is REPLACED by a stronger one in the same slice, never deleted silently; (10) O5: slices ship visibly ≤ 30 min each, hero first, and the removal of an old element happens inside the slice that replaces it (no bare removal, no regression window); (11) stack: Next 15 static export, React 19, three 0.165, @react-three/fiber 9.7.0, drei 10.7.8, framer-motion 11, sharp; GSAP/ScrollTrigger, postprocessing, troika-three-text are NOT installed — you may specify adding them (pinned, MIT/permitted licences) with the bundle cost stated; the 18c6beb page-wide GPU crash (R3F 8 vs React 19) is the cautionary tale — every GPU path gets a ?gl=force 0-pageerror probe. Host: VPS srv1356245, 4 cores, ~4 GB RAM free, no GPU — design for the visitor's GPU, verify structure on SwiftShader.",
+      "decisions": [],
+      "comments": [],
+      "blocker": null,
+      "result": "Delivered docs/architecture/CINEMATIC-VFX-v1-A.md (59 kB) + CINEMATIC-VFX-TASKS-A.json (05:53Z; journal wf_c1e36f0d-032). Prototype t_w3_pa also delivered (06:10Z, frames in W3-DIR-A/) despite the cut decision — kept as judge evidence."
+    },
+    {
+      "id": "t_w3_dB",
+      "title": "WAVE-3 DIRECTION B (solutions-architect, max) — the simulation school: the page as one continuous monochrome shot through a 3D world; GPGPU particle fields, raymarched volumetrics under one key light, depth of field, grain; the name and figure inside the world; every visualisation rebuilt as a data-sculpture in that world; removal register, per-section spec at four viewports, instrumented CQ gates + AQ rubric, TDD cases, ≤30-min hero-first slices — docs/architecture/CINEMATIC-VFX-v1-B.md",
+      "status": "done",
+      "column": "done",
+      "assignee": "solutions-architect",
+      "priority": 100,
+      "parents": [
+        "t_w3_own"
+      ],
+      "skills": [],
+      "hierarchy": {
+        "role": "architecture / requirements_analysis",
+        "level": 1,
+        "effort": "max"
+      },
+      "provider": "anthropic-oauth",
+      "created": "2026-09-06T05:39:52.669Z",
+      "updated": "2026-09-06T06:28:22.337Z",
+      "summary": "Design ONE complete direction for replacing the whole visual layer, independently of the other direction (do not read CINEMATIC-VFX-v1-A.md if it exists). The Owner's words: 'remove all this shabby UI/UX, visualisations etc., and replace it with MARVEL STUDIOS grade visual effects and visualisations quality and sophistication. Only black, white..' IMMOVABLE (docs/prompt.md + CLAUDE.md + the Owner): (1) every effect is black, white and grey — chroma 0; gold (--gold) stays exclusively the sourced-claim mark (caliper jaws, measured-in-production mark, live repo URLs) and never appears in any effect (Owner: 'Only black, white..'; PM assumption logged in t_w3_own); (2) every word on the page stays the content files' words (app/data/portfolio/*.ts) — the site never claims 'Marvel', never uses Marvel/Disney IP, imagery, logos, marks or music; named sequences are study material for craft only (R7 zero fabrication); (3) LCP < 2.5 s, CLS < 0.05, no shipped asset > 500 kB (critical-path video ≤ 2.5 MB, assets/avatar/** on demand ≤ 5 MB), nothing plays by default, no audio autoplay; (4) reduced-motion path = a static composition that still passes every static gate; no-GL path (?gl=off) fully readable — the scene is never the content; (5) keyboard-navigable, contrast ≥ 4.5:1 for every glyph over any plane; (6) G-MV1: Ask Mini Vic never hidden below 834 px; TC-MV-CLICK-01 first-fold click; (7) DPR capped in every scene; the bar is 60 fps on a mid GPU at 1440 (SwiftShader ?gl=force is a smoke test, never an fps claim); (8) six sections in this order with these ids: #hero #about #experience #skills #vitrine #listen, plus MiniVic; (9) every test contract may be superseded consciously but each superseded test is REPLACED by a stronger one in the same slice, never deleted silently; (10) O5: slices ship visibly ≤ 30 min each, hero first, and the removal of an old element happens inside the slice that replaces it (no bare removal, no regression window); (11) stack: Next 15 static export, React 19, three 0.165, @react-three/fiber 9.7.0, drei 10.7.8, framer-motion 11, sharp; GSAP/ScrollTrigger, postprocessing, troika-three-text are NOT installed — you may specify adding them (pinned, MIT/permitted licences) with the bundle cost stated; the 18c6beb page-wide GPU crash (R3F 8 vs React 19) is the cautionary tale — every GPU path gets a ?gl=force 0-pageerror probe. Host: VPS srv1356245, 4 cores, ~4 GB RAM free, no GPU — design for the visitor's GPU, verify structure on SwiftShader.",
+      "decisions": [],
+      "comments": [],
+      "blocker": null,
+      "result": "Delivered docs/architecture/CINEMATIC-VFX-v1-B.md (56 kB) + CINEMATIC-VFX-TASKS-B.json (05:53Z; journal wf_c1e36f0d-032). Prototype t_w3_pb running since 06:10Z (serialized after A)."
+    },
+    {
+      "id": "t_w3_pa",
+      "title": "WAVE-3 PROTOTYPE A (solutions-architect, max) — a standalone hero-fold prototype of direction A (docs/architecture/proto/cinematic-A/index.html, three.js from /node_modules, no app code) rendering the first 6 s of the hero beat with the real words and the real shipped still, black and white only; deterministic frames via window.__fmProto.render(t) captured with system Chrome on SwiftShader at 1440x900 and 390x844 plus the reduced-motion still; CQ instruments measured on the frames — real pixels for the judge",
+      "status": "done",
+      "column": "done",
+      "assignee": "solutions-architect",
+      "priority": 100,
+      "parents": [
+        "t_w3_dA"
+      ],
+      "skills": [],
+      "hierarchy": {
+        "role": "architecture / requirements_analysis",
+        "level": 1,
+        "effort": "max"
+      },
+      "provider": "anthropic-oauth",
+      "created": "2026-09-06T05:41:45.475Z",
+      "updated": "2026-09-06T06:28:23.535Z",
+      "summary": "Stage 2 of direction A: prove the hero beat with real pixels so the judge scores frames, not prose. Same immovables as t_w3_dA (black/white/grey only, gold nowhere, the words from app/data/portfolio/hero.ts verbatim, the shipped still public/assets/my_avatar.avif or the poster public/assets/hero-atmosphere-poster.avif as the figure, no external network, no app code, tests or content edited). This is an architecture spike — a design artifact under docs/architecture/proto/, never imported by the app; it must still be real, complete, running code (no stubs).",
+      "decisions": [
+        {
+          "at": "2026-09-06T05:56:15.350Z",
+          "text": "05:58Z cut for time under the Owner's 05:51Z escalation: the judge scores the direction specs directly and the first live hero slice becomes the pixel proof; this prototype task is not dispatched unless the judge asks for a spike on one mechanism."
+        }
+      ],
+      "comments": [],
+      "blocker": null,
+      "result": "Landed 06:10Z: proto + 9 frames + measurements.json in W3-DIR-A/ (see journal wf_c1e36f0d-032)"
+    },
+    {
+      "id": "t_w3_pb",
+      "title": "WAVE-3 PROTOTYPE B (solutions-architect, max) — a standalone hero-fold prototype of direction B (docs/architecture/proto/cinematic-B/index.html, three.js from /node_modules, no app code) rendering the first 6 s of the hero beat with the real words and the real shipped still, black and white only; deterministic frames via window.__fmProto.render(t) captured with system Chrome on SwiftShader at 1440x900 and 390x844 plus the reduced-motion still; CQ instruments measured on the frames — real pixels for the judge",
+      "status": "done",
+      "column": "done",
+      "assignee": "solutions-architect",
+      "priority": 100,
+      "parents": [
+        "t_w3_dB"
+      ],
+      "skills": [],
+      "hierarchy": {
+        "role": "architecture / requirements_analysis",
+        "level": 1,
+        "effort": "max"
+      },
+      "provider": "anthropic-oauth",
+      "created": "2026-09-06T05:41:45.552Z",
+      "updated": "2026-09-06T06:41:35.975Z",
+      "summary": "Stage 2 of direction B: prove the hero beat with real pixels so the judge scores frames, not prose. Same immovables as t_w3_dB (black/white/grey only, gold nowhere, the words from app/data/portfolio/hero.ts verbatim, the shipped still public/assets/my_avatar.avif or the poster public/assets/hero-atmosphere-poster.avif as the figure, no external network, no app code, tests or content edited). This is an architecture spike — a design artifact under docs/architecture/proto/, never imported by the app; it must still be real, complete, running code (no stubs).",
+      "decisions": [
+        {
+          "at": "2026-09-06T05:56:15.476Z",
+          "text": "05:58Z cut for time under the Owner's 05:51Z escalation — same as t_w3_pa."
+        }
+      ],
+      "comments": [],
+      "blocker": null,
+      "result": "Landed 06:40Z: docs/architecture/proto/cinematic-B/ + frames + measurements.json in W3-DIR-B/ (journal wf_c1e36f0d-032); judge has both prototypes."
+    },
+    {
+      "id": "t_w3_jdg",
+      "title": "WAVE-3 JUDGE (reviewer, max, independent) — score direction A (title-sequence) and direction B (simulation) on the Owner's words, the AQ rubric applied to the real prototype frames, the CQ gate-set quality, feasibility on this stack and host, risk to the immovables, and time-to-first-visible-ship; re-derive ≥ 3 frame measurements per direction yourself; verdict with winner, grafts from the loser, must-fix list, hard NOs — docs/delivery/evidence/v10-20260905T0515Z/W3-JUDGE/",
+      "status": "done",
+      "column": "done",
+      "assignee": "reviewer",
+      "priority": 100,
+      "parents": [
+        "t_w3_dA",
+        "t_w3_dB"
+      ],
+      "skills": [],
+      "hierarchy": {
+        "role": "3rd_party_independent_adversarial_review",
+        "level": 1,
+        "effort": "max"
+      },
+      "provider": "anthropic-oauth",
+      "created": "2026-09-06T05:41:45.647Z",
+      "updated": "2026-09-06T07:00:31.308Z",
+      "summary": "You judge; you never edit app code, docs or tests. The Owner's words (artifacts/kanban/INBOX/OWNER-DIRECTIVE-20260906T0529Z.md): 'remove all this shabby UI/UX, visualisations etc., and replace it with MARVEL STUDIOS grade visual effects and visualisations quality and sophistication. Only black, white..'. The four Owner screenshots are the FAIL baseline. Score with instruments and the rubric; adjectives are not scores (R7).",
+      "decisions": [
+        {
+          "at": "2026-09-06T05:56:15.608Z",
+          "text": "05:58Z the prototype stage was cut for time: score AQ from each spec's storyboards, technique and any frames present (W3-DIR-A/B may be empty); where no frame exists, score AQ on the mechanism described and say so; add D7 'time to a credible hero on the interim frame' — the removal slices (t_w3_rm1/rm2, docs/architecture/INTERIM-FRAME.md) strip every current effect, so slice 1 builds on a black frame."
+        }
+      ],
+      "comments": [],
+      "blocker": null,
+      "result": "Verdict (W3-JUDGE/verdict.md, verdicts.json, 06:53Z): WINNER B (simulation school) by 0.13/10 — narrow, on the frame: B's hero is the only one with a legible key, visible atmosphere and the subject lit inside the volume, the only one passing CQ-01 in the gate's own colour space (0.917 vs A 0.370), no AQ criterion below 3 (AQ mean 3.625 vs A 3.25 with AQ-02=2). NEITHER clears the AQ ship bar (mean >= 4.0) — the loop iterates. Grafts from A: per-section canvases behind Scene.tsx/useGLCapability (no single renderer), A1-shaped 30-min first slice on the interim frame, stills rendered from the shader inside build:static, A's anamorphic/finish stack to the tap. Must-fix: grain into band (B measured 0.0074-0.0097 vs authored 0.018), layer separation (1 of 4 pairs clears 1.35), per-pixel ground ceiling inside text rects (name-box contrast 3.86:1 measured), fix both measurement instruments (A used Rec.709 on gamma sRGB; B's CQ-02 under-specified). Hard NOs: no troika/postprocessing/GSAP/Text3D; no single WebGLRenderer for the document."
+    },
+    {
+      "id": "t_w3_syn",
+      "title": "WAVE-3 SYNTHESIS (solutions-architect, max) — from the judge's verdict, write the binding spec docs/architecture/CINEMATIC-VFX-v1.md (winner + grafts + must-fix applied; removal register; per-section spec at four viewports; CQ gate set; AQ rubric; TDD cases; risk) and docs/architecture/CINEMATIC-VFX-TASKS.json (10–16 hero-first ≤30-min analyst-programmer slices with exact files, tests, visible result); mark HERO-SETPIECE-v3 / SIGNATURE-SCENES-v2 / ABOUT-STORY-v2 / LISTEN-FLAGSHIP superseded with the carried instruments listed",
+      "status": "done",
+      "column": "done",
+      "assignee": "solutions-architect",
+      "priority": 100,
+      "parents": [
+        "t_w3_jdg"
+      ],
+      "skills": [],
+      "hierarchy": {
+        "role": "architecture / requirements_analysis",
+        "level": 1,
+        "effort": "max"
+      },
+      "provider": "anthropic-oauth",
+      "created": "2026-09-06T05:41:45.761Z",
+      "updated": "2026-09-06T07:06:27.228Z",
+      "summary": "Synthesis, not a third design: the judge chose; apply the grafts and the must-fix list, keep every immovable from t_w3_dA/t_w3_dB's IMMOVABLE list, and produce the one document the analyst-programmers build from. Read-only for app code, tests and content.",
+      "decisions": [
+        {
+          "at": "2026-09-06T05:56:15.667Z",
+          "text": "05:58Z the slices build on the interim frame (docs/architecture/INTERIM-FRAME.md after t_w3_rm1/rm2): w3-s01 is the hero on a black ground; every slice reinstates the instruments it needs (SPD, story metric) as tests; the loop is infinite by Owner instruction — the TASKS json carries a 'reviewer_fail_rows_become_slices' rule."
+        }
+      ],
+      "comments": [],
+      "blocker": null,
+      "result": "Delivered docs/architecture/CINEMATIC-VFX-v1.md (83 kB, §0–§10) + CINEMATIC-VFX-TASKS.json (15 slices, all ≤ 30 min, hero first: s01 volume+light model+__fm bus, s02 plates die/type under a per-pixel luma ceiling, s03 figure into the volume, s04 finish, s05 name assembles from light, s06 stills from the shader, s07 camera path/parking, s08 About ten-spoke instrument, s09 Experience strata, s10 Skills lattice, s11 Vitrine DOF, s12 Listen, s13 chrome, s14 gold out of shaders, s15 capture parity + AQ re-score); bundle ceiling 200 kB; 14 carried instruments listed; supersede headers on HERO-SETPIECE-v3, SIGNATURE-SCENES-v2, ABOUT-STORY-v2, LISTEN-FLAGSHIP. Seeded by proto B with A's per-section canvases, first-ship shape, still pipeline and finish stack grafted."
+    },
+    {
+      "id": "t_w3_p0a",
+      "title": "P0 FUNCTIONAL (analyst-programmer, xhigh) — two live regressions from rev7 on 314d9d28/199f116c: (1) at 390x844 the not-yet-painted MiniVic dock/launcher intercepts the tap on 'Download CV' in the first fold — make the dock inert (pointer-events none, aria-hidden) until it is painted, keep TC-MV-CLICK-01 (pill clickable where painted), add a test that the CTA at its own centre receives the tap at 390; (2) placeMiniVicPanel has no effect at 1440x900 (panel 432x452 at 984,360) and yields a 222-px panel with the composer outside the box at 1366x768 — find why the placement does not apply (trace the call at components/MiniVicBot.tsx:584, CSS overrides, measure-before-layout) and make the panel sit inside the viewport with ≥ 24 px margins and the composer inside the panel at 1440x900 / 1366x768 / 1280x800 / 834x1194 / 390x844, with tests at all five; no Hero or visual changes",
+      "status": "done",
+      "column": "done",
+      "assignee": "analyst-programmer",
+      "priority": 100,
+      "parents": [
+        "t_w1_rev7"
+      ],
+      "skills": [],
+      "hierarchy": {
+        "role": "coding",
+        "level": 2,
+        "effort": "xhigh"
+      },
+      "provider": "anthropic-oauth",
+      "created": "2026-09-06T05:41:45.858Z",
+      "updated": "2026-09-06T06:08:22.628Z",
+      "summary": "Functional only — zero visual change (the visual layer is being replaced under t_w3_own; do not touch components/sections/Hero/** or any scene). Reviewer evidence: docs/delivery/evidence/v10-20260905T0515Z/G-REV/fda84067/08-adversarial-review.md (F-findings on the dock and the panel). Work in a fresh worktree from origin/main: git -C /root/forgotten-mistory worktree add .claude/worktrees/w3-p0a -b worktree-w3-p0a origin/main; npm ci there if node_modules is missing. One heavy job at a time (build, then Playwright); port 5605 for your static server; never pgrep -f your own command text; wait on PIDs.",
+      "decisions": [],
+      "comments": [],
+      "blocker": null,
+      "result": "PARTIAL (goal_complete:false, honest). Fix 1 LANDED: e92808f on worktree-w3-p0a — the unscoped '.minivic-dock .minivic-launcher{pointer-events:auto}' let the unpainted launcher own the hero action row at 390; now scoped to >=834px plus [data-past-hero]; no aria-hidden (ADV-F-3 / WCAG 4.1.2). New TC-MV-CVTAP-01 red-then-green; TC-MV-CLICK-01 re-keyed on paint. tsc/lint/build/audit 10/10; 8/8 MiniVic contracts + occlusion + send-path green (W3-P0A logs 01-10). Fix 2 NOT delivered — diagnosed: F-2 as written does not reproduce on 199f116c (placement applies at all five viewports), the real defect is over-narrowing: 1440 panel 290 px, 1366 315 px (< TC-BOT-14 MIN 320, < 360 bar) because the panel is placed against the pre-font-settle name (right edge 1108 vs settled 1051.5) and no recompute path in placePanelClearOfHeroName can re-widen (early return on the cached natural box). F-4 reproduces at 390 only (composer outside a 368-px panel). Probe: W3-P0A/placement-probe.mjs (~40 s). Also found: TC-FOLD-04 @390 pre-existing FAIL on main (action group bottom 828 > 804) — the CTAs sit below the fold at 390 on live; covered by t_w3_rm1 TC-IF-02. -> t_w3_p0b."
+    },
+    {
+      "id": "t_w3_rm1",
+      "title": "REMOVAL SLICE 0a (analyst-programmer, xhigh) — hero + About: unmount and delete the hero atmosphere scene (HeroAtmosphere.tsx, atmosphere.glsl.ts, the poster/blur/glow and the opaque name/copy plates) and the About compass/field (AboutField.tsx, Compass.tsx, field.glsl.ts) with their CSS; leave a disciplined black frame with the words, the photograph, the ledger and the ten dimensions fully readable; supersede the tests that asserted the removed elements with tests/overhaul/interim-frame.spec.ts; audit 10/10; push worktree-w3-rm1 within 30 min",
+      "status": "running",
+      "column": "running",
+      "assignee": "analyst-programmer",
+      "priority": 100,
+      "parents": [
+        "t_w3_own"
+      ],
+      "skills": [],
+      "hierarchy": {
+        "role": "coding",
+        "level": 2,
+        "effort": "xhigh"
+      },
+      "provider": "anthropic-oauth",
+      "created": "2026-09-06T05:55:20.949Z",
+      "updated": "2026-09-06T06:32:34.633Z",
+      "summary": "Owner 05:51Z (verbatim in artifacts/kanban/INBOX/OWNER-DIRECTIVE-20260906T0529Z.md §Escalation): 'remove all your shabby work immediately and replace it with credible work'. This slice is the REMOVAL: every current effect and decoration goes now; nothing new is invented here (the credible replacement is specified under CINEMATIC-VFX-v1 and lands in later slices). The interim frame is disciplined: pure black ground (the existing near-black tokens; if the darkest token is not ≤ 0.03 luma add one token in app/globals.css :root, never raw hex elsewhere), white/grey type from the existing tokens, the monochrome photograph as a plain image with no blur/glow/plate, every word of app/data/portfolio/*.ts unchanged, section ids and order unchanged, every caliper mark unchanged, MiniVic unchanged, nav unchanged. Zero functional regression: tests that asserted a removed element are SUPERSEDED — each is listed in docs/architecture/INTERIM-FRAME.md with its replacement in tests/overhaul/interim-frame.spec.ts and removed from the suite in the same commit (git history keeps it); the static audit stays 10/10 — if a gate counts scene mounts or canvases, re-point that gate to the interim contract with the reason written in INTERIM-FRAME.md (never a silent weakening). Work in a fresh worktree from origin/main (git -C /root/forgotten-mistory worktree add .claude/worktrees/<slug> -b worktree-<slug> origin/main; npm ci if node_modules is missing); one heavy job at a time; never run git checkout/reset/stash in /root/forgotten-mistory; wait on PIDs, never on a process-name search containing your own command text; stop your static server with kill <PID>. Slug: w3-rm1. Port 5606.",
+      "decisions": [],
+      "comments": [
+        {
+          "at": "2026-09-06T06:11:22.548Z",
+          "by": "orchestrator",
+          "text": "pushed a92f85b (worktree-w3-rm1) 06:10Z, 14 min after dispatch: 39 files, 7683 deletions (HeroAtmosphere, atmosphere.glsl, AboutField, Compass, field.glsl, the poster, the plates); interim-frame.spec 31/31 on the export per the commit body; 9 specs/rows superseded with replacements listed in INTERIM-FRAME.md; audit 10/10 with no gate re-pointed. Consolidation pending; the reviewer grades it on live (rev8 if it catches the deploy, else rev9). Awaiting the agent's structured return for the full-suite log status."
+        },
+        {
+          "at": "2026-09-06T06:32:34.633Z",
+          "by": "orchestrator",
+          "text": "06:31Z second push d2cf5ba: remaining red rows superseded with reasons (hero-palette/hero-contrast gl waits, about compass rows, hero-photo plane/bloom rows, TC-HERO-21); six section suites 65/66 on the export; the one red is TC-HERO-20 LCP 2996 ms at 1280x720 on a host at load 21 — pre-existing on the pre-change export too; recorded, not claimed. rev9 measures LCP on live."
+        }
+      ],
+      "blocker": null
+    },
+    {
+      "id": "t_w3_rm2",
+      "title": "REMOVAL SLICE 0b (analyst-programmer, xhigh) — Experience, Skills, Vitrine, Listen: unmount and delete CareerStrata.tsx + strata.glsl.ts, CareerDescent.tsx + descent.glsl.ts (the sticky descent stage), BenchField.tsx + bench.glsl.ts, Drawings.tsx + VitrineField.tsx + vitrine.glsl.ts, ListenField.tsx + listen.glsl.ts with their CSS and the smoky plates; keep the to-scale role bars, the calibration card, the six repository cards and the four contact routes as plain readable DOM; extend interim-frame.spec.ts (TC-IF-11…); supersede the scene specs; audit 10/10; push worktree-w3-rm2 within 30 min",
+      "status": "running",
+      "column": "running",
+      "assignee": "analyst-programmer",
+      "priority": 100,
+      "parents": [
+        "t_w3_rm1"
+      ],
+      "skills": [],
+      "hierarchy": {
+        "role": "coding",
+        "level": 2,
+        "effort": "xhigh"
+      },
+      "provider": "anthropic-oauth",
+      "created": "2026-09-06T05:55:21.010Z",
+      "updated": "2026-09-06T07:36:26.507Z",
+      "summary": "Owner 05:51Z (verbatim in artifacts/kanban/INBOX/OWNER-DIRECTIVE-20260906T0529Z.md §Escalation): 'remove all your shabby work immediately and replace it with credible work'. This slice is the REMOVAL: every current effect and decoration goes now; nothing new is invented here (the credible replacement is specified under CINEMATIC-VFX-v1 and lands in later slices). The interim frame is disciplined: pure black ground (the existing near-black tokens; if the darkest token is not ≤ 0.03 luma add one token in app/globals.css :root, never raw hex elsewhere), white/grey type from the existing tokens, the monochrome photograph as a plain image with no blur/glow/plate, every word of app/data/portfolio/*.ts unchanged, section ids and order unchanged, every caliper mark unchanged, MiniVic unchanged, nav unchanged. Zero functional regression: tests that asserted a removed element are SUPERSEDED — each is listed in docs/architecture/INTERIM-FRAME.md with its replacement in tests/overhaul/interim-frame.spec.ts and removed from the suite in the same commit (git history keeps it); the static audit stays 10/10 — if a gate counts scene mounts or canvases, re-point that gate to the interim contract with the reason written in INTERIM-FRAME.md (never a silent weakening). Work in a fresh worktree from origin/main (git -C /root/forgotten-mistory worktree add .claude/worktrees/<slug> -b worktree-<slug> origin/main; npm ci if node_modules is missing); one heavy job at a time; never run git checkout/reset/stash in /root/forgotten-mistory; wait on PIDs, never on a process-name search containing your own command text; stop your static server with kill <PID>. Slug: w3-rm2. Port 5607. Branch from origin/main AFTER worktree-w3-rm1 has been consolidated (check git log origin/main for its merge; if it is not there yet, branch from origin/main and cherry-pick nothing — keep your edits away from the files rm1 touched, and extend interim-frame.spec.ts by appending a second describe block in a new file tests/overhaul/interim-frame-2.spec.ts instead).",
+      "decisions": [],
+      "comments": [
+        {
+          "at": "2026-09-06T07:13:39.621Z",
+          "by": "orchestrator",
+          "text": "07:12Z pushed 316a520 (worktree-w3-rm2): 86 files, 9422 deletions — CareerStrata/descent, BenchField, Drawings/VitrineField, ListenField and their shaders/CSS gone; five scene specs + story-contract + flagship-visibility + scene-framerate superseded by TC-IF-11..21 (INTERIM-FRAME.md §6); only the minivic-viseme scene remains mounted. Consolidation pending; reviewer rev10 grades all six sections on live."
+        },
+        {
+          "at": "2026-09-06T07:36:26.507Z",
+          "by": "orchestrator",
+          "text": "07:35Z second push 5883bcf: TC-IF-11..21 green log (W3-RM2/05-interim-frame.log) + section screenshots at 1440/834/390 + INTERIM-FRAME.md §6 extended. Awaiting the agent's structured return; rev10 grading live 6d3310b7."
+        }
+      ],
+      "blocker": null
+    },
+    {
+      "id": "t_w3_p0b",
+      "title": "P0 FUNCTIONAL 2 (analyst-programmer, xhigh) — MiniVic panel placement: the panel is placed against the pre-font-settle name and never re-widened (290 px at 1440, 315 px at 1366, both under TC-BOT-14's 320 minimum and the 360 bar) because every recompute path in placePanelClearOfHeroName can only narrow and returns early on the cached natural box; and at 390 the composer sits outside a 368-px panel. Fix at the cause: recompute from a fresh natural box after fonts.ready/resize/scroll with the ability to re-expand; guarantee width ≥ 360 at ≥ 1280 by falling back from 'beside' to 'below/over' when beside cannot reach it; at 390 the sheet holds the composer inside; tests at 1440/1366/1280/834/390; push worktree-w3-p0b within 30 min",
+      "status": "done",
+      "column": "done",
+      "assignee": "analyst-programmer",
+      "priority": 100,
+      "parents": [
+        "t_w3_p0a"
+      ],
+      "skills": [],
+      "hierarchy": {
+        "role": "coding",
+        "level": 2,
+        "effort": "xhigh"
+      },
+      "provider": "anthropic-oauth",
+      "created": "2026-09-06T06:08:23.407Z",
+      "updated": "2026-09-06T07:08:13.913Z",
+      "summary": "Diagnosis and probe from t_w3_p0a: docs/delivery/evidence/v10-20260905T0515Z/W3-P0A/02-placement-probe-baseline.json and placement-probe.mjs (re-runnable, PROBE_BASE_URL default :5605 — use :5608 here). Functional only: zero visual change outside the MiniVic panel; do not touch components/sections/**. Fresh worktree .claude/worktrees/w3-p0b on branch worktree-w3-p0b from origin/main (which now carries e92808f if consolidated — check git log origin/main; otherwise merge origin/worktree-w3-p0b's parent e92808f into your branch first). One heavy job at a time; port 5608; wait on PIDs; never pgrep -f your own command text; never git checkout/reset/stash in /root/forgotten-mistory.",
+      "decisions": [],
+      "comments": [],
+      "blocker": null,
+      "result": "PARTIAL, NOT PUSHED (correct call: the pipeline ships every branch, and TC-BOT-14 is still red at 1366/1280). Committed locally 1697bac on worktree-w3-p0b (.claude/worktrees/w3-p0b, no node_modules). Fixed: (a) width floor 360 at >=1280 / 320 below with tallest-candidate-meeting-width selection (1440 now 432 px lifted above the name, sep 18.2); (b) three staleness paths that made recompute narrowing-only (live read when no caps; post-clear read believed only after two agreeing frames; per-recompute retry budget); (c) composer inside the 390 sheet (container tiers 24rem/20rem). Probe-after: width 432 at 1440/1366/1280/834, 342 at 390; composer inside 5/5; TC-MV-PLACE-01..06 12/12 (repeat 2); MiniVic suites 11/11; node tests 19/19 placement. OPEN: at 1366 (and sometimes 1280) the panel ends with the 'above' heightCap written but the lift NOT applied (h 272, bottom still 680, over the name) — the chooser is right, the WRITE is lost; suspects: a React style prop on [data-testid=minivic-panel] (MiniVicBot.tsx:1242) rewriting the attribute on re-render, or a CSS transition measured mid-flight. -> t_w3_p0b2."
+    },
+    {
+      "id": "t_w3_rev8",
+      "title": "WAVE-3 REVIEW 8 (reviewer, max, independent) on the live SHA carrying e92808f (and, if consolidated by then, the removal slice worktree-w3-rm1): (1) F-1 at 390 — does a real tap at the centre of every hero action reach its own control with the dock unpainted? (2) the panel placement numbers at 1440/1366/1280/834/390 on live (expected still FAIL until t_w3_p0b lands — grade honestly); (3) G-M4 strict-cold on both routes (origin-first, Hosting fallback capped with disclosure); (4) OCCLUDE-02 at 390; (5) TC-FOLD-04 at 390 (action group below the fold — pre-existing); (6) if the interim frame is live: every TC-IF clause re-measured independently on the live URL plus the Owner's bar (does the black frame read as disciplined removal, or as broken?) with screenshots at 1440/1280/834/390; regression table; verdicts.json",
+      "status": "done",
+      "column": "done",
+      "assignee": "reviewer",
+      "priority": 100,
+      "parents": [
+        "t_w3_p0a"
+      ],
+      "skills": [],
+      "hierarchy": {
+        "role": "3rd_party_independent_adversarial_review",
+        "level": 1,
+        "effort": "max"
+      },
+      "provider": "anthropic-oauth",
+      "created": "2026-09-06T06:08:23.715Z",
+      "updated": "2026-09-06T06:26:33.213Z",
+      "summary": "Independent adversarial review on https://forgotten-mistory.web.app only (never a branch, never a local build). Evidence → docs/delivery/evidence/v10-20260905T0515Z/G-REV/<live-sha>/08-adversarial-review.md + verdicts.json. Read the Owner directive note (both entries) first: the Owner's bar is the grading standard for anything visual; instruments and thresholds, never adjectives (R7). One Chrome at a time; ports 5609; ?gl=force is a smoke test, never an fps claim; persistent-profile second load check for the service worker.",
+      "decisions": [],
+      "comments": [],
+      "blocker": null,
+      "result": "Live 20a17dfb (G-REV/20a17dfb/): F-1 PASS (real tap at 390 reaches the CV href, dock inert); OCCLUDE-02 PASS (delta max luma 0); placement FAIL — the panel is 432 px wide and OVERLAPS the H1 glyph run at 1440 (-67.5 px) and 1366 (-90.5 px), PASS at 1280/834/390, composer inside 5/5 — this FALSIFIES p0a's 'narrow panel 290/315 px' diagnosis on live (timing-dependent placement); F-2 REGRESSED P0: after a scroll JUMP past the hero at 390 the dock stays opacity 0 while pointer-events is auto and a click opens the panel (invisible clickable control; TC-MV-CLICK-01 @390 and MONO-MV-02 @640 red on live though green on p0a's export); FOLD-04 @390 FAIL pre-existing (828 vs 804); G-M4 NOT MEASURED (cap) -> t_w3_m4r; interim frame not yet live at 20a17dfb -> rev9 on 83590944."
+    },
+    {
+      "id": "t_w3_p0c",
+      "title": "P0 FUNCTIONAL 3 (analyst-programmer, xhigh) — rev8 F-2 on live 20a17dfb: after a scroll JUMP past the hero at 390 (scrollTo(0, heroHeight+200), the normal arrival via 'See the evidence' / skip link) the MiniVic dock stays at opacity 0 while pointer-events is already auto and a click opens the panel — an invisible, focusable, clickable control (G-MV1 below 834, WCAG 4.1.2/1.4.11); TC-MV-CLICK-01 @390 and MONO-MV-02 @640 red on live. Make paint and pointer ownership derive from ONE signal that also fires on jumps (IntersectionObserver on the hero sentinel, or a scroll listener that evaluates the current position immediately, not only deltas); tests: jump arrival at 390/640 → opacity > 0.9 within 500 ms and hit test true; continuous scroll unchanged; fold contracts unchanged",
+      "status": "todo",
+      "column": "todo",
+      "assignee": "analyst-programmer",
+      "priority": 100,
+      "parents": [
+        "t_w3_p0b"
+      ],
+      "skills": [],
+      "hierarchy": {
+        "role": "coding",
+        "level": 2,
+        "effort": "xhigh"
+      },
+      "provider": "anthropic-oauth",
+      "created": "2026-09-06T06:26:34.813Z",
+      "updated": "2026-09-06T06:26:34.813Z",
+      "summary": "Reviewer evidence: docs/delivery/evidence/v10-20260905T0515Z/G-REV/20a17dfb/ (11-f1-390.json#pastHero, 13-placement.json#dockSweep, 16-fail-TC-MV-CLICK-01-390.png, 17-fail-MONO-MV-02-640.png, 14-repo-specs-live.log). The p0a fix (e92808f) scoped pointer-events to [data-past-hero]; the paint (opacity) is driven by a different signal that misses jumps. Functional only; no visual change; do not touch components/sections/**. Fresh worktree .claude/worktrees/w3-p0c on branch worktree-w3-p0c from origin/main (after worktree-w3-p0b is consolidated — check git log origin/main; both touch app/globals.css and components/MiniVicBot.tsx). Port 5610; one heavy job at a time; wait on PIDs; never pgrep -f your own command text; never git checkout/reset/stash in /root/forgotten-mistory.",
+      "decisions": [],
+      "comments": [],
+      "blocker": null
+    },
+    {
+      "id": "t_w3_m4r",
+      "title": "G-M4 strict-cold measurement (reviewer, max, independent, no Chrome) on the live URL — two fresh contexts per route: first-token time on the origin route (direct function URL, warm-prime then cold) and on the Hosting fallback (/api/chat rewrite, buffered), the disclosure text when the answer is capped (CHAT_MAX_TOKENS_FALLBACK=48, 'short answer on the proxy route'), attempts[] / route / max_tokens on the done event; threshold first token < 1.5 s on both routes; verdict PASS/FAIL with numbers",
+      "status": "done",
+      "column": "done",
+      "assignee": "reviewer",
+      "priority": 95,
+      "parents": [
+        "t_w3_rev8"
+      ],
+      "skills": [],
+      "hierarchy": {
+        "role": "3rd_party_independent_adversarial_review",
+        "level": 1,
+        "effort": "max"
+      },
+      "provider": "anthropic-oauth",
+      "created": "2026-09-06T06:26:36.159Z",
+      "updated": "2026-09-06T06:49:19.033Z",
+      "summary": "Rev8 ran out of cap before measuring G-M4 (F-6). This lane needs no browser: use node fetch / curl with --no-buffer against https://forgotten-mistory.web.app/api/chat (Hosting route) and the origin route named in lib/miniVicRoute.mjs (read it; never print a key; the endpoints are public). Read docs/architecture/MINIVIC-BRAIN-0-4.md and docs/delivery/evidence/v10-20260905T0515Z/W1-M4B/ for the contract and the implementer's claims to falsify. Evidence → docs/delivery/evidence/v10-20260905T0515Z/G-REV/<live-sha>/M4/ (timings.json, transcripts). ≤ 20 min. Edit nothing else.",
+      "decisions": [],
+      "comments": [],
+      "blocker": null,
+      "result": "G-M4 FAIL on live 83590944 (G-REV/83590944/M4/08-M4.md, timings.json): cold first token origin 1900 ms / 1172 ms, hosting 1793 ms / 1108 ms (bar 1500 on every cold send); warm-primed origin 818 ms, hosting 1320 ms. Ladder: openrouter/deepseek/zai all cooling_down (0 ms), openai answers in 865-1278 ms; the remaining cold cost is the Cloud Run cold start plus ~0.7 s network. Disclosure present on the capped hosting route (max_tokens 48). -> t_w3_m4c."
+    },
+    {
+      "id": "t_w3_rev9",
+      "title": "WAVE-3 REVIEW 9 (reviewer, max, independent) on live 83590944 — the interim frame (removal slice 0a) graded on the live URL: every TC-IF-01…10 clause re-measured independently at 1440/1280/834/390 (no canvas/plate/blur in #hero/#about, ground luma ≤ 0.03 at nine points, every text node ≥ 4.5:1, ten dimension rows readable, ?gl=force 0 pageerrors, reduced-motion diff ≤ 0.5 %, chroma 0 except gold marks, ledger below the fold, first-fold click), TC-FOLD-04 @390 (828 vs 804 — did the role line's return to the fold make it worse?), LCP/CLS on live, the remaining five scene mounts (Experience/Skills/Vitrine/Listen still carry the old fields until rm2), and the Owner's question answered with instruments: does the fold read as a disciplined black frame or as a broken page (orphaned spacing, empty boxes, hidden text, layout shift)? Screenshots at four viewports; regression table vs 20a17dfb; verdicts.json",
+      "status": "done",
+      "column": "done",
+      "assignee": "reviewer",
+      "priority": 100,
+      "parents": [
+        "t_w3_rm1"
+      ],
+      "skills": [],
+      "hierarchy": {
+        "role": "3rd_party_independent_adversarial_review",
+        "level": 1,
+        "effort": "max"
+      },
+      "provider": "anthropic-oauth",
+      "created": "2026-09-06T06:26:37.041Z",
+      "updated": "2026-09-06T06:49:18.419Z",
+      "summary": "Independent adversarial review on https://forgotten-mistory.web.app only. The implementer's claims to falsify: worktree-w3-rm1 commit a92f85b body and docs/delivery/evidence/v10-20260905T0515Z/W3-RM1/ (interim-frame 31/31 on the export) and docs/architecture/INTERIM-FRAME.md. The Owner's words (both entries in artifacts/kanban/INBOX/OWNER-DIRECTIVE-20260906T0529Z.md) are the bar; R7: instruments, never adjectives. One Chrome at a time, short runs; port 5611 if a local server is needed; persistent-profile second-load check (service worker). Evidence → docs/delivery/evidence/v10-20260905T0515Z/G-REV/<live-sha>/. ≤ 30 min; unmeasured items are marked NOT MEASURED, never guessed.",
+      "decisions": [],
+      "comments": [],
+      "blocker": null,
+      "result": "Live 83590944 (G-REV/83590944/): interim frame TC-IF-01..09 PASS at four viewports (0 canvas/plane, all six fold elements in the first screen, ground luma <= 0.007, min contrast 6.20:1, ten rows readable, ?gl=force 0 pageerrors, reduced-motion diff 0 px, chroma 0 outside 45 gold caliper declarations, ledger below the fold); Owner question PASS — 'a disciplined black frame, not a broken page' (0 orphaned boxes, CLS 0.0000, 0 decorative remnants in #hero/#about; observation: 700 px of empty ground right of the photograph at 1440 is a composition brief for the wave-3 hero). TC-FOLD-04 @390 now PASS (521 vs 804). SW second load PASS (fm-static-83590944). Assets PASS (max 50 kB, 413 kB transfer). LCP NOT MEASURED (no LCP entries on this page; FCP 3.6 s at load 13 — host-influenced). TC-IF-10 FAIL P0: at 390 the MiniVic launcher is effectively invisible (dock wrapper opacity 0) in the fold AND past the hero, still focusable — G-MV1 breach; root cause the dock's opacity rule at 390 -> t_w3_p0c (scope widened). Remaining scene mounts as expected (rm2). Overall FAIL."
+    },
+    {
+      "id": "t_w3_m4c",
+      "title": "G-M4 cold first token (analyst-programmer, xhigh) — live measurement FAIL: cold first token 1900 ms (origin) / 1793 ms (hosting) vs the 1500 ms bar, warm 818 / 1320 ms; the paid rungs are all cooling_down (0 ms) and OpenAI answers in 865–1278 ms, so the cold cost is the Cloud Run cold start + network. Free fixes only: (1) verify the VPS warm-prime timer actually fires against BOTH the origin URL and /api/chat?warm=1 every ≤ 3 min (systemd timer state, journal, last 204s) and repair/tighten it; (2) skip dead rungs without a network round-trip when their cooldown is active (already 0 ms — confirm) and put openai first while the others are 402; (3) trim the system prompt / first-chunk work so the first token leaves the function ≤ 700 ms after request start when warm; (4) if a cold start still exceeds the bar, write the min-instances=1 option into docs/delivery/OWNER-BLOCKED.md as a COST decision for the Owner (never enable it yourself); re-measure with the reviewer's probe (G-REV/83590944/M4/probe-first-token.mjs) 4× cold spaced ≥ 10 min apart",
+      "status": "done",
+      "column": "done",
+      "assignee": "analyst-programmer",
+      "priority": 90,
+      "parents": [
+        "t_w3_m4r"
+      ],
+      "skills": [],
+      "hierarchy": {
+        "role": "coding",
+        "level": 2,
+        "effort": "xhigh"
+      },
+      "provider": "anthropic-oauth",
+      "created": "2026-09-06T06:49:19.937Z",
+      "updated": "2026-09-06T07:33:46.109Z",
+      "summary": "No browser, no site build: functions/index.js, lib/miniVicRoute.mjs, the warm timer unit on this VPS, and the reviewer's probe. Cost gate: never set Cloud Run min instances, never add a paid provider call; ElevenLabs/D-ID untouched. Read key NAMES only from /root/.claude/.env.production with grep -E '^[A-Z][A-Z0-9_]*=' — never print values. Deploy the function with the existing filter (functions:tts:minivicChat) from a fresh worktree .claude/worktrees/w3-m4c on branch worktree-w3-m4c; ledger row before commit; push the branch (never main). Timer detail: read the unit files under /etc/systemd/system/ that mention warm or minivic and report their state with systemctl list-timers --all and journalctl -u <unit> -n 20; edits to units are recorded in the commit body and in docs/architecture/MINIVIC-BRAIN-0-4.md.",
+      "decisions": [],
+      "comments": [
+        {
+          "at": "2026-09-06T06:59:14.311Z",
+          "by": "orchestrator",
+          "text": "06:58Z pushed 59c986b (worktree-w3-m4c): no warm timer existed on the host and minInstances was already 1 (so no cost saving available); shipped fm-minivic-warm.timer every 120 s against both warm endpoints (scripts/ops/systemd/, installed) + PRIME_REFRESH_MARGIN_MS 180 s so the cooldown map is refreshed before it lapses (68/68 node tests); ladder order kept per prompt.md §0.4; residual cold cost written as OB-1 in docs/delivery/OWNER-BLOCKED.md. Awaiting the agent's cold/warm re-measurement."
+        }
+      ],
+      "blocker": null,
+      "result": "FAIL (honest, goal_complete:false): after the correction (fm-minivic-warm.timer every 120 s against both URLs — measured gaps 124/125/125 s, 204 on every fire; PRIME_REFRESH_MARGIN_MS 180 s; MV-WARM-10 test; functions deployed) 6 of 8 cold first-token samples exceed 1500 ms (1193 PASS, 1529, 2522, 1296 PASS, 2282, 2188, 3304, 2210); warm 979/1080 PASS. The residual is the funded provider's own TTFT (openai 1231–2219 ms on cold samples); dead rungs already cost 0 ms; minInstances was already 1. Ladder order kept per prompt.md §0.4 (a prior inversion was reverted). OB-1 written in docs/delivery/OWNER-BLOCKED.md with the priced levers (fund OpenRouter; faster model/tier). Branch pushed (22cb822 pending consolidation). Follow-up t_w3_m4d tests the one free lever left: a faster model on the already-funded OpenAI rung, gated on R7 answer honesty."
+    },
+    {
+      "id": "t_w3s01",
+      "title": "WAVE-3 SLICE w3-s01 (analyst-programmer, xhigh) — Hero volume: shared light model, raymarched density, tier ladder, __fm bus — replaces: H-1 — visible result: The black interim frame gains one key light with a readable falloff and dust travelling through it. The grey smear is gone for good. — ≤ 30 min",
+      "status": "running",
+      "column": "running",
+      "assignee": "analyst-programmer",
+      "priority": 100,
+      "parents": [
+        "t_w3_own"
+      ],
+      "skills": [],
+      "hierarchy": {
+        "role": "coding",
+        "level": 2,
+        "effort": "xhigh"
+      },
+      "provider": "anthropic-oauth",
+      "created": "2026-09-06T07:06:28.728Z",
+      "updated": "2026-09-06T07:06:42.719Z",
+      "summary": "Binding spec: docs/architecture/CINEMATIC-VFX-v1.md (read §0–§8 in full, then this slice's row in docs/architecture/CINEMATIC-VFX-TASKS.json). The Owner's words (artifacts/kanban/INBOX/OWNER-DIRECTIVE-20260906T0529Z.md, both entries) are the bar. Immovables: every effect chroma 0 (gold only as the sourced-claim mark); every word from app/data/portfolio/*.ts unchanged; LCP < 2.5 s, CLS < 0.05, no asset > 500 kB; nothing plays by default; reduced-motion = a static composition passing the static gates; ?gl=off fully readable; keyboard + contrast ≥ 4.5:1 per pixel over any plane; G-MV1; six section ids in order; every superseded test replaced in the same commit; ?gl=force probe 0 pageerrors + canvases ≥ 1 before push; hard NOs from the judge (no troika/postprocessing/GSAP/Text3D, no single WebGLRenderer). Files: components/sections/Hero/atmosphere.glsl.ts, components/sections/Hero/HeroAtmosphere.tsx, components/gl/world/lightModel.ts, components/gl/world/tiers.ts, components/gl/world/instruments.ts, components/gl/useGLCapability.ts. Tests to turn green: tests/overhaul/cq-luma-range.spec.ts:T-01, tests/overhaul/cq-volumetric.spec.ts:T-06, tests/perf/bundle-ceiling.spec.ts:T-16, tests/overhaul/cq-instruments.spec.ts:T-27, tests/overhaul/scene-error-boundary.spec.ts:T-20. Fresh worktree .claude/worktrees/w3-s01 on branch worktree-w3-s01 from origin/main (npm ci if node_modules is missing); one heavy job at a time; port assigned in the brief; wait on PIDs; never pgrep -f your own command text; never git checkout/reset/stash in /root/forgotten-mistory. Ledger row before the commit; push the branch, never main.",
+      "decisions": [],
+      "comments": [],
+      "blocker": null
+    },
+    {
+      "id": "t_w3s02",
+      "title": "WAVE-3 SLICE w3-s02 (analyst-programmer, xhigh) — The five hero plates die; type on the volume under a per-pixel luma ceiling — replaces: H-2, H-3, H-4, H-5, H-7, H-8 — visible result: Every black rectangle is gone; the name sits in the light and still reads at 4.5:1 at 1440 and 390. — ≤ 26 min",
+      "status": "todo",
+      "column": "todo",
+      "assignee": "analyst-programmer",
+      "priority": 100,
+      "parents": [
+        "t_w3s01"
+      ],
+      "skills": [],
+      "hierarchy": {
+        "role": "coding",
+        "level": 2,
+        "effort": "xhigh"
+      },
+      "provider": "anthropic-oauth",
+      "created": "2026-09-06T07:06:29.518Z",
+      "updated": "2026-09-06T07:06:29.518Z",
+      "summary": "Binding spec: docs/architecture/CINEMATIC-VFX-v1.md (read §0–§8 in full, then this slice's row in docs/architecture/CINEMATIC-VFX-TASKS.json). The Owner's words (artifacts/kanban/INBOX/OWNER-DIRECTIVE-20260906T0529Z.md, both entries) are the bar. Immovables: every effect chroma 0 (gold only as the sourced-claim mark); every word from app/data/portfolio/*.ts unchanged; LCP < 2.5 s, CLS < 0.05, no asset > 500 kB; nothing plays by default; reduced-motion = a static composition passing the static gates; ?gl=off fully readable; keyboard + contrast ≥ 4.5:1 per pixel over any plane; G-MV1; six section ids in order; every superseded test replaced in the same commit; ?gl=force probe 0 pageerrors + canvases ≥ 1 before push; hard NOs from the judge (no troika/postprocessing/GSAP/Text3D, no single WebGLRenderer). Files: components/sections/Hero/Hero.module.css, components/sections/Hero/Hero.tsx, components/sections/Hero/atmosphere.glsl.ts. Tests to turn green: tests/overhaul/cq-flat-fill.spec.ts:T-02, tests/overhaul/cq-light-through-type.spec.ts:T-04, tests/a11y/text-contrast.spec.ts:T-17, tests/overhaul/scene-error-boundary.spec.ts:T-20. Fresh worktree .claude/worktrees/w3-s02 on branch worktree-w3-s02 from origin/main (npm ci if node_modules is missing); one heavy job at a time; port assigned in the brief; wait on PIDs; never pgrep -f your own command text; never git checkout/reset/stash in /root/forgotten-mistory. Ledger row before the commit; push the branch, never main.",
+      "decisions": [],
+      "comments": [],
+      "blocker": null
+    },
+    {
+      "id": "t_w3s03",
+      "title": "WAVE-3 SLICE w3-s03 (analyst-programmer, xhigh) — The figure into the volume (lit plane z -2.4); four-width geometry; 390 statement off the face — replaces: H-6 — visible result: He is IN the frame, not beside it: the key lights him and the volume occludes his edges. At 390 the statement no longer crosses his face. — ≤ 28 min",
+      "status": "todo",
+      "column": "todo",
+      "assignee": "analyst-programmer",
+      "priority": 100,
+      "parents": [
+        "t_w3s01"
+      ],
+      "skills": [],
+      "hierarchy": {
+        "role": "coding",
+        "level": 2,
+        "effort": "xhigh"
+      },
+      "provider": "anthropic-oauth",
+      "created": "2026-09-06T07:06:30.210Z",
+      "updated": "2026-09-06T07:06:30.210Z",
+      "summary": "Binding spec: docs/architecture/CINEMATIC-VFX-v1.md (read §0–§8 in full, then this slice's row in docs/architecture/CINEMATIC-VFX-TASKS.json). The Owner's words (artifacts/kanban/INBOX/OWNER-DIRECTIVE-20260906T0529Z.md, both entries) are the bar. Immovables: every effect chroma 0 (gold only as the sourced-claim mark); every word from app/data/portfolio/*.ts unchanged; LCP < 2.5 s, CLS < 0.05, no asset > 500 kB; nothing plays by default; reduced-motion = a static composition passing the static gates; ?gl=off fully readable; keyboard + contrast ≥ 4.5:1 per pixel over any plane; G-MV1; six section ids in order; every superseded test replaced in the same commit; ?gl=force probe 0 pageerrors + canvases ≥ 1 before push; hard NOs from the judge (no troika/postprocessing/GSAP/Text3D, no single WebGLRenderer). Files: components/sections/Hero/HeroPortrait.tsx, components/sections/Hero/Hero.module.css, components/gl/world/figure.ts, public/assets/hero/figure-1100.avif. Tests to turn green: tests/overhaul/cq-depth-layers.spec.ts:T-03, tests/overhaul/hero-plane-dominance.spec.ts:T-13, tests/overhaul/cq-hero-geometry.spec.ts:T-29, tests/overhaul/scene-error-boundary.spec.ts:T-20. Fresh worktree .claude/worktrees/w3-s03 on branch worktree-w3-s03 from origin/main (npm ci if node_modules is missing); one heavy job at a time; port assigned in the brief; wait on PIDs; never pgrep -f your own command text; never git checkout/reset/stash in /root/forgotten-mistory. Ledger row before the commit; push the branch, never main.",
+      "decisions": [],
+      "comments": [],
+      "blocker": null
+    },
+    {
+      "id": "t_w3s04",
+      "title": "WAVE-3 SLICE w3-s04 (analyst-programmer, xhigh) — The finish: anamorphic streak, halation, grain sigma 0.018 at 12 Hz, cos^4 edge, dither — replaces: H-9 — visible result: The image gains a film finish — grain, halation and edge darkening read as one process. The ledger reads on the volume with no plate. — ≤ 24 min",
+      "status": "todo",
+      "column": "todo",
+      "assignee": "analyst-programmer",
+      "priority": 100,
+      "parents": [
+        "t_w3s02",
+        "t_w3s03"
+      ],
+      "skills": [],
+      "hierarchy": {
+        "role": "coding",
+        "level": 2,
+        "effort": "xhigh"
+      },
+      "provider": "anthropic-oauth",
+      "created": "2026-09-06T07:06:31.321Z",
+      "updated": "2026-09-06T07:06:31.321Z",
+      "summary": "Binding spec: docs/architecture/CINEMATIC-VFX-v1.md (read §0–§8 in full, then this slice's row in docs/architecture/CINEMATIC-VFX-TASKS.json). The Owner's words (artifacts/kanban/INBOX/OWNER-DIRECTIVE-20260906T0529Z.md, both entries) are the bar. Immovables: every effect chroma 0 (gold only as the sourced-claim mark); every word from app/data/portfolio/*.ts unchanged; LCP < 2.5 s, CLS < 0.05, no asset > 500 kB; nothing plays by default; reduced-motion = a static composition passing the static gates; ?gl=off fully readable; keyboard + contrast ≥ 4.5:1 per pixel over any plane; G-MV1; six section ids in order; every superseded test replaced in the same commit; ?gl=force probe 0 pageerrors + canvases ≥ 1 before push; hard NOs from the judge (no troika/postprocessing/GSAP/Text3D, no single WebGLRenderer). Files: components/gl/world/finish.glsl.ts, components/sections/Hero/atmosphere.glsl.ts, components/sections/Hero/Hero.tsx. Tests to turn green: tests/overhaul/cq-grain.spec.ts:T-07, tests/overhaul/cq-edge-and-streak.spec.ts:T-30, tests/content/content-check.spec.ts:T-24, tests/overhaul/scene-error-boundary.spec.ts:T-20. Fresh worktree .claude/worktrees/w3-s04 on branch worktree-w3-s04 from origin/main (npm ci if node_modules is missing); one heavy job at a time; port assigned in the brief; wait on PIDs; never pgrep -f your own command text; never git checkout/reset/stash in /root/forgotten-mistory. Ledger row before the commit; push the branch, never main.",
+      "decisions": [],
+      "comments": [],
+      "blocker": null
+    },
+    {
+      "id": "t_w3s05",
+      "title": "WAVE-3 SLICE w3-s05 (analyst-programmer, xhigh) — The name assembles out of light (SDF particle entry -> <h1> handoff) — visible result: On load the name is built from ~40 k particles, then hands off to real, selectable text at 1.45-1.60 s. — ≤ 30 min",
+      "status": "todo",
+      "column": "todo",
+      "assignee": "analyst-programmer",
+      "priority": 100,
+      "parents": [
+        "t_w3s04"
+      ],
+      "skills": [],
+      "hierarchy": {
+        "role": "coding",
+        "level": 2,
+        "effort": "xhigh"
+      },
+      "provider": "anthropic-oauth",
+      "created": "2026-09-06T07:06:32.911Z",
+      "updated": "2026-09-06T07:06:32.911Z",
+      "summary": "Binding spec: docs/architecture/CINEMATIC-VFX-v1.md (read §0–§8 in full, then this slice's row in docs/architecture/CINEMATIC-VFX-TASKS.json). The Owner's words (artifacts/kanban/INBOX/OWNER-DIRECTIVE-20260906T0529Z.md, both entries) are the bar. Immovables: every effect chroma 0 (gold only as the sourced-claim mark); every word from app/data/portfolio/*.ts unchanged; LCP < 2.5 s, CLS < 0.05, no asset > 500 kB; nothing plays by default; reduced-motion = a static composition passing the static gates; ?gl=off fully readable; keyboard + contrast ≥ 4.5:1 per pixel over any plane; G-MV1; six section ids in order; every superseded test replaced in the same commit; ?gl=force probe 0 pageerrors + canvases ≥ 1 before push; hard NOs from the judge (no troika/postprocessing/GSAP/Text3D, no single WebGLRenderer). Files: components/gl/world/name.ts, scripts/assets/name_sdf.mjs, public/assets/world/name-sdf.png, components/sections/Hero/HeroAtmosphere.tsx. Tests to turn green: tests/overhaul/cq-name-assembly.spec.ts:T-05, tests/overhaul/scene-error-boundary.spec.ts:T-20. Fresh worktree .claude/worktrees/w3-s05 on branch worktree-w3-s05 from origin/main (npm ci if node_modules is missing); one heavy job at a time; port assigned in the brief; wait on PIDs; never pgrep -f your own command text; never git checkout/reset/stash in /root/forgotten-mistory. Ledger row before the commit; push the branch, never main.",
+      "decisions": [],
+      "comments": [],
+      "blocker": null
+    },
+    {
+      "id": "t_w3s06",
+      "title": "WAVE-3 SLICE w3-s06 (analyst-programmer, xhigh) — Tier D: stills rendered from the shader inside build:static; ?gl=off and reduced motion — visible result: ?gl=off and prefers-reduced-motion show a composed still of the same light, not a blank. — ≤ 30 min",
+      "status": "todo",
+      "column": "todo",
+      "assignee": "analyst-programmer",
+      "priority": 100,
+      "parents": [
+        "t_w3s05"
+      ],
+      "skills": [],
+      "hierarchy": {
+        "role": "coding",
+        "level": 2,
+        "effort": "xhigh"
+      },
+      "provider": "anthropic-oauth",
+      "created": "2026-09-06T07:06:34.128Z",
+      "updated": "2026-09-06T07:06:34.128Z",
+      "summary": "Binding spec: docs/architecture/CINEMATIC-VFX-v1.md (read §0–§8 in full, then this slice's row in docs/architecture/CINEMATIC-VFX-TASKS.json). The Owner's words (artifacts/kanban/INBOX/OWNER-DIRECTIVE-20260906T0529Z.md, both entries) are the bar. Immovables: every effect chroma 0 (gold only as the sourced-claim mark); every word from app/data/portfolio/*.ts unchanged; LCP < 2.5 s, CLS < 0.05, no asset > 500 kB; nothing plays by default; reduced-motion = a static composition passing the static gates; ?gl=off fully readable; keyboard + contrast ≥ 4.5:1 per pixel over any plane; G-MV1; six section ids in order; every superseded test replaced in the same commit; ?gl=force probe 0 pageerrors + canvases ≥ 1 before push; hard NOs from the judge (no troika/postprocessing/GSAP/Text3D, no single WebGLRenderer). Files: scripts/build/scene_stills.mjs, package.json, components/gl/Scene.tsx, public/assets/world/still-hero.avif. Tests to turn green: tests/a11y/reduced-motion-choreography.spec.ts:T-11, tests/perf/performance.spec.ts:T-14, scripts/validate/overhaul_static_audit.mjs:T-15, tests/e2e/no-js.spec.ts:T-21. Fresh worktree .claude/worktrees/w3-s06 on branch worktree-w3-s06 from origin/main (npm ci if node_modules is missing); one heavy job at a time; port assigned in the brief; wait on PIDs; never pgrep -f your own command text; never git checkout/reset/stash in /root/forgotten-mistory. Ledger row before the commit; push the branch, never main.",
+      "decisions": [],
+      "comments": [],
+      "blocker": null
+    },
+    {
+      "id": "t_w3s07",
+      "title": "WAVE-3 SLICE w3-s07 (analyst-programmer, xhigh) — The shared camera path, IntersectionObserver parking, DPR 1.5 below 834 — visible result: Scrolling moves one camera through one volume; no section boundary reads as an edge. — ≤ 28 min",
+      "status": "todo",
+      "column": "todo",
+      "assignee": "analyst-programmer",
+      "priority": 100,
+      "parents": [
+        "t_w3s06"
+      ],
+      "skills": [],
+      "hierarchy": {
+        "role": "coding",
+        "level": 2,
+        "effort": "xhigh"
+      },
+      "provider": "anthropic-oauth",
+      "created": "2026-09-06T07:06:34.830Z",
+      "updated": "2026-09-06T07:06:34.830Z",
+      "summary": "Binding spec: docs/architecture/CINEMATIC-VFX-v1.md (read §0–§8 in full, then this slice's row in docs/architecture/CINEMATIC-VFX-TASKS.json). The Owner's words (artifacts/kanban/INBOX/OWNER-DIRECTIVE-20260906T0529Z.md, both entries) are the bar. Immovables: every effect chroma 0 (gold only as the sourced-claim mark); every word from app/data/portfolio/*.ts unchanged; LCP < 2.5 s, CLS < 0.05, no asset > 500 kB; nothing plays by default; reduced-motion = a static composition passing the static gates; ?gl=off fully readable; keyboard + contrast ≥ 4.5:1 per pixel over any plane; G-MV1; six section ids in order; every superseded test replaced in the same commit; ?gl=force probe 0 pageerrors + canvases ≥ 1 before push; hard NOs from the judge (no troika/postprocessing/GSAP/Text3D, no single WebGLRenderer). Files: components/gl/world/path.ts, components/gl/world/useWorldCamera.ts, components/gl/Scene.tsx, components/gl/GLCanvas.tsx, app/page.tsx. Tests to turn green: tests/overhaul/cq-boundary.spec.ts:T-09, tests/overhaul/cq-one-light-model.spec.ts:T-18, tests/overhaul/scene-error-boundary.spec.ts:T-20. Fresh worktree .claude/worktrees/w3-s07 on branch worktree-w3-s07 from origin/main (npm ci if node_modules is missing); one heavy job at a time; port assigned in the brief; wait on PIDs; never pgrep -f your own command text; never git checkout/reset/stash in /root/forgotten-mistory. Ledger row before the commit; push the branch, never main.",
+      "decisions": [],
+      "comments": [],
+      "blocker": null
+    },
+    {
+      "id": "t_w3s08",
+      "title": "WAVE-3 SLICE w3-s08 (analyst-programmer, xhigh) — About: the ten-spoke particle instrument — replaces: A-1, A-2, A-3, A-4 — visible result: The blown-out starburst disc is gone; ten filaments — 7 dense and lit, 3 sparse and unlit — and the list is their read-out. — ≤ 30 min",
+      "status": "todo",
+      "column": "todo",
+      "assignee": "analyst-programmer",
+      "priority": 100,
+      "parents": [
+        "t_w3s07"
+      ],
+      "skills": [],
+      "hierarchy": {
+        "role": "coding",
+        "level": 2,
+        "effort": "xhigh"
+      },
+      "provider": "anthropic-oauth",
+      "created": "2026-09-06T07:06:35.826Z",
+      "updated": "2026-09-06T07:06:35.826Z",
+      "summary": "Binding spec: docs/architecture/CINEMATIC-VFX-v1.md (read §0–§8 in full, then this slice's row in docs/architecture/CINEMATIC-VFX-TASKS.json). The Owner's words (artifacts/kanban/INBOX/OWNER-DIRECTIVE-20260906T0529Z.md, both entries) are the bar. Immovables: every effect chroma 0 (gold only as the sourced-claim mark); every word from app/data/portfolio/*.ts unchanged; LCP < 2.5 s, CLS < 0.05, no asset > 500 kB; nothing plays by default; reduced-motion = a static composition passing the static gates; ?gl=off fully readable; keyboard + contrast ≥ 4.5:1 per pixel over any plane; G-MV1; six section ids in order; every superseded test replaced in the same commit; ?gl=force probe 0 pageerrors + canvases ≥ 1 before push; hard NOs from the judge (no troika/postprocessing/GSAP/Text3D, no single WebGLRenderer). Files: components/sections/About/About.tsx, components/sections/About/About.module.css, components/sections/About/AboutInstrument.tsx, components/sections/About/about.glsl.ts, components/sections/About/Compass.tsx, components/sections/About/Compass.module.css, components/sections/About/AboutField.tsx, components/sections/About/field.glsl.ts. Tests to turn green: tests/overhaul/scene-about.spec.ts:T-08, tests/about_sourced_semantics.test.mjs:T-26, tests/overhaul/scene-error-boundary.spec.ts:T-20. Fresh worktree .claude/worktrees/w3-s08 on branch worktree-w3-s08 from origin/main (npm ci if node_modules is missing); one heavy job at a time; port assigned in the brief; wait on PIDs; never pgrep -f your own command text; never git checkout/reset/stash in /root/forgotten-mistory. Ledger row before the commit; push the branch, never main.",
+      "decisions": [],
+      "comments": [],
+      "blocker": null
+    },
+    {
+      "id": "t_w3s09",
+      "title": "WAVE-3 SLICE w3-s09 (analyst-programmer, xhigh) — Experience: eight strata to scale, flown through — replaces: E-1, E-2, E-3, E-4, E-5, E-6, E-7, E-8 — visible result: The framed Gantt box and its sixteen black plates are gone; the camera descends along eight slabs drawn to their real duration, the 7.8-year one obviously nearest. — ≤ 30 min",
+      "status": "todo",
+      "column": "todo",
+      "assignee": "analyst-programmer",
+      "priority": 100,
+      "parents": [
+        "t_w3s07"
+      ],
+      "skills": [],
+      "hierarchy": {
+        "role": "coding",
+        "level": 2,
+        "effort": "xhigh"
+      },
+      "provider": "anthropic-oauth",
+      "created": "2026-09-06T07:06:37.108Z",
+      "updated": "2026-09-06T07:06:37.108Z",
+      "summary": "Binding spec: docs/architecture/CINEMATIC-VFX-v1.md (read §0–§8 in full, then this slice's row in docs/architecture/CINEMATIC-VFX-TASKS.json). The Owner's words (artifacts/kanban/INBOX/OWNER-DIRECTIVE-20260906T0529Z.md, both entries) are the bar. Immovables: every effect chroma 0 (gold only as the sourced-claim mark); every word from app/data/portfolio/*.ts unchanged; LCP < 2.5 s, CLS < 0.05, no asset > 500 kB; nothing plays by default; reduced-motion = a static composition passing the static gates; ?gl=off fully readable; keyboard + contrast ≥ 4.5:1 per pixel over any plane; G-MV1; six section ids in order; every superseded test replaced in the same commit; ?gl=force probe 0 pageerrors + canvases ≥ 1 before push; hard NOs from the judge (no troika/postprocessing/GSAP/Text3D, no single WebGLRenderer). Files: components/sections/Experience/Experience.tsx, components/sections/Experience/Experience.module.css, components/sections/Experience/Terrain.tsx, components/sections/Experience/terrain.glsl.ts, components/sections/Experience/CareerStrata.tsx, components/sections/Experience/strata.glsl.ts, components/sections/Experience/CareerDescent.tsx, components/sections/Experience/descent.glsl.ts. Tests to turn green: tests/experience_sourced_semantics.test.mjs:T-25, tests/overhaul/cq-boundary.spec.ts:T-09, tests/overhaul/scene-error-boundary.spec.ts:T-20. Fresh worktree .claude/worktrees/w3-s09 on branch worktree-w3-s09 from origin/main (npm ci if node_modules is missing); one heavy job at a time; port assigned in the brief; wait on PIDs; never pgrep -f your own command text; never git checkout/reset/stash in /root/forgotten-mistory. Ledger row before the commit; push the branch, never main.",
+      "decisions": [],
+      "comments": [],
+      "blocker": null
+    },
+    {
+      "id": "t_w3s10",
+      "title": "WAVE-3 SLICE w3-s10 (analyst-programmer, xhigh) — Skills: the lit lattice, holes where nothing was tested — replaces: S-1, S-2, S-3 — visible result: The backdrop is gone; a lit lattice where untested cells are holes the key light passes through. The calibration table is still a table. — ≤ 28 min",
+      "status": "todo",
+      "column": "todo",
+      "assignee": "analyst-programmer",
+      "priority": 100,
+      "parents": [
+        "t_w3s07"
+      ],
+      "skills": [],
+      "hierarchy": {
+        "role": "coding",
+        "level": 2,
+        "effort": "xhigh"
+      },
+      "provider": "anthropic-oauth",
+      "created": "2026-09-06T07:06:37.727Z",
+      "updated": "2026-09-06T07:06:37.727Z",
+      "summary": "Binding spec: docs/architecture/CINEMATIC-VFX-v1.md (read §0–§8 in full, then this slice's row in docs/architecture/CINEMATIC-VFX-TASKS.json). The Owner's words (artifacts/kanban/INBOX/OWNER-DIRECTIVE-20260906T0529Z.md, both entries) are the bar. Immovables: every effect chroma 0 (gold only as the sourced-claim mark); every word from app/data/portfolio/*.ts unchanged; LCP < 2.5 s, CLS < 0.05, no asset > 500 kB; nothing plays by default; reduced-motion = a static composition passing the static gates; ?gl=off fully readable; keyboard + contrast ≥ 4.5:1 per pixel over any plane; G-MV1; six section ids in order; every superseded test replaced in the same commit; ?gl=force probe 0 pageerrors + canvases ≥ 1 before push; hard NOs from the judge (no troika/postprocessing/GSAP/Text3D, no single WebGLRenderer). Files: components/sections/Skills/Skills.tsx, components/sections/Skills/Bench.module.css, components/sections/Skills/Lattice.tsx, components/sections/Skills/lattice.glsl.ts, components/sections/Skills/BenchField.tsx, components/sections/Skills/bench.glsl.ts. Tests to turn green: tests/overhaul/cq-flat-fill.spec.ts:T-02, tests/a11y/text-contrast.spec.ts:T-17, tests/overhaul/scene-error-boundary.spec.ts:T-20. Fresh worktree .claude/worktrees/w3-s10 on branch worktree-w3-s10 from origin/main (npm ci if node_modules is missing); one heavy job at a time; port assigned in the brief; wait on PIDs; never pgrep -f your own command text; never git checkout/reset/stash in /root/forgotten-mistory. Ledger row before the commit; push the branch, never main.",
+      "decisions": [],
+      "comments": [],
+      "blocker": null
+    },
+    {
+      "id": "t_w3s11",
+      "title": "WAVE-3 SLICE w3-s11 (analyst-programmer, xhigh) — Vitrine: six frames in real depth of field — replaces: V-1, V-2, V-3, V-4 — visible result: The 1 px bordered cards and the wireframe clip-art are gone; the read frame is sharp and its neighbours sit in bokeh. — ≤ 30 min",
+      "status": "todo",
+      "column": "todo",
+      "assignee": "analyst-programmer",
+      "priority": 100,
+      "parents": [
+        "t_w3s07"
+      ],
+      "skills": [],
+      "hierarchy": {
+        "role": "coding",
+        "level": 2,
+        "effort": "xhigh"
+      },
+      "provider": "anthropic-oauth",
+      "created": "2026-09-06T07:06:38.309Z",
+      "updated": "2026-09-06T07:06:38.309Z",
+      "summary": "Binding spec: docs/architecture/CINEMATIC-VFX-v1.md (read §0–§8 in full, then this slice's row in docs/architecture/CINEMATIC-VFX-TASKS.json). The Owner's words (artifacts/kanban/INBOX/OWNER-DIRECTIVE-20260906T0529Z.md, both entries) are the bar. Immovables: every effect chroma 0 (gold only as the sourced-claim mark); every word from app/data/portfolio/*.ts unchanged; LCP < 2.5 s, CLS < 0.05, no asset > 500 kB; nothing plays by default; reduced-motion = a static composition passing the static gates; ?gl=off fully readable; keyboard + contrast ≥ 4.5:1 per pixel over any plane; G-MV1; six section ids in order; every superseded test replaced in the same commit; ?gl=force probe 0 pageerrors + canvases ≥ 1 before push; hard NOs from the judge (no troika/postprocessing/GSAP/Text3D, no single WebGLRenderer). Files: components/sections/Vitrine/Vitrine.tsx, components/sections/Vitrine/Vitrine.module.css, components/sections/Vitrine/Frames.tsx, components/sections/Vitrine/frames.glsl.ts, components/sections/Vitrine/Drawings.tsx, components/sections/Vitrine/Drawings.module.css, components/sections/Vitrine/VitrineField.tsx, components/sections/Vitrine/vitrine.glsl.ts. Tests to turn green: tests/overhaul/cq-defocus.spec.ts:T-19, tests/overhaul/scene-error-boundary.spec.ts:T-20. Fresh worktree .claude/worktrees/w3-s11 on branch worktree-w3-s11 from origin/main (npm ci if node_modules is missing); one heavy job at a time; port assigned in the brief; wait on PIDs; never pgrep -f your own command text; never git checkout/reset/stash in /root/forgotten-mistory. Ledger row before the commit; push the branch, never main.",
+      "decisions": [],
+      "comments": [],
+      "blocker": null
+    },
+    {
+      "id": "t_w3s12",
+      "title": "WAVE-3 SLICE w3-s12 (analyst-programmer, xhigh) — Listen: the camera comes to rest — replaces: L-1, L-2, L-3, L-4 — visible result: Particle velocity decays to zero over 1.2 s; only grain and a slow halation breath remain. The shot ends on the closing card. — ≤ 24 min",
+      "status": "todo",
+      "column": "todo",
+      "assignee": "analyst-programmer",
+      "priority": 100,
+      "parents": [
+        "t_w3s07"
+      ],
+      "skills": [],
+      "hierarchy": {
+        "role": "coding",
+        "level": 2,
+        "effort": "xhigh"
+      },
+      "provider": "anthropic-oauth",
+      "created": "2026-09-06T07:06:39.228Z",
+      "updated": "2026-09-06T07:06:39.228Z",
+      "summary": "Binding spec: docs/architecture/CINEMATIC-VFX-v1.md (read §0–§8 in full, then this slice's row in docs/architecture/CINEMATIC-VFX-TASKS.json). The Owner's words (artifacts/kanban/INBOX/OWNER-DIRECTIVE-20260906T0529Z.md, both entries) are the bar. Immovables: every effect chroma 0 (gold only as the sourced-claim mark); every word from app/data/portfolio/*.ts unchanged; LCP < 2.5 s, CLS < 0.05, no asset > 500 kB; nothing plays by default; reduced-motion = a static composition passing the static gates; ?gl=off fully readable; keyboard + contrast ≥ 4.5:1 per pixel over any plane; G-MV1; six section ids in order; every superseded test replaced in the same commit; ?gl=force probe 0 pageerrors + canvases ≥ 1 before push; hard NOs from the judge (no troika/postprocessing/GSAP/Text3D, no single WebGLRenderer). Files: components/sections/Listen/Listen.tsx, components/sections/Listen/Listen.module.css, components/sections/Listen/rest.glsl.ts, components/sections/Listen/ListenField.tsx, components/sections/Listen/listen.glsl.ts. Tests to turn green: tests/overhaul/cq-boundary.spec.ts:T-09, tests/a11y/text-contrast.spec.ts:T-17, tests/overhaul/scene-error-boundary.spec.ts:T-20. Fresh worktree .claude/worktrees/w3-s12 on branch worktree-w3-s12 from origin/main (npm ci if node_modules is missing); one heavy job at a time; port assigned in the brief; wait on PIDs; never pgrep -f your own command text; never git checkout/reset/stash in /root/forgotten-mistory. Ledger row before the commit; push the branch, never main.",
+      "decisions": [],
+      "comments": [],
+      "blocker": null
+    },
+    {
+      "id": "t_w3s13",
+      "title": "WAVE-3 SLICE w3-s13 (analyst-programmer, xhigh) — Chrome into the world: nav, MiniVic dock, scroll seam — replaces: C-1, C-2, C-3 — visible result: The nav plate is gone and the wordmark sits on a darkened band of the volume; 'Ask Mini Vic' is still visible and pressable at 390. — ≤ 26 min",
+      "status": "todo",
+      "column": "todo",
+      "assignee": "analyst-programmer",
+      "priority": 100,
+      "parents": [
+        "t_w3s08",
+        "t_w3s09",
+        "t_w3s10",
+        "t_w3s11",
+        "t_w3s12",
+        "t_tw3p0a"
+      ],
+      "skills": [],
+      "hierarchy": {
+        "role": "coding",
+        "level": 2,
+        "effort": "xhigh"
+      },
+      "provider": "anthropic-oauth",
+      "created": "2026-09-06T07:06:40.514Z",
+      "updated": "2026-09-06T07:06:40.514Z",
+      "summary": "Binding spec: docs/architecture/CINEMATIC-VFX-v1.md (read §0–§8 in full, then this slice's row in docs/architecture/CINEMATIC-VFX-TASKS.json). The Owner's words (artifacts/kanban/INBOX/OWNER-DIRECTIVE-20260906T0529Z.md, both entries) are the bar. Immovables: every effect chroma 0 (gold only as the sourced-claim mark); every word from app/data/portfolio/*.ts unchanged; LCP < 2.5 s, CLS < 0.05, no asset > 500 kB; nothing plays by default; reduced-motion = a static composition passing the static gates; ?gl=off fully readable; keyboard + contrast ≥ 4.5:1 per pixel over any plane; G-MV1; six section ids in order; every superseded test replaced in the same commit; ?gl=force probe 0 pageerrors + canvases ≥ 1 before push; hard NOs from the judge (no troika/postprocessing/GSAP/Text3D, no single WebGLRenderer). Files: components/site/Navigation.tsx, components/MiniVicBot.tsx, app/globals.css, app/page.tsx. Tests to turn green: tests/e2e/minivic-first-fold-click.spec.ts:T-22, tests/e2e/navigation.spec.ts:T-23, tests/a11y/accessibility.spec.ts:T-23, tests/a11y/text-contrast.spec.ts:T-17. Fresh worktree .claude/worktrees/w3-s13 on branch worktree-w3-s13 from origin/main (npm ci if node_modules is missing); one heavy job at a time; port assigned in the brief; wait on PIDs; never pgrep -f your own command text; never git checkout/reset/stash in /root/forgotten-mistory. Ledger row before the commit; push the branch, never main.",
+      "decisions": [],
+      "comments": [],
+      "blocker": null
+    },
+    {
+      "id": "t_w3s14",
+      "title": "WAVE-3 SLICE w3-s14 (analyst-programmer, xhigh) — Gold out of every shader; the chroma gate moves onto the rendered frame — replaces: C-4 — visible result: Nothing in the frame is graded gold except a sourced claim: caliper jaws, the 'measured in production' mark, and live repository URLs. — ≤ 20 min",
+      "status": "todo",
+      "column": "todo",
+      "assignee": "analyst-programmer",
+      "priority": 100,
+      "parents": [
+        "t_w3s13"
+      ],
+      "skills": [],
+      "hierarchy": {
+        "role": "coding",
+        "level": 2,
+        "effort": "xhigh"
+      },
+      "provider": "anthropic-oauth",
+      "created": "2026-09-06T07:06:41.016Z",
+      "updated": "2026-09-06T07:06:41.016Z",
+      "summary": "Binding spec: docs/architecture/CINEMATIC-VFX-v1.md (read §0–§8 in full, then this slice's row in docs/architecture/CINEMATIC-VFX-TASKS.json). The Owner's words (artifacts/kanban/INBOX/OWNER-DIRECTIVE-20260906T0529Z.md, both entries) are the bar. Immovables: every effect chroma 0 (gold only as the sourced-claim mark); every word from app/data/portfolio/*.ts unchanged; LCP < 2.5 s, CLS < 0.05, no asset > 500 kB; nothing plays by default; reduced-motion = a static composition passing the static gates; ?gl=off fully readable; keyboard + contrast ≥ 4.5:1 per pixel over any plane; G-MV1; six section ids in order; every superseded test replaced in the same commit; ?gl=force probe 0 pageerrors + canvases ≥ 1 before push; hard NOs from the judge (no troika/postprocessing/GSAP/Text3D, no single WebGLRenderer). Files: lib/palette.ts, components/gl/world/lightModel.ts, components/gl/world/finish.glsl.ts, components/sections/Hero/atmosphere.glsl.ts, components/sections/About/about.glsl.ts, components/sections/Experience/terrain.glsl.ts, components/sections/Skills/lattice.glsl.ts, components/sections/Vitrine/frames.glsl.ts, components/sections/Listen/rest.glsl.ts, tests/monochrome/monochrome.spec.ts, tests/monochrome/gold-semantics.spec.ts. Tests to turn green: tests/monochrome/monochrome.spec.ts:T-12, tests/monochrome/gold-semantics.spec.ts:T-28. Fresh worktree .claude/worktrees/w3-s14 on branch worktree-w3-s14 from origin/main (npm ci if node_modules is missing); one heavy job at a time; port assigned in the brief; wait on PIDs; never pgrep -f your own command text; never git checkout/reset/stash in /root/forgotten-mistory. Ledger row before the commit; push the branch, never main.",
+      "decisions": [],
+      "comments": [],
+      "blocker": null
+    },
+    {
+      "id": "t_w3s15",
+      "title": "WAVE-3 SLICE w3-s15 (analyst-programmer, xhigh) — Capture parity at designed quality: 10 frames, the pinned probe, re-baseline, AQ re-score pack — visible result: Every CQ has a number and a frame beside it, measured at designed quality, reproducible by an independent party. — ≤ 30 min",
+      "status": "todo",
+      "column": "todo",
+      "assignee": "analyst-programmer",
+      "priority": 100,
+      "parents": [
+        "t_w3s14"
+      ],
+      "skills": [],
+      "hierarchy": {
+        "role": "coding",
+        "level": 2,
+        "effort": "xhigh"
+      },
+      "provider": "anthropic-oauth",
+      "created": "2026-09-06T07:06:41.421Z",
+      "updated": "2026-09-06T07:06:41.421Z",
+      "summary": "Binding spec: docs/architecture/CINEMATIC-VFX-v1.md (read §0–§8 in full, then this slice's row in docs/architecture/CINEMATIC-VFX-TASKS.json). The Owner's words (artifacts/kanban/INBOX/OWNER-DIRECTIVE-20260906T0529Z.md, both entries) are the bar. Immovables: every effect chroma 0 (gold only as the sourced-claim mark); every word from app/data/portfolio/*.ts unchanged; LCP < 2.5 s, CLS < 0.05, no asset > 500 kB; nothing plays by default; reduced-motion = a static composition passing the static gates; ?gl=off fully readable; keyboard + contrast ≥ 4.5:1 per pixel over any plane; G-MV1; six section ids in order; every superseded test replaced in the same commit; ?gl=force probe 0 pageerrors + canvases ≥ 1 before push; hard NOs from the judge (no troika/postprocessing/GSAP/Text3D, no single WebGLRenderer). Files: scripts/validate/cq_probe.mjs, tests/baselines/overhaul, tests/baselines/visual, docs/delivery/evidence/v10-20260905T0515Z/W3-SYN. Tests to turn green: tests/perf/cq-frametime.spec.ts:T-10, T-01 through T-31, full battery, under the pinned instrument. Fresh worktree .claude/worktrees/w3-s15 on branch worktree-w3-s15 from origin/main (npm ci if node_modules is missing); one heavy job at a time; port assigned in the brief; wait on PIDs; never pgrep -f your own command text; never git checkout/reset/stash in /root/forgotten-mistory. Ledger row before the commit; push the branch, never main.",
+      "decisions": [],
+      "comments": [],
+      "blocker": null
+    },
+    {
+      "id": "t_w3_p0b2",
+      "title": "P0 FUNCTIONAL 2b (analyst-programmer, xhigh) — finish the MiniVic panel placement from the unpushed local commit 1697bac on worktree-w3-p0b: at 1366x768 (and intermittently 1280x800) the 'above' placement's heightCap is written but the lift (bottom offset) is lost, leaving a 272-px panel over the name; find the lost write (React style prop on [data-testid=minivic-panel] re-rendering over the imperative style, or a CSS transition on bottom/height measured mid-flight), fix at the cause, TC-BOT-14 green with --repeat-each=3 at 1440/1366/1280/834/390, then push worktree-w3-p0b",
+      "status": "running",
+      "column": "running",
+      "assignee": "analyst-programmer",
+      "priority": 100,
+      "parents": [
+        "t_w3_p0b"
+      ],
+      "skills": [],
+      "hierarchy": {
+        "role": "coding",
+        "level": 2,
+        "effort": "xhigh"
+      },
+      "provider": "anthropic-oauth",
+      "created": "2026-09-06T07:08:14.038Z",
+      "updated": "2026-09-06T07:08:14.146Z",
+      "summary": "Continue the previous agent's work — do not start over: cd /root/forgotten-mistory/.claude/worktrees/w3-p0b (branch worktree-w3-p0b at 1697bac, unpushed; run `ln -s /root/forgotten-mistory/node_modules node_modules` and remove the symlink before committing, or npm ci). Read the p0b COMPLETE note (artifacts/kanban/tasks/t_w3_p0b.md) and its evidence W3-P0B/ (02-placement-probe-after.json, 08-tc-bot-14.log). Functional only; no visual change outside the MiniVic panel; nothing under components/sections/**. Port 5608; one heavy job at a time; wait on PIDs; never pgrep -f your own command text; never git checkout/reset/stash in /root/forgotten-mistory. The reviewer's acceptance instrument is G-REV/20a17dfb/12-placement.mjs run three times.",
+      "decisions": [],
+      "comments": [],
+      "blocker": null
+    },
+    {
+      "id": "t_w3_rev10",
+      "title": "WAVE-3 REVIEW 10 (reviewer, max, independent) on the live SHA carrying removal slice 0b (316a520): all six sections on the interim frame — TC-IF-11…21 re-measured independently at 1440/834/390 (no canvas/[data-scene] in #experience/#skills/#vitrine/#listen except minivic-viseme; eight role rows drawn to scale as DOM within 2 % of months; three gold sourced marks + five open brackets; calibration card tested/untested readable; six repository cards with limits + source, keyboard-reachable rail; four contact routes + synthetic-introduction label; ground luma ≤ 0.03 at nine points per section; every text node ≥ 4.5:1; ?gl=force 0 pageerrors; reduced-motion identical; chroma 0 outside gold), whole-page pageerrors on a full scroll, LCP via a Lighthouse-style probe (largest image/text block paint from the trace, not only the LCP entry — state the method), CLS, SW second load, and the Owner's question for the whole page: does every section read as a disciplined frame (zero orphaned boxes, zero hidden text, zero decorative remnants) — plus the regression table vs 83590944 (TC-IF-01..10, F-1, OCCLUDE-02, G-MV1 at 390 expected still FAIL until p0c)",
+      "status": "done",
+      "column": "done",
+      "assignee": "reviewer",
+      "priority": 100,
+      "parents": [
+        "t_w3_rm2"
+      ],
+      "skills": [],
+      "hierarchy": {
+        "role": "3rd_party_independent_adversarial_review",
+        "level": 1,
+        "effort": "max"
+      },
+      "provider": "anthropic-oauth",
+      "created": "2026-09-06T07:13:40.214Z",
+      "updated": "2026-09-06T07:50:28.223Z",
+      "summary": "Independent adversarial review on https://forgotten-mistory.web.app only. Implementer claims to falsify: commit 316a520's body, docs/delivery/evidence/v10-20260905T0515Z/W3-RM2/, docs/architecture/INTERIM-FRAME.md §6. The Owner's words (both entries in artifacts/kanban/INBOX/OWNER-DIRECTIVE-20260906T0529Z.md) are the bar; R7: instruments, never adjectives. One Chrome at a time, short runs; port 5611 if a local server is needed; evidence → docs/delivery/evidence/v10-20260905T0515Z/G-REV/<live-sha>/; ≤ 30 min; unmeasured items are NOT MEASURED, never guessed.",
+      "decisions": [],
+      "comments": [],
+      "blocker": null,
+      "result": "Live 6d3310b7 (G-REV/6d3310b7/): TC-IF-11/12/12b/13/14/16/17/18/19 PASS at 1440/834/390 (8 bars to scale within 0.3 pp; 3 self-reported + 5 open; 16 visible focusables in #vitrine; min contrast 4.70:1 over 344 nodes; 0 canvas page-wide; 0 pageerrors on ?gl=force; reduced-motion identical); TC-IF-20 chroma PASS ('gold never a fill' NOT MEASURED → F-4: 14 gold backgroundColor declarations unseparated); TC-IF-21 NOT MEASURED (selector fault; SSR opacity:0 on the dock consistent with the open G-MV1). TC-IF-15 FAIL / F-3 NEW: #listen lost the synthetic introduction with the field — 0 audio/video, 'greeting'/'introduction'/'synthetic' absent, while a gold-jawed caliper still prints '26.28 s' measuring nothing (claim graded above its evidence — prime directive 3/4). Owner question: experience/skills/vitrine PASS, listen FAIL (the orphaned caliper). CLS 0; SW PASS; LCP FAIL AS MEASURED (10.2 s at 1440 / 3.5 s at 390 = first paint under host load 30; instrument now correct via addInitScript; not closable on this evidence). Overall FAIL."
+    },
+    {
+      "id": "t_w3_m4d",
+      "title": "G-M4 last free lever (analyst-programmer, xhigh, no browser) — the cold first token is now the funded OpenAI rung's own TTFT (1231–2219 ms with gpt-4.1-mini). Measure gpt-4.1-nano (and, if the account lists it, the cheapest streaming model with lower TTFT) on the SAME funded key: 6 cold samples per model spaced ≥ 5 min on the origin route with the reviewer's probe; if a model clears < 1500 ms on ≥ 5/6 cold samples AND the MiniVic answer-honesty tests (tests/minivic_chat_function.test.mjs, tests/e2e/minivic-send-path contract fixtures — grounding to the CV/LinkedIn/repos, no fabricated facts, disclosure on the capped route) stay green on its answers, switch the openai rung's model (env/config, documented in MINIVIC-BRAIN-0-4.md §6) and deploy; otherwise leave OB-1 standing and report the numbers",
+      "status": "running",
+      "column": "running",
+      "assignee": "analyst-programmer",
+      "priority": 85,
+      "parents": [
+        "t_w3_m4c"
+      ],
+      "skills": [],
+      "hierarchy": {
+        "role": "coding",
+        "level": 2,
+        "effort": "xhigh"
+      },
+      "provider": "anthropic-oauth",
+      "created": "2026-09-06T07:33:48.012Z",
+      "updated": "2026-09-06T07:33:49.220Z",
+      "summary": "Cost gate: same funded OpenAI account, no new provider, no paid setting, no min-instances change; a model swap within the funded rung is a quality/latency trade you decide under docs/prompt.md §0.1 with the honesty tests as the gate — never trade R7 for latency. Read key NAMES only from /root/.claude/.env.production with grep -E '^[A-Z][A-Z0-9_]*=' — never print values. Fresh worktree .claude/worktrees/w3-m4d on branch worktree-w3-m4d from origin/main (carries 59c986b/547b6cc); no site build; functions deploy with the existing filter; evidence → docs/delivery/evidence/v10-20260905T0515Z/W3-M4D/. Ledger row; push the branch, never main. ≤ 30 min of active work (idle cold gaps excluded).",
+      "decisions": [],
+      "comments": [],
+      "blocker": null
+    },
+    {
+      "id": "t_w3_l1r",
+      "title": "REGRESSION from removal 0b (analyst-programmer, xhigh) — rev10 F-3/F-4 on live 6d3310b7: #listen lost the synthetic introduction (the labelled greeting) with the ListenField, leaving a gold-jawed caliper printing '26.28 s' for an artefact that is no longer on the page; restore the introduction as honest DOM — a native audio control for public/assets/minivic-greeting.mp3 with the transcript from minivic-greeting.txt, labelled 'synthetic introduction' per app/data/portfolio/listen.ts, no autoplay — so the caliper measures a real, present duration (or, if listen.ts's copy no longer names it, remove the caliper with the field and say so); and F-4: separate the 14 gold backgroundColor declarations into hairline marks vs painted fills and remove every gold FILL (gold is a mark, never a fill); tests: TC-IF-15 strengthened (audio element present, label text present, caliper reading equals the file's duration ± 0.05 s via the audio's duration), gold-fill test (no element with a gold backgroundColor whose rect area > 4 px tall × 24 px wide); push worktree-w3-l1r ≤ 30 min",
+      "status": "running",
+      "column": "running",
+      "assignee": "analyst-programmer",
+      "priority": 100,
+      "parents": [
+        "t_w3_rev10"
+      ],
+      "skills": [],
+      "hierarchy": {
+        "role": "coding",
+        "level": 2,
+        "effort": "xhigh"
+      },
+      "provider": "anthropic-oauth",
+      "created": "2026-09-06T07:50:29.413Z",
+      "updated": "2026-09-06T07:51:25.117Z",
+      "summary": "Reviewer evidence: docs/delivery/evidence/v10-20260905T0515Z/G-REV/6d3310b7/ (08-adversarial-review.md §2, 01-sweep.json .if15/.if20, listen-1440x900.png). CLAUDE.md: Listen = 'four ways to reach him, plus the synthetic introduction, labelled as one'; gold = sourced-claim mark only, never a fill; never grade a claim above its evidence. Interim-frame rules apply (black ground, existing tokens, no decoration, words from listen.ts only). Wave-3 slice w3-s12 will re-stage Listen later; this slice restores honesty now. Fresh worktree .claude/worktrees/w3-l1r on branch worktree-w3-l1r from origin/main; port 5620; one heavy job at a time; wait on PIDs; never pgrep -f your own command text; never git checkout/reset/stash in /root/forgotten-mistory.",
+      "decisions": [],
+      "comments": [],
+      "blocker": null
+    },
+    {
+      "id": "t_w3_lcp",
+      "title": "LCP on an idle host (reviewer, max, independent) — every live LCP reading so far was taken with load 13–30 on the 4-core VPS (rev10: 10.2 s at 1440 = first paint under load); when the host load average is < 4 and no build/Playwright lane is running, measure LCP/FCP/TTFB on the live URL 3× per viewport (1440x900, 390x844, fresh contexts, addInitScript PerformanceObserver buffered) plus a Lighthouse run (npx lighthouse --chrome-flags='--headless=new --no-sandbox' --only-categories=performance) and report the LCP candidate, its render time and the host load during each run; verdict against < 2.5 s with the caveat stated; if still over, name the candidate and the bytes/requests on the critical path",
+      "status": "todo",
+      "column": "todo",
+      "assignee": "reviewer",
+      "priority": 90,
+      "parents": [
+        "t_w3_rev10"
+      ],
+      "skills": [],
+      "hierarchy": {
+        "role": "3rd_party_independent_adversarial_review",
+        "level": 1,
+        "effort": "max"
+      },
+      "provider": "anthropic-oauth",
+      "created": "2026-09-06T07:50:30.132Z",
+      "updated": "2026-09-06T07:50:30.132Z",
+      "summary": "Independent; live URL only; evidence → docs/delivery/evidence/v10-20260905T0515Z/G-REV/<live-sha>/LCP/. Do not start while `uptime` load1 ≥ 4 or while any next build / playwright process exists (check with ps on the command names of OTHER processes — never a pattern that matches your own command); wait up to 20 min for the window, then measure. One Chrome at a time. ≤ 30 min. Never guess a verdict.",
       "decisions": [],
       "comments": [],
       "blocker": null

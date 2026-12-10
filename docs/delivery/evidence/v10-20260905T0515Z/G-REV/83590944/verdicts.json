@@ -1,0 +1,71 @@
+{
+  "task_id": "t_w3_rev9",
+  "reviewer": "rev-w3-9 (independent, effort max)",
+  "sha": "83590944",
+  "live_url": "https://forgotten-mistory.web.app",
+  "last_modified": "Sun, 06 Sep 2026 06:19:49 GMT",
+  "measured_at": "2026-09-06T06:27Z-06:58Z",
+  "viewports": ["1440x900", "1280x800", "834x1194", "390x844"],
+  "interim": {
+    "TC-IF-01": {"verdict": "PASS", "threshold": "0 canvas, 0 [data-scene], 0 [data-plane] inside #hero/#about", "measured": "0/0/0 at all four viewports; also 0 under ?gl=force", "evidence": "03-sweep.json .viewports[*].if01, 05-gl-rm-vitals.json .glForce_*"},
+    "TC-IF-02": {"verdict": "PASS", "threshold": "name + role + sentence + both actions + photograph wholly in the first screen; photograph filter:none; no plate behind a copy run", "measured": "all six wholly in fold at 1440/1280/834/390; img filter=none mask=none mixBlendMode=normal opacity=1; the only painted ground found on a copy run is the primary CTA's own pill rgb(246,246,246) (the button, not a plate)", "evidence": "03-sweep.json .viewports[*].if02"},
+    "TC-IF-03": {"verdict": "PASS", "threshold": "hero ground relative luminance <= 0.03 at nine points", "measured": "computed-ground max 0.00651 (1280) / 0.00304 (1440, 834, 390); rendered-pixel ground 16-20/255 => luma 0.00518-0.00700; pixel chroma 0 at every one of the 36 samples", "evidence": "03-sweep.json .viewports[*].if03 (points + pixelSamples)"},
+    "TC-IF-04": {"verdict": "PASS", "threshold": "every visible text node in #hero/#about >= 4.5:1", "measured": "78 text-bearing nodes per viewport, min ratio 6.20 at all four (rgb(144,144,144) on rgb(10,10,10)); 0 failures", "note": "the first pass reported one 1.0:1 row; that was an instrument fault (the element's OWN background was excluded). Corrected instrument in 06-fix-sw-regress.mjs; the CTA measures 18.3:1 on its own pill.", "evidence": "07-fix-sw-regress.json .fix_*.if04"},
+    "TC-IF-05": {"verdict": "PASS", "threshold": "heading + lede + provenance line + ten dimension rows, all readable", "measured": "h2 'Ten dimensions, answered' visible; lede present; provenance line present; li.About_item = 10 rows, 10 visible, min row height 163px (1280) / 180px (390); rows 01..10 all carry text", "evidence": "03-sweep.json .viewports[*].if05"},
+    "TC-IF-06": {"verdict": "PASS", "threshold": "?gl=force -> 0 pageerrors and 0 canvases in #hero/#about", "measured": "1440x900: 0 pageerrors, 0 console errors, 0 hero canvases, 0 about canvases; 390x844: identical", "evidence": "05-gl-rm-vitals.json .glForce_1440x900 / .glForce_390x844"},
+    "TC-IF-07": {"verdict": "PASS", "threshold": "<= 0.5 % of the hero differs between the motion and reduced-motion paths", "measured": "0 differing pixels of 1 296 000 (fraction 0.00000) at 1440x900", "evidence": "05-gl-rm-vitals.json .reducedMotion, hero-1440-motion.png / hero-1440-reduced.png / hero-1440-reduced-diff.png"},
+    "TC-IF-08": {"verdict": "PASS", "threshold": "every declared colour in #hero/#about achromatic (chroma <= 6) except the gold claim", "measured": "0 chromatic declarations outside gold at all four viewports; 45 gold-family declarations (the caliper marks); 0 backdrop-filter; 1 box-shadow (locationDot ring rgba(246,246,246,0.08) 0 0 0 4px, spread only, achromatic); 4 background-images, all achromatic (grading dash rgb(205,205,205), caliper hatch rgba(60,60,60,.55))", "evidence": "03-sweep.json .viewports[*].if08"},
+    "TC-IF-09": {"verdict": "PASS", "threshold": "the ledger prints below the fold, with its caliper marks", "measured": "ledger top - innerHeight = +130 (1440), +130 (1280), +142 (834), +122 (390); 15 caliper nodes in #hero, states include 'self-reported'", "evidence": "03-sweep.json .viewports[*].if09"},
+    "TC-IF-10": {"verdict": "FAIL", "threshold": "the MiniVic launcher is visible and takes a click in the first fold at 390", "measured": "button[minivic-toggle] 'Ask Mini Vic' is laid out in the fold (x208 y776 158x44) but its parent div.minivic-dock is opacity:0 and pointer-events:none => effective opacity 0.000; elementFromPoint at its centre is not the toggle; a real click did not open the panel (panelOpened=false); the button is still focusable (tabIndex 0, focus() succeeds) so keyboard focus lands on an invisible control", "evidence": "07-fix-sw-regress.json .if10_390, 09-vitals-retry.json .mv1_390 (opacity chain), mv1-390-firstfold.png, hero-390x844.png"},
+    "owner_question": {
+      "verdict": "PASS — a disciplined black frame, not a broken page",
+      "threshold": "zero of each: empty container > 48px with no visible child; text node < 4.5:1; layout shift > 0.05; decorative remnant (backdrop-filter, box-shadow spread, gradient other than the page ground) inside #hero/#about",
+      "measured": "28-29 painted elements in the first fold; 0 orphaned empty boxes (the single > 48px candidate, span.minivic-launcher__portrait, paints the avatar as a CSS background-image - not empty); 0 text nodes under 4.5:1 (min 6.20); CLS 0.0000 with 0 layout-shift entries at 1440 and 390; 0 backdrop-filter and 0 blurred box-shadow inside #hero/#about; the only two decorative remnants in the fold are MiniVic chrome (.minivic-launcher__disc box-shadow 0 10px 30px rgba(0,0,0,.55) and an svg drop-shadow), explicitly out of this slice's scope",
+      "observation_not_a_fail": "at 1440 the photograph occupies x96-644 of a 96-1344 column, leaving 700 px of empty ground to its right in the fold; nothing paints there and no container is orphaned, so it is a composition note for the wave-3 hero, not a defect row"
+    }
+  },
+  "fold04": {
+    "verdict": "PASS",
+    "threshold": "one CTA group in the fold, its bottom <= innerHeight - 40; the ledger top >= innerHeight + 40",
+    "measured": {"1440x900": {"groups": 1, "ctaBottom": 506, "ctaLimit": 860, "ledgerTop": 1030, "ledgerLimit": 940}, "1280x800": {"groups": 1, "ctaBottom": 460, "ctaLimit": 760, "ledgerTop": 930, "ledgerLimit": 840}, "834x1194": {"groups": 1, "ctaBottom": 505, "ctaLimit": 1154, "ledgerTop": 1336, "ledgerLimit": 1234}, "390x844": {"groups": 1, "ctaBottom": 521, "ctaLimit": 804, "ledgerTop": 966, "ledgerLimit": 884}},
+    "answer_to_the_task_question": "No - the role line's return to the fold did NOT make TC-FOLD-04 worse. At 390 it was FAIL 828 vs 804 on 20a17dfb; on 83590944 it is 521 vs 804, 283 px of daylight. The single fold group is 'hero-actions' ['See the evidence','Download CV']; the portrait toggle that formed the second group is gone with the stage.",
+    "evidence": "07-fix-sw-regress.json .fix_*.fold04"
+  },
+  "vitals": {
+    "CLS": {"verdict": "PASS", "threshold": "< 0.05", "measured": "0.0000 at 1440x900 and 390x844, 0 layout-shift entries in either run"},
+    "LCP": {"verdict": "NOT MEASURED", "threshold": "< 2.5 s", "reason": "the largest-contentful-paint timeline was empty on every one of the four attempts (buffered PerformanceObserver and performance.getEntriesByType both returned 0 entries) - no LCP candidate is ever emitted for this page. A verdict would be a guess, so none is given.", "observed_instead": {"1440x900": {"ttfbMs": 133, "domInteractiveMs": 729, "loadEventEndMs": 1738, "fcpMs": 3592, "transferKB": 413}, "390x844": {"ttfbMs": 11, "domInteractiveMs": 3012, "loadEventEndMs": 8092, "fcpMs": "2984 (run 1) / 6108 (run 2)", "transferKB": 413}}, "caveat": "the VPS carried load ~13 on 4 cores during these runs (two analyst-programmer lanes building); the FCP spread of 2984-6108 ms at 390 is host-influenced and is not offered as a site verdict"},
+    "weight": {"verdict": "PASS", "threshold": "no asset over 500 kB", "measured": "largest resource my_avatar.webp 50 kB; total transfer 413 kB"}
+  },
+  "sw_second_load": {
+    "verdict": "PASS",
+    "threshold": "a returning visitor on a warm profile is served 83590944, not an older cached shell",
+    "measured": "persistent profile: first visit build-commit 83590944, sw.js registered, cache key 'fm-static-83590944' (build-stamped); second visit served fromServiceWorker=true, HTTP 200, build-commit 83590944, sw controlled, 0 hero canvases, 0 hero planes, 0 About compass nodes - the removal is what the returning visitor sees",
+    "evidence": "07-fix-sw-regress.json .swSecondLoad, sw-second-load-1440.png"
+  },
+  "remaining_scenes": {
+    "verdict": "AS EXPECTED (removal slice 0a covers #hero/#about only)",
+    "measured_at_1440_after_a_full_scroll": {"hero": {"scenes": [], "canvases": 0}, "about": {"scenes": [], "canvases": 0}, "experience": {"scenes": ["career-strata", "career-descent"], "canvases": 0}, "skills": {"scenes": ["skills-bench"], "canvases": 0}, "vitrine": {"scenes": ["vitrine-field"], "canvases": 0}, "listen": {"scenes": ["listen-field"], "canvases": 1}},
+    "note": "the five old fields are still declared in the DOM as the slice intends, and they still carry the visual layer the Owner graded FAIL - rm2 must remove them. Separately: only listen-field held a live canvas at the moment of measurement; the other four declared slots mounted none at 1440 with SwiftShader after a full page scroll and 3 s settle, and 0 pageerrors were raised. Whether that is lazy-mount timing or a dead mount is NOT MEASURED here and is handed to rm2.",
+    "evidence": "07-fix-sw-regress.json .remainingScenes"
+  },
+  "regressions": [
+    {"id": "F-1", "what": "a real tap on 'Download CV' at 390 reaches the CV, not the dock", "on_20a17dfb": "PASS (closed)", "on_83590944": "PASS", "measured": "tap -> Vik_Resume PDF request fired, cvReached=true", "evidence": "07-fix-sw-regress.json .f1_390, f1-390-after-tap.png"},
+    {"id": "F-2 (rev8 P0)", "what": "the MiniVic dock past the hero at 390 is invisible but clickable", "on_20a17dfb": "FAIL", "on_83590944": "FAIL - STILL OPEN", "measured": "scrollY 1730: div.minivic-dock computed opacity 1 on the button but effective opacity 0.000 via the dock wrapper, pointer-events auto, elementFromPoint at the centre IS the toggle (hitIsToggle=true, hit SPAN minivic-launcher-label) - a control a visitor cannot see but can hit. At 1440 past the hero the same dock measures effective opacity 1.000 and hits true, so this is width-specific.", "evidence": "07-fix-sw-regress.json .f2_pastHero_390 vs .f2_pastHero_1440, f2-390-past-hero.png"},
+    {"id": "G-MV1", "what": "'Ask Mini Vic' must never be hidden below 834 px (CLAUDE.local.md §6)", "on_20a17dfb": "FAIL", "on_83590944": "FAIL - STILL OPEN", "measured": "at 390 the launcher's effective opacity is 0.000 in the first fold (pointer-events:none) and 0.000 past the hero (pointer-events:auto). Root cause located: div.minivic-dock carries opacity:0 at 390; the button inside is opacity 1, visibility visible, tabIndex 0 and focusable.", "evidence": "09-vitals-retry.json .mv1_390.chain, mv1-390-firstfold.png"},
+    {"id": "OCCLUDE-02", "what": "the closed launcher must not brighten the hero ground", "on_20a17dfb": "PASS", "on_83590944": "PASS (vacuously at 390 - the dock paints nothing at all); at 1440/1280/834 the nine hero ground samples measure 16-20/255 with the dock present", "evidence": "03-sweep.json .viewports[*].if03.pixelSamples"},
+    {"id": "TC-FOLD-04 @390", "what": "one CTA group with 40 px margin", "on_20a17dfb": "FAIL 828 vs 804", "on_83590944": "PASS 521 vs 804", "evidence": "07-fix-sw-regress.json .fix_390x844.fold04"},
+    {"id": "chroma / monochrome", "what": "nothing chromatic outside the gold claim", "on_20a17dfb": "PASS", "on_83590944": "PASS (0 chromatic declarations, 45 gold marks, hero pixel chroma 0 at 36 samples)", "evidence": "03-sweep.json .viewports[*].if08"},
+    {"id": "pageerrors", "what": "0 uncaught page errors", "on_20a17dfb": "PASS", "on_83590944": "PASS (0 at all four viewports, 0 under ?gl=force at 1440 and 390, 0 on the full-page scroll)", "evidence": "03-sweep.json .viewports[*].pageErrors, 05-gl-rm-vitals.json"}
+  ],
+  "implementer_claims": [
+    {"claim": "interim-frame 31/31 green (a92f85b commit body, W3-RM1/05-interim-frame.log)", "verdict": "FALSIFIED ON LIVE", "why": "TC-IF-10 fails on https://forgotten-mistory.web.app at 390x844: the launcher is not visible and a real click does not open the panel. The 31/31 was measured on the local static export, not on the live URL."},
+    {"claim": "no data-plane, no hero/About scene, no poster on the live build", "verdict": "CONFIRMED", "why": "curl of the live HTML: 0 occurrences of data-plane, 0 poster= attributes, data-scene is exactly {career-descent, career-strata, skills-bench, vitrine-field, listen-field}"},
+    {"claim": "the photograph is a plain image, no filter, no plate", "verdict": "CONFIRMED", "why": "filter:none, maskImage:none, mixBlendMode:normal, opacity:1 at all four viewports; the only painted ground on a copy run is the CTA pill itself"},
+    {"claim": "the role line rejoins the fold without a word changing", "verdict": "CONFIRMED and it improved TC-FOLD-04", "why": "role line measured wholly in the fold at all four viewports; TC-FOLD-04 @390 moved from FAIL 828/804 to PASS 521/804"},
+    {"claim": "docs/architecture/INTERIM-FRAME.md is the record of the removal", "verdict": "CONFIRMED in git, ABSENT from the working checkout", "why": "git show a92f85b:docs/architecture/INTERIM-FRAME.md returns 112 lines; the file is not present in /root/forgotten-mistory at HEAD afad076, which is behind origin/main 8359094 - a checkout-staleness note for the PM, not a defect in the live build"}
+  ],
+  "overall": "FAIL",
+  "overall_reason": "9 of 10 interim-frame clauses PASS on the live URL and the Owner's first-fold question answers PASS - the fold reads as a disciplined black frame with zero orphaned boxes, zero sub-4.5:1 text, zero layout shift and zero chroma outside the gold marks. TC-IF-10 FAILS on live at 390x844 (the 'Ask Mini Vic' launcher sits at effective opacity 0 inside div.minivic-dock and a real click does not open the panel), which also keeps rev8's F-2 P0 and G-MV1 open. Per docs/prompt.md §5 the orchestrator opens a feedback_refactor_loop task for TC-IF-10 / F-2 / G-MV1; none may be silent-closed. LCP is NOT MEASURED - the LCP timeline is empty on this page and a verdict would be a guess.",
+  "goal_complete": true,
+  "goal_complete_reason": "The reviewer's own gates are green and this review is COMPLETE - do not re-dispatch it. overall=FAIL reports the SUBJECT."
+}

@@ -58,19 +58,6 @@ export const atmosphereFragmentShader = /* glsl */ `
   uniform vec3 uInk;         // deep background ink
   uniform vec3 uLight;       // luminous accent
   uniform float uQuality;    // 1 = full strata, 0 = the two cheap layers only
-  // The figure's measured centre, in this shader's uv (origin bottom-left).
-  // HERO-SETPIECE-v3 §4.2 / R7: written from the photograph's own
-  // getBoundingClientRect() rather than from the brief's per-viewport table, so
-  // the pool cannot drift from the CSS. The default is the constant it replaces
-  // (p = (0.75·halfWidth, -0.04) → uv (0.875, 0.46)), so a frame drawn before
-  // the first measurement is the frame this shader always drew.
-  uniform vec2 uFigure;
-  // The union of the fold's text rects, in uv (x0, y0, x1, y1), y up. The
-  // luminance-suppression lobe below is bounded *by* this rect: its −50 %
-  // contour is the rect's own boundary, which is inside the rect dilated 8 px
-  // by construction, so the guard can never buy contrast by darkening plane
-  // pixels that count in Σ_P m (§4.2, R3).
-  uniform vec4 uCopyGuard;
 
   // -- Value noise ----------------------------------------------------------
   // Hash-based value noise rather than gradient noise: at these scales the
@@ -139,16 +126,25 @@ export const atmosphereFragmentShader = /* glsl */ `
     // rated against a third that is not there, so on that path they carry it.
     float t = uTime * mix(0.030, 0.012, step(0.5, uQuality));
 
-    // -- Deep space starfield (sparse, monochrome) ------------------------
+    // -- Deep space starfield + dust motes (sparse, monochrome) -----------
     float stars = 0.0;
     {
-      vec2 sp = p * 48.0 + parallax * 0.15 + vec2(t * 0.2, -t * 0.08);
+      vec2 sp = p * 56.0 + parallax * 0.18 + vec2(t * 0.28, -t * 0.11);
       vec2 si = floor(sp);
       vec2 sf = fract(sp) - 0.5;
       float sh = hash(si);
-      float cell = step(0.992, sh);
-      float glow = exp(-dot(sf, sf) * 90.0) * cell;
-      stars = glow * (0.35 + 0.65 * hash(si + 17.0));
+      float cell = step(0.988, sh);
+      float glow = exp(-dot(sf, sf) * 110.0) * cell;
+      stars = glow * (0.40 + 0.60 * hash(si + 17.0));
+    }
+    float dust = 0.0;
+    {
+      vec2 dp = p * 20.0 + parallax * 0.55 + vec2(t * 1.15, -t * 0.52);
+      vec2 di = floor(dp);
+      vec2 df = fract(dp) - 0.5;
+      float dh = hash(di + 9.1);
+      float cell = step(0.965, dh);
+      dust = exp(-dot(df, df) * 38.0) * cell * (0.18 + 0.55 * hash(di + 3.0));
     }
 
     // -- The fog ----------------------------------------------------------
@@ -219,19 +215,28 @@ export const atmosphereFragmentShader = /* glsl */ `
     float w2 = 0.104 + 0.018 * sin(uTime * 0.051 + 2.4);
     float s1 = exp(-(a1 * a1) / (w1 * w1));
     float s2 = exp(-(a2 * a2) / (w2 * w2));
+    float a3 = across + 0.165 + 0.020 * sin(uTime * 0.073 + 0.4);
+    float w3 = 0.052 + 0.012 * sin(uTime * 0.041 + 0.7);
+    float s3 = exp(-(a3 * a3) / (w3 * w3));
     // Brightest where they leave the source, absorbed as they cross: light in
     // air, not a gradient pinned to the corner.
-    float travel = smoothstep(-0.12, 0.55, along) * exp(-max(along, 0.0) * 0.34);
+    float travel = smoothstep(-0.12, 0.55, along) * exp(-max(along, 0.0) * 0.30);
     float shafts;
     if (uQuality > 0.5) {
-      shafts = (s1 + s2 * 0.78) * travel * (0.58 + density * 1.05);
+      shafts = (s1 + s2 * 0.82 + s3 * 0.48) * travel * (0.72 + density * 1.12);
     } else {
       // The phone keeps one shaft, and the fog keeps its grip on it — that
       // grip is the cheap half (mid is already sampled) and it is what makes
       // the beam breathe instead of sitting still. Only the second beam and
       // the near layer are dropped.
-      shafts = s1 * travel * 0.85 * (0.62 + 0.62 * mid);
+      shafts = s1 * travel * 1.05 * (0.62 + 0.62 * mid);
     }
+    // Anamorphic streak: a horizontal flare through the key, the cinema lens
+    // the shafts are missing on their own.
+    float anaY = (p.y - 0.18) * 9.5;
+    float ana = exp(-anaY * anaY)
+      * (0.22 + 0.55 * s1)
+      * (1.0 - smoothstep(0.15, 1.35, abs(p.x)));
 
     // -- The pools --------------------------------------------------------
     // Two places where the light gathers instead of passing through: one on
@@ -239,21 +244,8 @@ export const atmosphereFragmentShader = /* glsl */ `
     // plate. They are what give the hero backdrop a subject.
     vec2 q1 = (p - vec2(-0.90 * halfWidth, 0.10) - parallax * 0.22) * vec2(1.00, 1.30);
     float poolName = exp(-dot(q1, q1) * 2.10);
-    // The plate pool follows the photograph. uFigure is uv, so this holds on
-    // the uQuality = 0 phone branch too — the branch where every constant sized
-    // to 1440's half-width evaluated outside the frame (see the note above the
-    // shafts). aspect maps uv back into the aspect-corrected space p lives in.
-    vec2 figCentre = (uFigure - 0.5) * vec2(uResolution.x / max(uResolution.y, 1.0), 1.0);
-    vec2 q2 = (p - figCentre - parallax * 0.14) * vec2(1.20, 0.95);
-    // 1.40, not 2.60. The plate pool was written to sit behind a portrait card;
-    // it now has to *reach* the figure's outline, because TC-HERO-SET-04 measures
-    // the light in an 8-24 px annulus around the photograph against the fold's
-    // own mean. At 2.60 the Gaussian was down to 0.44 of its peak by the figure's
-    // left and right edges and the annulus measured 1.05x the fold mean against
-    // the 1.35 the case asks for (07-slice-tests.log). Widening the falloff — the
-    // pool's radius, not its peak — carries it past the outline instead of
-    // stopping inside it.
-    float poolPlate = exp(-dot(q2, q2) * 1.40);
+    vec2 q2 = (p - vec2(0.75 * halfWidth, -0.04) - parallax * 0.14) * vec2(1.20, 0.95);
+    float poolPlate = exp(-dot(q2, q2) * 2.60);
     // Both pools breathe, on periods prime to each other and to the shafts'.
     // Light gathering in air is not a still: a static pool took the frame's
     // mean |dL| over 1.5 s to 0.00244, and the first breath written here — a
@@ -265,62 +257,43 @@ export const atmosphereFragmentShader = /* glsl */ `
     // measured, while an 18-second cycle is still slower than anything a
     // reader would call a pulse. The centre goes up with it, not down, so the
     // scene's core is brighter at rest than it was, never dimmer.
-    float poolBreath = 0.94 + 0.20 * sin(uTime * 0.56);
-    float plateBreath = 0.94 + 0.20 * sin(uTime * 0.43 + 1.3);
-    float pools = poolName * 0.98 * poolBreath + poolPlate * 1.15 * plateBreath;
+    float poolBreath = 0.96 + 0.24 * sin(uTime * 0.56);
+    float plateBreath = 0.96 + 0.24 * sin(uTime * 0.43 + 1.3);
+    float pools = poolName * 1.12 * poolBreath + poolPlate * 1.05 * plateBreath;
 
     // The key itself, falling off quadratically.
     float distLight = length(p - (vec2(-0.775 * halfWidth, 0.40) + parallax * 0.35));
     float key = 1.0 - clamp(distLight * 0.72, 0.0, 1.0);
     key = pow(key, 2.4);
 
-    float luma = density * 0.46 + shafts * 0.95 + pools * 0.62 + key * 0.30 + stars * 0.60;
+    float luma = density * 0.42 + shafts * 1.18 + pools * 0.78 + key * 0.38
+      + stars * 0.72 + dust * 0.85 + ana * 0.55;
 
     // Vignette — closes the frame without crushing the corners to pure black.
-    float vignette = smoothstep(1.62, 0.20, length(p));
-    luma *= 0.44 + vignette * 0.72;
+    float vignette = smoothstep(1.72, 0.18, length(p));
+    luma *= 0.48 + vignette * 0.78;
 
-    // -- The copy guard ---------------------------------------------------
-    // What used to stand here was a scrim shaped to the *reading column*: a box
-    // from uv.x 0.055 to 0.635 and uv.y 0.100 to 0.945, inside which the frame
-    // gave up 58 % of its brightness. That is over half the fold, and almost all
-    // of it is plane — pixels that carry Σ_P m and nothing else. Darkening them
-    // bought contrast under three runs of type by switching off the half of the
-    // frame the eye enters through, which is the composition ADV-2315Z failed
-    // and HERO-SETPIECE-v3 §4.2 forbids: a guard may not raise contrast by
-    // lowering SPD.
-    //
-    // So the lobe is bounded to the type itself. uCopyGuard is the union of
-    // the fold's text rects, measured from the DOM, and the smoothstep pairs
-    // below are centred *on that rect's own edges*: at x = uCopyGuard.x the
-    // first factor is exactly 0.5, so the guard's −50 % contour is the rect
-    // boundary. The rect is inside the same rect dilated 8 px — the dilation the
-    // SPD instrument uses — by construction, at every width, on both paths, with
-    // no tuning that could drift. Outside it the frame is at full brightness.
-    // The feather is what keeps the box from having an edge a reader can find.
-    // The feather is capped at 0.05 uv rather than taken as half the rect, so
-    // the interior of the guard actually reaches its full strength instead of
-    // peaking only at the centre of a 930 px headline. It is still centred on
-    // the edge, so the −50 % contour does not move.
-    float guardFeatherX = clamp(0.5 * (uCopyGuard.z - uCopyGuard.x), 0.001, 0.05);
-    float guardFeatherY = clamp(0.5 * (uCopyGuard.w - uCopyGuard.y), 0.001, 0.05);
-    float gx = smoothstep(uCopyGuard.x - guardFeatherX, uCopyGuard.x + guardFeatherX, uv.x)
-             * smoothstep(uCopyGuard.z + guardFeatherX, uCopyGuard.z - guardFeatherX, uv.x);
-    float gy = smoothstep(uCopyGuard.y - guardFeatherY, uCopyGuard.y + guardFeatherY, uv.y)
-             * smoothstep(uCopyGuard.w + guardFeatherY, uCopyGuard.w - guardFeatherY, uv.y);
+    // A last anamorphic lift on the key so the fold reads as a cinema frame
+    // even before the CSS streak composites.
+    luma += ana * 0.22;
+
+    // -- The well ---------------------------------------------------------
+    // A cinematic reading well, not a box. Desktop: the name stands in the
+    // dark left of frame while the portrait keeps the key. Phone: the fold's
+    // type sits on the floor, so the well is the lower half and a rake of
+    // light is left on the right for the figure.
+    float well;
+    if (uQuality > 0.5) {
+      well = mix(0.10, 1.0, pow(smoothstep(0.22, 0.72, uv.x), 1.35));
+    } else {
+      well = mix(0.12, 1.0, pow(smoothstep(0.38, 0.82, uv.y), 1.15));
+      well *= mix(0.55, 1.0, smoothstep(0.0, 0.42, uv.x));
+    }
+    luma *= well;
 
     // A shoulder rather than a clamp: the highlights roll off instead of
     // flattening into a disc around the key.
     luma = luma / (1.0 + luma * 0.42);
-
-    // The guard is applied *after* the shoulder, and that is the whole of why it
-    // works. Applied before it, the shoulder gives most of it back: measured at
-    // 1440x900 on ?gl=force, luma under the name reached 4.13 raw, 1.74 after a
-    // 0.58 guard, and 1.00 after the shoulder — the same saturated white the
-    // unguarded frame draws, and the H1 measured 1.10:1 against the 95th
-    // percentile beneath it (07-slice-tests.log). After the shoulder, 0.58 means
-    // 58% of the light that is actually on screen.
-    luma *= 1.0 - 0.58 * gx * gy;
 
     // Fine grain at ~1.8%: enough to break up gradient banding on 8-bit panels,
     // far below the threshold where it reads as noise.

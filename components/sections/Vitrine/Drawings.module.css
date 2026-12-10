@@ -14,6 +14,9 @@
        (ADV-REVIEW-20260905T1451Z §Vitrine). The ink is the brightest the
        palette has, and the weights below are set from it. */
     color: var(--white);
+    filter:
+        drop-shadow(0 0 14px rgb(246 246 246 / 0.42))
+        drop-shadow(0 0 2px rgb(246 246 246 / 0.7));
     /* Every drawing occupies the same band, whatever proportions its own
        viewBox has. The deploy-loop drawing is authored on a 320x122 crop while
        the other five are 320x200; with `height: auto` that made its plate 99px

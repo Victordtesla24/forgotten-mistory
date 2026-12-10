@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CINEMATIC-VFX-v1-A — hero-beat prototype (t_w3_pa)</title>
+<!--
+  Architecture spike for docs/architecture/CINEMATIC-VFX-v1-A.md §8.
+  NEVER imported by the app. No external network: three comes from /node_modules,
+  the webfont faces from out/_next/static/media (next/font self-hosted), the
+  figure from public/assets/my_avatar.avif (the shipped still).
+  Black and white only: every shader term is a scalar density -> vec3(l).
+  Deterministic: window.__fmProto.render(t) is the only render path; no Date.now
+  anywhere below the API surface, no rAF unless ?play=1.
+-->
+<link rel="stylesheet" href="./fonts.css">
+<style>
+  :root{
+    --ink-900:#0A0A0A; --ink-800:#131313; --white:#F6F6F6;
+    --accent:#EBEBEB; --steel:#B8B8B8; --grey-600:#8C8C8C;
+    --font-serif:"FM Proto Serif", Georgia, "Times New Roman", serif;
+    --font-sans:"Inter", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    /* Registered below so the sweep is GPU-composited and animatable. */
+    --fm-sweep:0%;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#000;color:var(--white);}
+  body{
+    font-family:var(--font-sans);
+    -webkit-font-smoothing:antialiased;      /* grayscale AA — no subpixel chroma */
+    -moz-osx-font-smoothing:grayscale;
+    text-rendering:geometricPrecision;
+    overflow:hidden;                          /* the prototype is the fold, nothing else */
+  }
+  /* The plane. Fills the viewport so grain covers every pixel (CQ-02 has no
+     flat page-background tile to find). aria-hidden: the scene is never content. */
+  #plane{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;}
+  #fold{position:relative;z-index:1;width:100vw;height:100vh;}
+
+  #name{
+    position:absolute;margin:0;font-family:var(--font-serif);font-weight:400;
+    letter-spacing:-0.018em;line-height:1.0;white-space:nowrap;
+    /* "through" layer: the name is written by the same light that lights the plane.
+       Greys only. --fm-sweep advances the band; nothing here is a fill. */
+    background-image:linear-gradient(
+      100deg,
+      rgb(63,63,63)    calc(var(--fm-sweep) - 46%),
+      rgb(150,150,150) calc(var(--fm-sweep) - 17%),
+      rgb(252,252,252) calc(var(--fm-sweep) + 2%),
+      rgb(146,146,146) calc(var(--fm-sweep) + 21%),
+      rgb(60,60,60)    calc(var(--fm-sweep) + 52%)
+    );
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent;
+  }
+  #role{position:absolute;margin:0;font-size:15px;letter-spacing:0.08em;
+    text-transform:uppercase;color:var(--steel);}
+  #statement{position:absolute;margin:0;font-family:var(--font-serif);
+    color:var(--accent);line-height:1.44;}
+  #ledger{position:absolute;margin:0;padding:0;list-style:none;display:flex;gap:38px;}
+  #ledger li{display:block}
+  #ledger .v{display:block;font-family:var(--font-serif);color:var(--white);line-height:1.05;}
+  #ledger .l{display:block;font-size:12px;letter-spacing:0.06em;color:var(--steel);margin-top:6px;}
+  #ledger .s{display:block;font-size:11px;letter-spacing:0.02em;color:var(--grey-600);margin-top:3px;}
+  #actions{position:absolute;display:flex;gap:16px;align-items:center;}
+  #actions a{font-size:13px;letter-spacing:0.07em;text-transform:uppercase;
+    text-decoration:none;color:var(--white);border:1px solid rgba(246,246,246,.34);
+    padding:11px 20px;}
+  #actions a.secondary{border-color:rgba(246,246,246,.16);color:var(--steel);}
+  /* Rest plate: the copy column never sits on raw shaft. A graded scrim, not a fill —
+     it is a gradient to transparent on both axes. */
+  #plate{position:absolute;pointer-events:none;z-index:0;
+    background:linear-gradient(105deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,.44) 46%, rgba(0,0,0,0) 100%);
+    -webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,0) 0%, #000 12%, #000 84%, rgba(0,0,0,0) 100%);
+    mask-image:linear-gradient(to bottom, rgba(0,0,0,0) 0%, #000 12%, #000 84%, rgba(0,0,0,0) 100%);}
+  @media (prefers-reduced-motion: reduce){
+    #name{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+<canvas id="plane" aria-hidden="true"></canvas>
+<div id="fold">
+  <div id="plate"></div>
+  <h1 id="name">Vikram Deshpande</h1>
+  <p id="role">Delivery leadership · AI solutions architecture</p>
+  <p id="statement"></p>
+  <ul id="ledger"></ul>
+  <div id="actions">
+    <a href="#experience">See the evidence</a>
+    <a class="secondary" href="/docs/Vik_Resume_Final.pdf">Download CV</a>
+  </div>
+</div>
+
+<script>
+/* @property registration: --fm-sweep animates on the compositor, never lays out. */
+if (window.CSS && CSS.registerProperty) {
+  try { CSS.registerProperty({name:'--fm-sweep', syntax:'<percentage>', inherits:true, initialValue:'0%'}); }
+  catch (e) { /* already registered on a re-entry; harmless */ }
+}
+</script>
+
+<script type="importmap">
+{ "imports": {
+    "three": "/node_modules/three/build/three.module.js",
+    "three/addons/": "/node_modules/three/examples/jsm/"
+} }
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { SCENE_FRAG, COMPOSITE_FRAG, PASSTHRU_VERT } from './atmosphere.glsl.js';
+
+/* ── copy: verbatim from app/data/portfolio/hero.ts (read-only) ───────────── */
+const HERO = {
+  name: 'Vikram Deshpande',
+  role: 'Delivery leadership · AI solutions architecture',
+  statement: "Sixteen years leading delivery across government, banking and telecommunications, May 2010 to September 2026 — currently Scrum Master and Project Manager on the Australian Taxation Office's Payday Super program.",
+  ledger: [
+    { value: '≈92%',  label: 'evidence effort removed', source: 'ATO Payday Super · 200+ SIT scenarios' },
+    { value: '$5M+',  label: 'program portfolio led',   source: 'ANZ · 5+ squads, up to 40 practitioners' },
+    { value: '10k+',  label: 'devices at P95 < 200 ms', source: 'ANZ · real-time telemetry platform' },
+  ],
+};
+
+/* ── geometry, verbatim from CINEMATIC-VFX-v1-A.md §3.1 ───────────────────── */
+const GEOM = {
+  1440: { plane:[96,88,1344,900],  figure:[96,470,560,900],  h1:[96,148,1050,244], h1Size:88, stmt:17, val:34, gap:38 },
+  1280: { plane:[64,80,1216,800],  figure:[64,430,512,800],  h1:[64,132,980,218],  h1Size:80, stmt:16, val:32, gap:34 },
+  834:  { plane:[42,76,792,1194],  figure:[42,640,470,1194], h1:[42,150,760,300],  h1Size:62, stmt:16, val:30, gap:28 },
+  390:  { plane:[24,64,366,844],   figure:[24,470,290,844],  h1:[24,120,366,260],  h1Size:38, stmt:15, val:26, gap:20 },
+};
+function geomFor(w){
+  if (w >= 1440) return GEOM[1440];
+  if (w >= 1280) return GEOM[1280];
+  if (w >= 834)  return GEOM[834];
+  return GEOM[390];
+}
+
+/* ── quality switch (SwiftShader has no fixed-function anything) ──────────── */
+const Q = new URLSearchParams(location.search).get('quality') === 'proof'
+  ? { name:'proof', shaftSteps:8,  dustLayers:2, streakTaps:5, scale:0.42 }
+  : { name:'full',  shaftSteps:12, dustLayers:3, streakTaps:9, scale:0.50 };
+
+const PARALLAX = [1.00, 0.42, 0.17];        // §2.3 — the three depth layers
+const GRAIN_SIGMA = 0.018;                  // §2.4 — CQ-06 band [0.01, 0.03]
+const GRAIN_HZ    = 12.0;                   // film-gate cadence
+const DPR_CAP     = 1.5;
+
+/* ── DOM layout from the geometry table ───────────────────────────────────── */
+const el = {
+  name: document.getElementById('name'),
+  role: document.getElementById('role'),
+  stmt: document.getElementById('statement'),
+  ledger: document.getElementById('ledger'),
+  actions: document.getElementById('actions'),
+  plate: document.getElementById('plate'),
+  canvas: document.getElementById('plane'),
+};
+el.stmt.textContent = HERO.statement;
+el.role.textContent = HERO.role;
+el.name.textContent = HERO.name;
+el.ledger.innerHTML = HERO.ledger.map(r =>
+  `<li><span class="v">${r.value}</span><span class="l">${r.label}</span><span class="s">${r.source}</span></li>`
+).join('');
+
+let G = geomFor(window.innerWidth);
+let h1Fit = null;
+
+/** Natural rendered width of the H1's text.
+ *  Neither `scrollWidth` nor a Range rect can be trusted here: for a non-scrollable
+ *  `overflow:visible` box both clamp to the element's own width, so the fit loop
+ *  below saw `width == boxW` forever and shrank the name to 7.77 px at 390. The
+ *  only unambiguous measurement is to drop the width constraint and read the box. */
+function naturalWidth(node, boxW){
+  const prev = node.style.width;
+  node.style.width = 'auto';
+  const w = node.getBoundingClientRect().width;
+  node.style.width = prev || (boxW + 'px');
+  return w;
+}
+
+function layout(){
+  G = geomFor(window.innerWidth);
+  const [hx0,hy0,hx1,hy1] = G.h1;
+  const boxW = hx1 - hx0;
+  Object.assign(el.name.style, { left:hx0+'px', top:hy0+'px', width:boxW+'px' });
+
+  // Fit the name to its declared box — the box is the spec (§3.1), the size follows
+  // it. Ratio first, then a one-px trim, so this is 2 reflows and not 40.
+  const target = boxW - 2;                      // 2 px so the last side bearing lands inside
+  el.name.style.fontSize = G.h1Size + 'px';
+  const measure = () => naturalWidth(el.name, boxW);
+  const natural = measure();
+  if (natural > target) el.name.style.fontSize = Math.floor(G.h1Size * (target / natural) * 100) / 100 + 'px';
+  let guard = 0;
+  while (measure() > target && guard++ < 40) {
+    el.name.style.fontSize = (parseFloat(el.name.style.fontSize) - 0.5) + 'px';
+  }
+  h1Fit = { boxW, target, natural: +natural.toFixed(2),
+            fontSize: parseFloat(el.name.style.fontSize),
+            fitted: +measure().toFixed(2), trims: guard };
+  const h1Bottom = Math.max(hy1, el.name.getBoundingClientRect().bottom);
+
+  // Everything below the name stacks from measured heights, never from guesses.
+  const stack = (node, top, extra) => {
+    node.style.top = top + 'px';
+    return top + node.getBoundingClientRect().height + extra;
+  };
+  const narrow = window.innerWidth < 834;
+  let y = h1Bottom + (narrow ? 22 : 30);
+
+  Object.assign(el.role.style, { left:hx0+'px', fontSize: Math.round(G.stmt*0.86)+'px', width:boxW+'px' });
+  y = stack(el.role, y, narrow ? 14 : 18);
+
+  Object.assign(el.stmt.style, { left:hx0+'px', width: Math.min(boxW, 640)+'px', fontSize: G.stmt+'px' });
+  y = stack(el.stmt, y, narrow ? 26 : 34);
+
+  Object.assign(el.ledger.style, { left:hx0+'px', gap:G.gap+'px', flexWrap:'wrap', maxWidth:boxW+'px',
+                                   rowGap: (narrow ? 16 : 12)+'px' });
+  el.ledger.querySelectorAll('.v').forEach(v => v.style.fontSize = G.val + 'px');
+  y = stack(el.ledger, y, narrow ? 26 : 34);
+
+  el.actions.style.left = hx0 + 'px';
+  const aBottom = stack(el.actions, y, 0);
+
+  Object.assign(el.plate.style, { left:'0px', top:(hy0 - 60)+'px',
+    width: Math.min(hx1 + 120, window.innerWidth)+'px',
+    height: Math.max(120, (aBottom + 52) - (hy0 - 60))+'px' });
+}
+layout();
+
+/* ── glyph rects: up to 8 vec4s, measured from the real text node (§2.2) ──── */
+function glyphRects(){
+  const node = el.name.firstChild;
+  if (!node || node.nodeType !== 3) return [];
+  const n = node.textContent.length;
+  const chunk = Math.max(1, Math.ceil(n / 8));
+  const out = [];
+  for (let i = 0; i < n && out.length < 8; i += chunk){
+    const r = document.createRange();
+    r.setStart(node, i); r.setEnd(node, Math.min(n, i + chunk));
+    const b = r.getBoundingClientRect();
+    if (b.width > 0.5 && b.height > 0.5) out.push([b.left, b.top, b.right, b.bottom]);
+    r.detach && r.detach();
+  }
+  return out;
+}
+
+/* ── renderer ─────────────────────────────────────────────────────────────── */
+const renderer = new THREE.WebGLRenderer({ canvas: el.canvas, antialias:false, alpha:false,
+  powerPreference:'high-performance', preserveDrawingBuffer:true });
+renderer.outputColorSpace = THREE.LinearSRGBColorSpace;   // we encode in the composite shader
+const dpr = Math.min(window.devicePixelRatio || 1, DPR_CAP);
+renderer.setPixelRatio(dpr);
+renderer.setSize(window.innerWidth, window.innerHeight, false);
+
+const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+const quad = new THREE.PlaneGeometry(2, 2);
+
+const uGlyphs = [];
+for (let i = 0; i < 8; i++) uGlyphs.push(new THREE.Vector4(0,0,0,0));
+
+const sceneUniforms = {
+  uRes:        { value: new THREE.Vector2(1,1) },
+  uViewport:   { value: new THREE.Vector2(1,1) },
+  uPlane:      { value: new THREE.Vector4() },
+  uFigure:     { value: new THREE.Vector4() },
+  uGlyphs:     { value: uGlyphs },
+  uGlyphCount: { value: 0 },
+  uTime:       { value: 0 },
+  uKeyRise:    { value: 1 },
+  uDolly:      { value: 0 },
+  uFocus:      { value: 0 },
+  uShaftSteps: { value: Q.shaftSteps },
+  uDustLayers: { value: Q.dustLayers },
+  uParallax:   { value: new THREE.Vector3(PARALLAX[0], PARALLAX[1], PARALLAX[2]) },
+  uKeyPx:      { value: new THREE.Vector2() },
+  uKeyDir:     { value: new THREE.Vector2(0,1) },
+  uLightDir3:  { value: new THREE.Vector3(0,1,0) },
+  uConeW0:     { value: 90 },
+  uConeSlope:  { value: 0.46 },
+  uShaftLen:   { value: 1400 },
+  uFig:        { value: null },
+  uHasFig:     { value: 0 },
+  uTexAspect:  { value: 1 },
+  uReduced:    { value: 0 },
+};
+const sceneMat = new THREE.ShaderMaterial({
+  vertexShader: PASSTHRU_VERT, fragmentShader: SCENE_FRAG, uniforms: sceneUniforms, depthTest:false, depthWrite:false });
+const sceneMesh = new THREE.Mesh(quad, sceneMat);
+const sceneScene = new THREE.Scene(); sceneScene.add(sceneMesh);
+
+const compUniforms = {
+  uScene:      { value: null },
+  uRes:        { value: new THREE.Vector2(1,1) },
+  uTime:       { value: 0 },
+  uStreakTaps: { value: Q.streakTaps },
+  uGrainSigma: { value: GRAIN_SIGMA },
+  uGrainHz:    { value: GRAIN_HZ },
+};
+const compMat = new THREE.ShaderMaterial({
+  vertexShader: PASSTHRU_VERT, fragmentShader: COMPOSITE_FRAG, uniforms: compUniforms, depthTest:false, depthWrite:false });
+const compMesh = new THREE.Mesh(quad, compMat);
+const compScene = new THREE.Scene(); compScene.add(compMesh);
+
+let rt = null;
+function sizeTargets(){
+  const w = Math.max(2, Math.round(window.innerWidth  * dpr));
+  const h = Math.max(2, Math.round(window.innerHeight * dpr));
+  renderer.setSize(window.innerWidth, window.innerHeight, false);
+  const sw = Math.max(2, Math.round(w * Q.scale));
+  const sh = Math.max(2, Math.round(h * Q.scale));
+  if (rt) rt.dispose();
+  rt = new THREE.WebGLRenderTarget(sw, sh, {
+    minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter,
+    type: THREE.UnsignedByteType, format: THREE.RGBAFormat, depthBuffer:false, stencilBuffer:false });
+  sceneUniforms.uRes.value.set(sw, sh);
+  sceneUniforms.uViewport.value.set(window.innerWidth, window.innerHeight);
+  compUniforms.uScene.value = rt.texture;
+  compUniforms.uRes.value.set(w, h);
+}
+sizeTargets();
+
+/* ── figure: the shipped still. avif first; the same image in webp/png is the
+      fallback so the prototype never silently loses the figure. ───────────── */
+const FIGURE_SOURCES = [
+  '/public/assets/my_avatar.avif',
+  '/public/assets/my_avatar.webp',
+  '/public/assets/my_avatar.png',
+];
+let figureAsset = null;
+function loadFigure(){
+  return new Promise((resolve) => {
+    let i = 0;
+    const next = () => {
+      if (i >= FIGURE_SOURCES.length) return resolve(null);
+      const src = FIGURE_SOURCES[i++];
+      const img = new Image();
+      img.decoding = 'sync';
+      img.onload = () => {
+        const tex = new THREE.Texture(img);
+        tex.colorSpace = THREE.NoColorSpace;      // we linearise in the shader
+        tex.minFilter = THREE.LinearFilter; tex.magFilter = THREE.LinearFilter;
+        tex.generateMipmaps = false;
+        tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
+        tex.needsUpdate = true;
+        figureAsset = src;
+        sceneUniforms.uFig.value = tex;
+        sceneUniforms.uHasFig.value = 1;
+        sceneUniforms.uTexAspect.value = img.naturalWidth / img.naturalHeight;
+        resolve(src);
+      };
+      img.onerror = next;
+      img.src = src;
+    };
+    next();
+  });
+}
+
+/* ── the beat, as a pure function of t (§3.1) ─────────────────────────────── */
+const ENTER = 0.9;                       // 0–900 ms
+const REST_T = 2.0;                      // the beat reduced motion holds
+function easeOutCubic(x){ return 1 - Math.pow(1 - x, 3); }
+
+function reducedMotion(){
+  return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+
+function beat(tIn){
+  const reduced = reducedMotion();
+  const t = reduced ? REST_T : Math.max(0, tIn);
+  const e = easeOutCubic(Math.min(1, t / ENTER));
+  // key rises 0.15 -> 1.0 over the enter beat, then breathes ±3 %
+  const breathe = reduced ? 1 : (1 + 0.03 * Math.sin((t - ENTER) * 0.9));
+  const keyRise = (0.15 + 0.85 * e) * (t > ENTER ? breathe : 1);
+  // --fm-sweep runs 0 -> 100 % once across the name, then rests at 62 %
+  const sweep = reduced ? 62 : (t <= ENTER ? (e * 100) : (62 + 38 * Math.exp(-(t - ENTER) * 2.2)));
+  // dolly: 8 % of plane height across the scroll-through; at rest, 0
+  const dolly = reduced ? 0 : 0.08 * Math.min(1, Math.max(0, (t - ENTER) / 6)) ;
+  // focus racks from the figure (0) to the far dust (1)
+  const focus = reduced ? 0.35 : 0.35 + 0.45 * Math.min(1, Math.max(0, (t - ENTER) / 5));
+  // key azimuth swings very slightly through the beat — the light leads
+  const az = -0.30 + 0.18 * e + (reduced ? 0 : 0.012 * Math.sin(t * 0.35));
+  return { t, reduced, keyRise, sweep, dolly, focus, az };
+}
+
+function applyBeat(b){
+  const [px0, py0, px1, py1] = G.plane;
+  const [fx0, fy0, fx1, fy1] = G.figure;
+  sceneUniforms.uPlane.value.set(px0, py0, px1, py1);
+  sceneUniforms.uFigure.value.set(fx0, fy0, fx1, fy1);
+  sceneUniforms.uTime.value    = b.t;
+  sceneUniforms.uKeyRise.value = b.keyRise;
+  sceneUniforms.uDolly.value   = b.dolly;
+  sceneUniforms.uFocus.value   = b.focus;
+  sceneUniforms.uReduced.value = b.reduced ? 1 : 0;
+  compUniforms.uTime.value     = b.t;
+
+  // key: off the plane, upper right; the shaft rakes down-left across the name
+  // and lands on the figure. az is the direction angle from straight-down.
+  const W = window.innerWidth, H = window.innerHeight;
+  const keyX = px1 + (W < 834 ? 40 : 210);
+  const keyY = py0 - (W < 834 ? 130 : 200);
+  sceneUniforms.uKeyPx.value.set(keyX, keyY);
+  const dx = Math.sin(b.az * Math.PI), dy = Math.cos(b.az * Math.PI);
+  const len = Math.hypot(dx, dy);
+  sceneUniforms.uKeyDir.value.set(dx / len, dy / len);
+  sceneUniforms.uLightDir3.value.set(dx / len, dy / len, 0.62).normalize();
+  sceneUniforms.uConeW0.value    = W < 834 ? 54 : 96;
+  sceneUniforms.uConeSlope.value = W < 834 ? 0.52 : 0.44;
+  sceneUniforms.uShaftLen.value  = Math.hypot(W, H) * 1.05;
+
+  // the sweep drives the "through" layer; same clock as the shader
+  el.name.style.setProperty('--fm-sweep', b.sweep.toFixed(3) + '%');
+
+  const rects = glyphRects();
+  for (let i = 0; i < 8; i++){
+    const r = rects[i];
+    uGlyphs[i].set(r ? r[0] : 0, r ? r[1] : 0, r ? r[2] : 0, r ? r[3] : 0);
+  }
+  sceneUniforms.uGlyphCount.value = rects.length;
+}
+
+function draw(){
+  renderer.setRenderTarget(rt);
+  renderer.render(sceneScene, camera);
+  renderer.setRenderTarget(null);
+  renderer.render(compScene, camera);
+}
+
+function render(t){
+  const b = beat(typeof t === 'number' ? t : 0);
+  applyBeat(b);
+  draw();
+  return b;
+}
+
+window.addEventListener('resize', () => { layout(); sizeTargets(); render(lastT); });
+let lastT = 0;
+
+/* ── public instrument bus (A5's subset, §8.2) ────────────────────────────── */
+async function boot(){
+  await loadFigure();
+  await (document.fonts ? document.fonts.ready : Promise.resolve());
+  layout(); sizeTargets();
+  // document.fonts.ready can resolve a frame before the fitted metrics settle;
+  // re-fit once the browser has actually laid the webfont out.
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  layout();
+  render(0);
+  const gl = renderer.getContext();
+  const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+  const rendererLabel = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+  window.__fmProto = {
+    render(t){ lastT = t; return render(t); },
+    layers(){ return { count: Q.dustLayers, parallax: PARALLAX.slice(0, Q.dustLayers),
+      pairwise: (() => { const p = PARALLAX.slice(0, Q.dustLayers), o = [];
+        for (let i=0;i<p.length;i++) for (let j=i+1;j<p.length;j++) o.push(+(p[i]/p[j]).toFixed(3)); return o; })() }; },
+    grainSigma(){ return GRAIN_SIGMA; },
+    grainHz(){ return GRAIN_HZ; },
+    renderer: rendererLabel,
+    quality: Q.name,
+    quality_detail: { shaftSteps:Q.shaftSteps, dustLayers:Q.dustLayers, streakTaps:Q.streakTaps, resolutionScale:Q.scale },
+    dpr,
+    figureAsset,
+    geometry(){ return { plane:G.plane, figure:G.figure, h1:G.h1, glyphs:glyphRects(), h1Fit }; },
+    reducedMotion,
+    words(){ return { name:HERO.name, role:HERO.role, statement:HERO.statement,
+      ledger:HERO.ledger.map(r => `${r.value} ${r.label} ${r.source}`) }; },
+  };
+  document.documentElement.setAttribute('data-fm-proto', 'ready');
+  if (new URLSearchParams(location.search).get('play') === '1'){
+    const t0 = performance.now();
+    const loop = () => { render((performance.now() - t0) / 1000); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  }
+}
+boot();
+</script>
+</body>
+</html>

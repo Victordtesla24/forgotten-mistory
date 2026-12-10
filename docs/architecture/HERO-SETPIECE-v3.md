@@ -1,5 +1,7 @@
 # HERO-SETPIECE-v3 — the first fold as one plane, with the figure standing in it
 
+> **Superseded by `docs/architecture/CINEMATIC-VFX-v1.md` (2026-09-06)** — carried instruments: `scripts/validate/hero_plane_dominance.mjs` SPD >= 0.78 with the lit-mass floor >= 0.045 checked on the same build (this doc's §1.1 ink rule and 8 px dilation are the ink classifier for every luminance gate in v1 §5.1); the bounded copy-guard contour rule (§4.2); `TC-HERO-PLANE-03` (no pressable inside the declared plane). `TC-HERO-SET-04/05` are superseded by v1 T-29 + T-11, replaced in slice `w3-s03`.
+
 - **Task:** `t_w2_h1sa` · **Gap:** G-H1 (P0, ADV-REVIEW-20260905T2315Z §Hero FAIL) · **Role:** solutions-architect (docs/prompt.md §5)
 - **Identity:** `sa-w2-h1` · **Written:** 2026-09-06, read-only session on `/root/forgotten-mistory` @ `cd2544d`
 - **Supersedes:** `docs/architecture/HERO-FOLD-v2.md` for the R1 bar. v2's §3 measure (SPD) and §5.1 mask survive verbatim and are load-bearing here; v2's §2 composition (a reading column beside a picture column) does not.

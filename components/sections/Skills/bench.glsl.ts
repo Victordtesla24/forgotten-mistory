@@ -185,10 +185,15 @@ export const benchFieldFragmentShader = /* glsl */ `
     // every row so the plate never drops below a measuring surface, and the
     // production rows read as a lift over that floor rather than the gaps
     // reading as holes punched through it.
-    float base = plate * (0.32 + 0.12 * wash) * (0.86 + 0.18 * drift + 0.12 * breath);
-    float rules = plate * graticule * (0.30 + 0.24 * breath + 0.34 * row + 0.30 * data + 0.14 * slow);
+    float base = plate * (0.52 + 0.16 * wash) * (0.86 + 0.18 * drift + 0.14 * breath);
+    float rules = plate * graticule * (0.48 + 0.32 * breath + 0.42 * row + 0.40 * data + 0.16 * slow);
 
-    float luma = base + rules + plate * (0.34 * pulse + 0.22 * row + 0.16 * data);
+    float luma = base + rules + plate * (0.42 * pulse + 0.30 * row + 0.24 * data);
+
+    float bloomX = (p.x - 0.5) * 3.4;
+    float bloomY = (p.y - 0.42) * 2.2;
+    float bloom = plate * exp(-bloomX * bloomX) * exp(-bloomY * bloomY) * 0.34;
+    luma += bloom * (0.85 + 0.15 * breath);
 
     // Grain, from the cheap hash rather than a fourth noise lookup.
     luma += (hash(vUv * uResolution + fract(uTime)) - 0.5) * 0.012;

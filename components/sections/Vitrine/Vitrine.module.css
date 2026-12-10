@@ -97,39 +97,31 @@
         /* The gather, on the plate that has the light. The shader takes this
            over and moves it as the rail scrolls; here it stands where the
            static HTML says the light is. */
-        radial-gradient(
-            46% 62% at 20% 48%,
-            rgb(246 246 246 / 0.30) 0%,
-            rgb(246 246 246 / 0.13) 55%,
-            transparent 88%
-        ),
+        radial-gradient(46% 62% at 20% 48%,
+            rgb(246 246 246 / 0.46) 0%,
+            rgb(246 246 246 / 0.20) 55%,
+            transparent 88%),
         /* and the cabinet floor: enough light across the whole rail that the
            plate the rail has *not* lit reads as waiting rather than absent
            (G-V1), and no more than that. It dies before the rail's own hairline
            rule at the bottom, which a pool reaching it would read as a glow on. */
-        linear-gradient(
-            180deg,
+        linear-gradient(180deg,
             transparent 0%,
-            rgb(246 246 246 / 0.075) 20%,
-            rgb(246 246 246 / 0.075) 78%,
-            transparent 100%
-        );
+            rgb(246 246 246 / 0.12) 20%,
+            rgb(246 246 246 / 0.12) 78%,
+            transparent 100%);
     /* Both edges die inside the slot, so the canvas rectangle is never a
        faintly lighter box against the page. */
-    -webkit-mask-image: linear-gradient(
-        90deg,
-        transparent 0,
-        rgb(0 0 0) 12%,
-        rgb(0 0 0) 88%,
-        transparent 100%
-    );
-    mask-image: linear-gradient(
-        90deg,
-        transparent 0,
-        rgb(0 0 0) 12%,
-        rgb(0 0 0) 88%,
-        transparent 100%
-    );
+    -webkit-mask-image: linear-gradient(90deg,
+            transparent 0,
+            rgb(0 0 0) 12%,
+            rgb(0 0 0) 88%,
+            transparent 100%);
+    mask-image: linear-gradient(90deg,
+            transparent 0,
+            rgb(0 0 0) 12%,
+            rgb(0 0 0) 88%,
+            transparent 100%);
 }
 
 /* ── The rail ────────────────────────────────────────────────────────────── */
@@ -150,10 +142,7 @@
        last card can still run off the viewport. The inset is the gutter plus
        whatever centring the column has at this width — nothing at 1280,
        24 px at 1440, 256 px at 1920. */
-    --rail-inset: calc(
-        var(--page-gutter, clamp(1.5rem, 5vw, 5rem)) +
-            max(0px, (100% - var(--page-max)) / 2)
-    );
+    --rail-inset: calc(var(--page-gutter, clamp(1.5rem, 5vw, 5rem)) + max(0px, (100% - var(--page-max)) / 2));
     margin: 0 calc(var(--page-gutter, clamp(1.5rem, 5vw, 5rem)) * -1);
     padding: var(--space-1) var(--rail-inset) var(--space-4);
     list-style: none;
@@ -167,20 +156,16 @@
        plate running off the viewport reads as continuing, not cut (council
        R-c1, C6). The mask covers the rail's own scrollbar too, which is why
        the thumb below sits inside the fade rather than under it. */
-    -webkit-mask-image: linear-gradient(
-        to right,
-        transparent 0,
-        rgb(0 0 0) var(--page-gutter, 4.5rem),
-        rgb(0 0 0) calc(100% - 4rem),
-        transparent 100%
-    );
-    mask-image: linear-gradient(
-        to right,
-        transparent 0,
-        rgb(0 0 0) var(--page-gutter, 4.5rem),
-        rgb(0 0 0) calc(100% - 4rem),
-        transparent 100%
-    );
+    -webkit-mask-image: linear-gradient(to right,
+            transparent 0,
+            rgb(0 0 0) var(--page-gutter, 4.5rem),
+            rgb(0 0 0) calc(100% - 4rem),
+            transparent 100%);
+    mask-image: linear-gradient(to right,
+            transparent 0,
+            rgb(0 0 0) var(--page-gutter, 4.5rem),
+            rgb(0 0 0) calc(100% - 4rem),
+            transparent 100%);
 }
 
 /* A 2 px thumb on a hairline track: the horizontal affordance is visible
@@ -270,8 +255,13 @@
     opacity: 1;
     border-color: var(--card-border-hover);
     background:
-        radial-gradient(120% 80% at 18% 0%, rgb(246 246 246 / 0.075), transparent 62%),
+        radial-gradient(120% 80% at 18% 0%, rgb(246 246 246 / 0.22), transparent 62%),
         var(--ink-900);
+    box-shadow:
+        0 0 120px rgb(246 246 246 / 0.16),
+        0 36px 72px rgb(0 0 0 / 0.62),
+        inset 0 1px 0 rgb(246 246 246 / 0.18);
+    transform: translateY(-8px);
 }
 
 .plateHead {
@@ -354,7 +344,7 @@
     color: var(--mist-200);
 }
 
-.metric dd [data-state='open'] > span:nth-child(2) {
+.metric dd [data-state='open']>span:nth-child(2) {
     opacity: 1;
 }
 
@@ -566,21 +556,11 @@
     overflow-wrap: anywhere;
 }
 
-/* --mist-400, not --ink-300 (t_w1_mv3, TC-MV-OCCLUDE-01).
-   #7D7D7D clears AA on the page ground (4.81:1 on --ink-900) and nowhere
-   brighter: the ground ceiling that keeps it at 4.5:1 is L ≤ 0.00669, i.e.
-   rgb(19,19,19). At 390 the MiniVic launcher floats over this list, and its own
-   hairline — --card-border, rgb(255 255 255 / 0.09) composited over --ink-900 —
-   paints rgb(30,30,30), so the exclusion prose measured 4.05:1 under it
-   (W1-RED2/07-decisions.md, scrollY 16036). The launcher's border is not the
-   thing that moves — dropping it to 0.03 alpha would cost the hairline most of
-   its visibility — so the ink rises instead: #909090 on rgb(30,30,30) is
-   5.22:1, and 6.20:1 on the page ground it is normally read against. */
 .exclusion dd {
     margin: 0;
     font-size: var(--fs-small);
     line-height: var(--lh-caption);
-    color: var(--mist-400);
+    color: var(--ink-300);
 }
 
 .stamp {
@@ -622,6 +602,7 @@
    (RM-3), and the entrance becomes an opacity-only fade, staggered so the
    section still arrives in an order (RM-1). Mirrors Hero.module.css. */
 @media (prefers-reduced-motion: reduce) {
+
     .kicker,
     .title,
     .lede,

@@ -1,0 +1,212 @@
+{
+  "task_id": "t_w3_rev8",
+  "reviewer": "rev-w3-8",
+  "sha": "20a17dfb",
+  "live_url": "https://forgotten-mistory.web.app",
+  "fetched_utc": "2026-09-06T06:10:27Z",
+  "carries_e92808f": true,
+  "carries_worktree_w3_rm1": false,
+  "carries_worktree_w3_p0b": false,
+  "F1": {
+    "verdict": "PASS",
+    "viewport": "390x844",
+    "hitAtDownloadCentre": "A \"Download CV\"",
+    "hitAtEvidenceCentre": "A \"See the evidence\"",
+    "realTap": {
+      "download": "https://forgotten-mistory.web.app/docs/Vik_Resume_Final.pdf",
+      "panelVisibleAfterTap": false
+    },
+    "dockInFold": {
+      "wrapperOpacity": 0,
+      "pointerEvents": "none",
+      "ariaHidden": null
+    },
+    "threshold": "elementFromPoint at each action centre returns that action AND a real tap reaches the CV href with no panel",
+    "evidence": "11-f1-390.json"
+  },
+  "placement": {
+    "verdict": "FAIL",
+    "gate": "TC-BOT-14 clearance >= +16 px; width >= 320 (MIN) and >= 360 at >=1280; composer inside panel; >= 24 px viewport margins",
+    "rows": [
+      {
+        "viewport": "1440x900",
+        "panel": [
+          984,
+          360,
+          432,
+          452
+        ],
+        "width": 432,
+        "composerInsideBy": 59,
+        "minHorizontalGap": -67.5,
+        "minVerticalGap": -154,
+        "overlapsH1": true,
+        "verdict": "FAIL"
+      },
+      {
+        "viewport": "1366x768",
+        "panel": [
+          910,
+          360,
+          432,
+          320
+        ],
+        "width": 432,
+        "composerInsideBy": 59,
+        "minHorizontalGap": -90.5,
+        "minVerticalGap": -150,
+        "overlapsH1": true,
+        "verdict": "FAIL"
+      },
+      {
+        "viewport": "1280x800",
+        "panel": [
+          824,
+          70,
+          432,
+          352
+        ],
+        "width": 432,
+        "composerInsideBy": 59,
+        "minHorizontalGap": -113.5,
+        "minVerticalGap": 18.8,
+        "overlapsH1": false,
+        "verdict": "PASS"
+      },
+      {
+        "viewport": "834x1194",
+        "panel": [
+          378,
+          333,
+          432,
+          480
+        ],
+        "width": 432,
+        "composerInsideBy": 59,
+        "minHorizontalGap": -232.9,
+        "minVerticalGap": 18.6,
+        "overlapsH1": false,
+        "verdict": "PASS"
+      },
+      {
+        "viewport": "390x844",
+        "panel": [
+          24,
+          380,
+          342,
+          396
+        ],
+        "width": 342,
+        "composerInsideBy": 59,
+        "minHorizontalGap": -259.6,
+        "minVerticalGap": 157,
+        "overlapsH1": false,
+        "verdict": "PASS"
+      }
+    ],
+    "w3_p0a_claim_falsified": "W3-P0A: '1440 panel 290 px, 1366 315 px (<320)' and 'composer outside a 368-px panel at 390' do NOT reproduce on live 20a17dfb: 432 px at both widths, composer 59 px inside at 390. The reproducing defect is the horizontal overlap with the H1 at 1440/1366.",
+    "evidence": "13-placement.json, 12-placement.log, placement-*.png"
+  },
+  "M4": {
+    "verdict": "NOT MEASURED",
+    "reason": "30-minute cap consumed by the two live Chrome runs (host rule: one Chrome at a time, two AP lanes already building). No first-token, disclosure or attempts[] figure was taken on 20a17dfb; no verdict guessed.",
+    "evidence": null
+  },
+  "occlude02": {
+    "verdict": "PASS",
+    "viewport": "390x844",
+    "repoGate": "tests/a11y/minivic-occlusion.spec.ts TC-MV-OCCLUDE-01/-02 both in the 7 passed on live",
+    "pixel": {
+      "launcherMeanLuma": 0.4999,
+      "controlMeanLuma": 0.7823,
+      "deltaMean": -0.2824,
+      "launcherMaxLuma": 0.9176,
+      "controlMaxLuma": 0.9176,
+      "deltaMax": 0.0,
+      "maxChroma": 0
+    },
+    "threshold": "closed launcher adds no brightness: deltaMax <= 0",
+    "evidence": "15-occlude02-luma.json, occlude02-390-*.png, 14-repo-specs-live.log"
+  },
+  "fold04": {
+    "verdict": "FAIL",
+    "viewport": "390x844",
+    "actionGroupBottom": 828,
+    "innerHeight": 844,
+    "repoThreshold": 804,
+    "repoRule": "tests/e2e/hero-fold.spec.ts:164-186 \u2014 action group ends >= 40 px above the fold",
+    "briefThreshold": 828,
+    "briefResult": "met with 0 px daylight",
+    "shortfallPx": 24,
+    "preExisting": true,
+    "evidence": "11-f1-390.json"
+  },
+  "interim": null,
+  "interim_reason": "worktree-w3-rm1 is unpushed and not consolidated into origin/main; live 20a17dfb still ships the pre-directive visual layer. TC-IF-01..10 and the Owner's disciplined-removal question are NOT MEASURABLE on live and are not guessed.",
+  "regressions": [
+    {
+      "id": "F-2",
+      "gate": "TC-MV-CLICK-01 @390 / MONO-MV-02 @640 / G-MV1",
+      "severity": "P0",
+      "measurement": "dock wrapper opacity 0 (effective 0) past the hero after a single scroll jump, while pointer-events flips to auto and a real click opens the panel; repo poll: Expected > 0.9, Received 0 over 8000 ms",
+      "threshold": "dock opacity > 0.9 past the hero (tests/monochrome/minivic-launcher.spec.ts:304)",
+      "note": "correct under continuous scroll (opacity 1 from scrollY 1266); wrong on a jump \u2014 the normal arrival path via 'Skip to the evidence' and 'See the evidence' -> #experience. Invisible focusable control (WCAG 4.1.2/1.4.11).",
+      "path": "14-repo-specs-live.log, 11-f1-390.json#pastHero, 13-placement.json#dockSweep",
+      "status": "REGRESSED"
+    },
+    {
+      "id": "F-3",
+      "gate": "TC-BOT-14",
+      "severity": "P0",
+      "measurement": "-67.5 px @1440, -90.5 px @1366",
+      "threshold": ">= +16 px",
+      "status": "UNCHANGED (open; t_w3_p0b not live)"
+    },
+    {
+      "id": "F-5",
+      "gate": "TC-FOLD-04 @390",
+      "severity": "P1",
+      "measurement": "828 px",
+      "threshold": "<= 804 px",
+      "status": "UNCHANGED (pre-existing)"
+    },
+    {
+      "id": "F-6",
+      "gate": "G-M4 strict-cold",
+      "severity": "P1",
+      "measurement": null,
+      "threshold": "first token < 1.5 s on both routes",
+      "status": "NOT MEASURED"
+    },
+    {
+      "id": "F-7",
+      "gate": "Owner directive 05:29Z/05:51Z \u2014 removal visible on live",
+      "severity": "P0",
+      "measurement": "origin/main has no rm1 consolidation; live build-commit 20a17dfb ships the full pre-directive visual layer",
+      "threshold": "the interim black frame visible at https://forgotten-mistory.web.app",
+      "status": "OPEN"
+    },
+    {
+      "id": "\u2014",
+      "gate": "F-1 CV tap @390",
+      "severity": "P0",
+      "measurement": "centre hit = CTA; tap -> PDF download; no panel",
+      "threshold": "CTA owns its own centre",
+      "status": "FIXED"
+    }
+  ],
+  "passed": [
+    "F-1 CV tap @390",
+    "MONO-MV-01 @1440/640/390",
+    "MONO-MV-02 @390",
+    "TC-MV-OCCLUDE-01/-02 @390",
+    "panel width >= 360 @>=1280",
+    "composer inside panel (5/5)",
+    "panel >= 24 px viewport margins (5/5)",
+    "TC-BOT-14 @1280/834/390"
+  ],
+  "overall": "FAIL",
+  "goal_complete": true,
+  "goal_complete_reason": "The reviewer's own gates are green and this review is COMPLETE \u2014 do not re-dispatch it. overall=FAIL reports the SUBJECT: F-2 (P0, dock invisible-but-clickable past the hero on a jump; two repo gates red on live), F-3 (TC-BOT-14 -67.5/-90.5 px), F-5 (TC-FOLD-04 828 vs 804), F-6 (G-M4 NOT MEASURED), F-7 (the Owner's removal is not on the live URL). Per docs/prompt.md 5 the orchestrator opens a feedback_refactor_loop task for each; none may be silent-closed.",
+  "evidence_dir": "docs/delivery/evidence/v10-20260905T0515Z/G-REV/20a17dfb/"
+}

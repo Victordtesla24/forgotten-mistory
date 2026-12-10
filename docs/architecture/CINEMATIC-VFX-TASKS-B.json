@@ -1,0 +1,81 @@
+{
+  "$schema": "internal://forgotten-mistory/cinematic-vfx-tasks",
+  "direction": "B",
+  "title": "Direction B — the simulation school: one continuous monochrome shot through a 3D world",
+  "task_id": "t_w3_dB",
+  "doc": "docs/architecture/CINEMATIC-VFX-v1-B.md",
+  "authored": "2026-09-06",
+  "baseline": { "live_build_commit": "199f116c", "repo_head": "afad076", "owner_directive": "artifacts/kanban/INBOX/OWNER-DIRECTIVE-20260906T0529Z.md" },
+  "budgets": {
+    "first_load_js_gzip_kb_measured": 176,
+    "first_load_js_raw_kb_measured": 566,
+    "first_load_js_gzip_kb_ceiling": 200,
+    "world_chunk_gzip_kb_measured_three_only": 164,
+    "world_chunk_gzip_kb_ceiling": 260,
+    "measurement": "gzip -c on the 9 scripts referenced by out/index.html (build 6dcb4f53); three chunk out/_next/static/chunks/b536a0f1.ad3dbd768643527b.js",
+    "max_shipped_asset_kb": 500,
+    "critical_path_new_assets_kb": 286,
+    "lazy_stills_total_kb": 1100
+  },
+  "new_runtime_dependencies": [],
+  "rejected_dependencies": [
+    { "name": "postprocessing", "reason": "owns the render loop; the 18c6beb R3F/React-19 crash class; every needed pass is one hand-written shader", "gzip_kb_avoided": 65 },
+    { "name": "troika-three-text", "reason": "DOM text chosen for a11y, contrast measurability and LCP (doc §2.3)", "gzip_kb_avoided": 40 },
+    { "name": "gsap + ScrollTrigger", "reason": "framer-motion 11.18.2 useScroll is already in the first-load bundle and already drives .scroll-progress", "gzip_kb_avoided": 50 }
+  ],
+  "slices": [
+    { "id": "B-01", "title": "Hero volume: one renderer, one key light, raymarched density + tier ladder + __fm instruments", "minutes": 30, "visible": "the grey smear is gone; the hero is a lit volume with a visible key light and falloff", "files": ["components/gl/World.tsx", "components/gl/world/volume.glsl.ts", "components/gl/world/tiers.ts", "components/gl/world/instruments.ts", "components/gl/useGLCapability.ts", "components/sections/Hero/Hero.tsx"], "deletes": ["components/sections/Hero/HeroAtmosphere.tsx", "components/sections/Hero/atmosphere.glsl.ts"], "replaces": ["H-1"], "tests": ["T-01", "T-06", "T-16", "T-20", "T-27"], "depends_on": [] },
+    { "id": "B-02", "title": "Kill the five hero plates; type sits on the volume under a luma ceiling", "minutes": 26, "visible": "the four black rectangles behind eyebrow/name/role/statement are gone; the name sits in the light", "files": ["components/sections/Hero/Hero.module.css", "components/sections/Hero/Hero.tsx", "components/gl/world/volume.glsl.ts"], "deletes": [], "replaces": ["H-2", "H-3", "H-4", "H-5", "H-7", "H-8"], "tests": ["T-02", "T-04", "T-17", "T-20"], "depends_on": ["B-01"] },
+    { "id": "B-03", "title": "The figure into the world: lit plane at z -2.4; DOM img keeps LCP and a11y", "minutes": 28, "visible": "he is in the frame rather than beside it; the volume occludes his edges", "files": ["components/sections/Hero/HeroPortrait.tsx", "components/gl/world/figure.ts", "public/assets/hero/figure-1100.avif"], "deletes": [], "replaces": ["H-6"], "tests": ["T-03", "T-13", "T-20"], "depends_on": ["B-01"] },
+    { "id": "B-04", "title": "Finish pass: halation + film grain + edge darkening + dither in one shader", "minutes": 22, "visible": "the image gains a film finish; the ledger reads on the volume with no plate", "files": ["components/gl/world/finish.glsl.ts", "components/gl/World.tsx", "components/sections/Hero/Hero.tsx"], "deletes": [], "replaces": ["H-9"], "tests": ["T-07", "T-24", "T-20"], "depends_on": ["B-02", "B-03"] },
+    { "id": "B-05", "title": "The name assembles out of light: SDF particle entry, handoff to the h1", "minutes": 30, "visible": "on load the name is built from particles, then hands off to real selectable text", "files": ["components/gl/world/name.ts", "scripts/assets/name_sdf.mjs", "public/assets/world/name-sdf.png"], "deletes": [], "replaces": [], "tests": ["T-05", "T-20"], "depends_on": ["B-04"] },
+    { "id": "B-06", "title": "Tier D: AVIF stills pipeline; ?gl=off and reduced-motion become the still", "minutes": 28, "visible": "?gl=off and prefers-reduced-motion show a composed still, not a blank", "files": ["scripts/assets/world_stills.mjs", "components/gl/Scene.tsx", "public/assets/world/still-hero.avif"], "deletes": [], "replaces": [], "tests": ["T-11", "T-14", "T-15", "T-21"], "depends_on": ["B-05"] },
+    { "id": "B-07", "title": "The camera path: one continuous shot across all six sections", "minutes": 30, "visible": "scrolling moves one camera; no section boundary reads as a hard edge", "files": ["components/gl/world/path.ts", "app/page.tsx", "components/sections/About/About.tsx", "components/sections/Experience/Experience.tsx", "components/sections/Skills/Skills.tsx", "components/sections/Vitrine/Vitrine.tsx", "components/sections/Listen/Listen.tsx"], "deletes": [], "replaces": [], "tests": ["T-09", "T-18", "T-20"], "depends_on": ["B-06"] },
+    { "id": "B-08", "title": "About: ten-spoke particle instrument (7 answered dense and lit, 3 open sparse and dark)", "minutes": 30, "visible": "the blown-out starburst disc is gone; ten filaments, seven dense and three sparse", "files": ["components/sections/About/About.tsx", "components/sections/About/AboutInstrument.tsx"], "deletes": ["components/sections/About/Compass.tsx", "components/sections/About/Compass.module.css", "components/sections/About/AboutField.tsx", "components/sections/About/field.glsl.ts"], "replaces": ["A-1", "A-2", "A-3", "A-4"], "tests": ["T-08", "T-26", "T-20"], "depends_on": ["B-07"] },
+    { "id": "B-09", "title": "Experience: eight strata slabs to scale, flown through", "minutes": 30, "visible": "the framed Gantt is gone; the camera descends along real-length strata", "files": ["components/sections/Experience/Experience.tsx", "components/sections/Experience/Terrain.tsx"], "deletes": ["components/sections/Experience/CareerStrata.tsx", "components/sections/Experience/strata.glsl.ts", "components/sections/Experience/CareerDescent.tsx", "components/sections/Experience/descent.glsl.ts"], "replaces": ["E-1", "E-2", "E-3", "E-4", "E-5", "E-6", "E-7", "E-8"], "tests": ["T-25", "T-09", "T-20"], "depends_on": ["B-07"] },
+    { "id": "B-10", "title": "Skills: the lit lattice, holes where nothing was tested", "minutes": 28, "visible": "the bench table becomes a lattice; untested cells are holes the key light passes through", "files": ["components/sections/Skills/Skills.tsx", "components/sections/Skills/Lattice.tsx"], "deletes": ["components/sections/Skills/Bench.tsx", "components/sections/Skills/Bench.module.css", "components/sections/Skills/BenchField.tsx", "components/sections/Skills/bench.glsl.ts"], "replaces": ["S-1", "S-2", "S-3"], "tests": ["T-02", "T-17", "T-20"], "depends_on": ["B-07"] },
+    { "id": "B-11", "title": "Vitrine: six frames standing in depth of field", "minutes": 30, "visible": "the bordered cards and wireframe clip-art are gone; frames separate by depth and bokeh", "files": ["components/sections/Vitrine/Vitrine.tsx", "components/sections/Vitrine/Frames.tsx"], "deletes": ["components/sections/Vitrine/Drawings.tsx", "components/sections/Vitrine/Drawings.module.css", "components/sections/Vitrine/VitrineField.tsx", "components/sections/Vitrine/vitrine.glsl.ts"], "replaces": ["V-1", "V-2", "V-3", "V-4"], "tests": ["T-19", "T-20"], "depends_on": ["B-07"] },
+    { "id": "B-12", "title": "Listen: the camera comes to rest", "minutes": 24, "visible": "motion decays to zero; the shot ends on the closing card", "files": ["components/sections/Listen/Listen.tsx", "components/site/Footer.tsx"], "deletes": ["components/sections/Listen/ListenField.tsx", "components/sections/Listen/listen.glsl.ts"], "replaces": ["L-1", "L-2", "L-3", "C-4"], "tests": ["T-09", "T-17", "T-20"], "depends_on": ["B-07"] },
+    { "id": "B-13", "title": "Chrome into the world: nav, MiniVic dock, scroll seam", "minutes": 26, "visible": "the nav wordmark plate is gone; Ask Mini Vic is still visible and clickable at 390", "files": ["components/site/Navigation.tsx", "components/MiniVicBot.tsx", "app/globals.css", "app/page.tsx"], "deletes": [], "replaces": ["C-1", "C-2", "C-3"], "tests": ["T-22", "T-23", "T-17"], "depends_on": ["B-08", "B-09", "B-10", "B-11", "B-12"] },
+    { "id": "B-14", "title": "Gold out of every shader; the chroma gate moves onto the rendered frame", "minutes": 20, "visible": "nothing in the image is graded gold except a sourced claim", "files": ["lib/palette.ts", "components/gl/world/volume.glsl.ts", "components/gl/world/finish.glsl.ts", "tests/monochrome/monochrome.spec.ts", "tests/monochrome/gold-semantics.spec.ts"], "deletes": [], "replaces": [], "tests": ["T-12", "T-28"], "depends_on": ["B-13"] },
+    { "id": "B-15", "title": "Full gate run, visual baselines, supersede register", "minutes": 30, "visible": "every CQ has a number and a frame beside it in the evidence directory", "files": ["scripts/validate/cq_probe.mjs", "tests/baselines/visual/screenshots.spec.ts-snapshots", "tests/baselines/overhaul/render.spec.ts-snapshots", "docs/delivery/evidence"], "deletes": [], "replaces": [], "tests": ["T-10"], "depends_on": ["B-14"] }
+  ],
+  "first_ship": { "slice": "B-01", "minutes": 30, "visible_on_live": true },
+  "cq": [
+    { "id": "CQ-01", "name": "luma dynamic range in the first fold", "threshold_1440": "p99-p1 >= 0.85", "threshold_390": "p99-p1 >= 0.80" },
+    { "id": "CQ-02", "name": "flat-fill ratio (64x64 tiles, sigma < 0.01, text excluded)", "threshold_1440": "<= 0.15", "threshold_390": "<= 0.20" },
+    { "id": "CQ-03", "name": "depth layers with distinct parallax ratios", "threshold_1440": ">= 3 layers, pairwise separation >= 1.35x", "threshold_390": "same" },
+    { "id": "CQ-04a", "name": "light through type (ground swing under the name) + AA ceiling", "threshold_1440": "swing >= 0.12 and p95 ground <= 0.17", "threshold_390": "swing >= 0.10 and p95 ground <= 0.17" },
+    { "id": "CQ-04b", "name": "the name is assembled from light", "threshold_1440": "coverage <= 0.05 at t=0 -> >= 0.45 at t=1.45s", "threshold_390": "same" },
+    { "id": "CQ-05", "name": "volumetric scattering gradient across the plane", "threshold_1440": ">= 16:1 (4 stops), monotone over >= 70%", "threshold_390": ">= 11:1 (3.5 stops)" },
+    { "id": "CQ-06", "name": "film grain amplitude", "threshold_1440": "sigma in [0.010, 0.030]", "threshold_390": "sigma in [0.010, 0.030]" },
+    { "id": "CQ-07", "name": "section boundary continuity at 24 scroll positions", "threshold_1440": "|delta luma| <= 0.20", "threshold_390": "<= 0.20" },
+    { "id": "CQ-08", "name": "frame time p95 (renderer label recorded; SwiftShader structural only)", "threshold_1440": "p95 <= 16.7 ms at DPR 1, tier A, mid GPU", "threshold_390": "p95 <= 16.7 ms, tier C" },
+    { "id": "CQ-09", "name": "reduced-motion still passes every static CQ", "threshold_1440": "CQ-01/02/03/05/06/10/14 all pass", "threshold_390": "all pass" },
+    { "id": "CQ-10", "name": "chroma 0 outside gold marks", "threshold_1440": "max(R,G,B)-min(R,G,B) <= 2/255", "threshold_390": "<= 2/255" },
+    { "id": "CQ-11", "name": "stage-plane dominance (carried)", "threshold_1440": "SPD >= 0.78 on / and /?gl=force", "threshold_390": ">= 0.78" },
+    { "id": "CQ-12", "name": "vitals (carried)", "threshold_1440": "LCP < 2.5 s, CLS < 0.05", "threshold_390": "LCP < 2.5 s, CLS < 0.05" },
+    { "id": "CQ-13", "name": "asset and bundle budgets (carried)", "threshold_1440": "no out/ file > 500 kB; first-load JS <= 200 kB gzip", "threshold_390": "same" },
+    { "id": "CQ-14", "name": "text contrast on /, ?gl=force, ?gl=off (carried)", "threshold_1440": ">= 4.5:1 every visible text node", "threshold_390": ">= 4.5:1" },
+    { "id": "CQ-15", "name": "one continuous shot: single renderer, C1 camera path", "threshold_1440": "1 WebGLRenderer; no |d2C| spike > 6x median over 200 steps", "threshold_390": "same" },
+    { "id": "CQ-16", "name": "defocus is real (Laplacian variance ratio, focus vs neighbour)", "threshold_1440": "neighbour <= 0.35x focus", "threshold_390": "<= 0.45x focus" }
+  ],
+  "aq": ["AQ-01", "AQ-02", "AQ-03", "AQ-04", "AQ-05", "AQ-06", "AQ-07", "AQ-08"],
+  "aq_pass_bar": "mean >= 4.0 across AQ-01..AQ-08 and no criterion below 3, scored by an independent reviewer from six frames on / and ?gl=off",
+  "carried_instruments": [
+    "hero_plane_dominance SPD >= 0.78 at 1440/1280/834/390 x / and ?gl=force",
+    "About story metric (ABOUT-STORY-v2 §4) re-expressed on the spoke instrument: open/answered structure ratio >= 3.0, absolute >= 0.20, no inversion >= 1.20",
+    "palette chroma 0 outside gold marks",
+    "TC-MV-CLICK-01 first-fold click and G-MV1 (never display:none below 834 px)",
+    "?gl=force 0 pageerrors and canvases >= 1 (the 18c6beb probe)",
+    "?gl=off readability of every heading, channel and repository limits string",
+    "CT-10 hero ledger caliper grade stays self-reported",
+    "experience 3 sourced / 5 open brackets; about side==='role' => sourced===false"
+  ],
+  "superseded_thresholds": [
+    { "original": "name glyph luma varies >= 0.35 across a 3 s sweep", "reason": "unattainable simultaneously with AA contrast: white #F6F6F6 at 4.5:1 caps the ground under the glyph at L <= 0.17, and stroke pixels are constant by construction", "replaced_by": ["CQ-04a", "CQ-04b"], "stronger_because": "CQ-04a asserts the AA ceiling at every t, which the original did not, and CQ-04b asserts the assembly actually happens" }
+  ],
+  "tdd_case_count": 28,
+  "removal_rows": 35,
+  "prototype": { "task": "t_w3_pb", "port": 5602, "frames": 6, "evidence_dir": "docs/delivery/evidence/v10-20260905T0515Z/W3-PROTO-B/", "note": "CQ-08 captured but labelled structural-only on this GPU-less host" }
+}

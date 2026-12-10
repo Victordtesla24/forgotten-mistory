@@ -1,0 +1,838 @@
+npm notice run forgotten-mistory@2.0.0 npx
+npm notice run 'playwright' test tests/e2e/hero.spec.ts tests/e2e/hero-fold.spec.ts tests/e2e/hero-photo.spec.ts tests/e2e/about.spec.ts tests/a11y/hero-contrast.spec.ts tests/monochrome/hero-palette.spec.ts --workers=2 --reporter=list
+
+[2mRunning [22m85[2m tests using [22m2[2m workers[22m
+
+[hero-a11y-01] 1440×900 prefers-reduced-motion still
+  text union         = {"x":96,"y":107,"w":955.484375,"h":384.890625}
+  text union + 8 px  = {"x":88,"y":99,"w":971.484375,"h":400.890625}
+  uCopyGuard          = not mounted on this path (poster carries the guard)
+  h1#hero-name           P95 L = 0.0060  glyph L = 0.9216  ratio = 17.33:1 PASS  "Vikram Deshpande"
+  h1#hero-name           P95 L = 0.0060  glyph L = 0.9216  ratio = 17.33:1 PASS  "Vikram Deshpande"
+  p.Hero_role__DCbYG     P95 L = 0.0060  glyph L = 0.6105  ratio = 11.78:1 PASS  "Delivery leadership · AI solutions architecture"
+  p.Hero_statement___HX_b P95 L = 0.0065  glyph L = 0.2789  ratio = 5.82:1 PASS  "Sixteen years leading delivery across government"
+  p.Hero_statement___HX_b P95 L = 0.0065  glyph L = 0.2789  ratio = 5.82:1 PASS  "Sixteen years leading delivery across government"
+  p.Hero_statement___HX_b P95 L = 0.0065  glyph L = 0.2789  ratio = 5.82:1 PASS  "Sixteen years leading delivery across government"
+  a.Hero_primaryAction__SBJFA P95 L = 0.9216  glyph L = 0.0030  ratio = 18.32:1 PASS  "See the evidence"
+  a.Hero_secondaryAction__jCqGE P95 L = 0.0065  glyph L = 0.9216  ratio = 17.19:1 PASS  "Download CV"
+  [32m✓[39m  [2m 2 [22m[chromium] › tests/a11y/hero-contrast.spec.ts:136:11 › TC-HERO-A11Y-01 @ 1440×900 — the plane never washes out a glyph › TC-HERO-A11Y-01 @ 1440×900 [still] — P95 contrast ≥ 4.5:1, guard bounded[2m (6.4s)[22m
+  [31m✘[39m  [2m 1 [22m[31m[chromium] › tests/a11y/hero-contrast.spec.ts:136:11 › TC-HERO-A11Y-01 @ 1440×900 — the plane never washes out a glyph › TC-HERO-A11Y-01 @ 1440×900 [gl] — P95 contrast ≥ 4.5:1, guard bounded[39m[2m (34.0s)[22m
+  [31m✘[39m  [2m 3 [22m[31m[chromium] › tests/a11y/hero-contrast.spec.ts:136:11 › TC-HERO-A11Y-01 @ 1280×800 — the plane never washes out a glyph › TC-HERO-A11Y-01 @ 1280×800 [gl] — P95 contrast ≥ 4.5:1, guard bounded[39m[2m (31.8s)[22m
+[hero-a11y-01] 1280×800 prefers-reduced-motion still
+  text union         = {"x":64,"y":95,"w":873.515625,"h":350.90625}
+  text union + 8 px  = {"x":56,"y":87,"w":889.515625,"h":366.90625}
+  uCopyGuard          = not mounted on this path (poster carries the guard)
+  h1#hero-name           P95 L = 0.0056  glyph L = 0.9216  ratio = 17.47:1 PASS  "Vikram Deshpande"
+  h1#hero-name           P95 L = 0.0060  glyph L = 0.9216  ratio = 17.33:1 PASS  "Vikram Deshpande"
+  p.Hero_role__DCbYG     P95 L = 0.0060  glyph L = 0.6105  ratio = 11.78:1 PASS  "Delivery leadership · AI solutions architecture"
+  p.Hero_statement___HX_b P95 L = 0.0060  glyph L = 0.2789  ratio = 5.87:1 PASS  "Sixteen years leading delivery across government"
+  p.Hero_statement___HX_b P95 L = 0.0060  glyph L = 0.2789  ratio = 5.87:1 PASS  "Sixteen years leading delivery across government"
+  p.Hero_statement___HX_b P95 L = 0.0060  glyph L = 0.2789  ratio = 5.87:1 PASS  "Sixteen years leading delivery across government"
+  a.Hero_primaryAction__SBJFA P95 L = 0.9216  glyph L = 0.0030  ratio = 18.32:1 PASS  "See the evidence"
+  a.Hero_secondaryAction__jCqGE P95 L = 0.0065  glyph L = 0.9216  ratio = 17.19:1 PASS  "Download CV"
+  [32m✓[39m  [2m 4 [22m[chromium] › tests/a11y/hero-contrast.spec.ts:136:11 › TC-HERO-A11Y-01 @ 1280×800 — the plane never washes out a glyph › TC-HERO-A11Y-01 @ 1280×800 [still] — P95 contrast ≥ 4.5:1, guard bounded[2m (4.3s)[22m
+[hero-a11y-01] 834×1194 prefers-reduced-motion still
+  text union         = {"x":41.6875,"y":149,"w":749.71875,"h":341.765625}
+  text union + 8 px  = {"x":33.6875,"y":141,"w":765.71875,"h":357.765625}
+  uCopyGuard          = not mounted on this path (poster carries the guard)
+  h1#hero-name           P95 L = 0.0056  glyph L = 0.9216  ratio = 17.47:1 PASS  "Vikram Deshpande"
+  h1#hero-name           P95 L = 0.0056  glyph L = 0.9216  ratio = 17.47:1 PASS  "Vikram Deshpande"
+  p.Hero_role__DCbYG     P95 L = 0.0056  glyph L = 0.6105  ratio = 11.88:1 PASS  "Delivery leadership · AI solutions architecture"
+  p.Hero_statement___HX_b P95 L = 0.0060  glyph L = 0.2789  ratio = 5.87:1 PASS  "Sixteen years leading delivery across government"
+  p.Hero_statement___HX_b P95 L = 0.0060  glyph L = 0.2789  ratio = 5.87:1 PASS  "Sixteen years leading delivery across government"
+  p.Hero_statement___HX_b P95 L = 0.0060  glyph L = 0.2789  ratio = 5.87:1 PASS  "Sixteen years leading delivery across government"
+  a.Hero_primaryAction__SBJFA P95 L = 0.9216  glyph L = 0.0030  ratio = 18.32:1 PASS  "See the evidence"
+  a.Hero_secondaryAction__jCqGE P95 L = 0.0065  glyph L = 0.9216  ratio = 17.19:1 PASS  "Download CV"
+  [32m✓[39m  [2m 5 [22m[chromium] › tests/a11y/hero-contrast.spec.ts:136:11 › TC-HERO-A11Y-01 @ 834×1194 — the plane never washes out a glyph › TC-HERO-A11Y-01 @ 834×1194 [still] — P95 contrast ≥ 4.5:1, guard bounded[2m (5.7s)[22m
+  [31m✘[39m  [2m 6 [22m[31m[chromium] › tests/a11y/hero-contrast.spec.ts:136:11 › TC-HERO-A11Y-01 @ 834×1194 — the plane never washes out a glyph › TC-HERO-A11Y-01 @ 834×1194 [gl] — P95 contrast ≥ 4.5:1, guard bounded[39m[2m (33.8s)[22m
+  [31m✘[39m  [2m 7 [22m[31m[chromium] › tests/a11y/hero-contrast.spec.ts:136:11 › TC-HERO-A11Y-01 @ 390×844 — the plane never washes out a glyph › TC-HERO-A11Y-01 @ 390×844 [gl] — P95 contrast ≥ 4.5:1, guard bounded[39m[2m (31.9s)[22m
+[hero-a11y-01] 390×844 prefers-reduced-motion still
+  text union         = {"x":24,"y":105.15625,"w":330.53125,"h":400.578125}
+  text union + 8 px  = {"x":16,"y":97.15625,"w":346.53125,"h":416.578125}
+  uCopyGuard          = not mounted on this path (poster carries the guard)
+  h1#hero-name           P95 L = 0.0056  glyph L = 0.9216  ratio = 17.47:1 PASS  "Vikram Deshpande"
+  h1#hero-name           P95 L = 0.0060  glyph L = 0.9216  ratio = 17.33:1 PASS  "Vikram Deshpande"
+  p.Hero_role__DCbYG     P95 L = 0.0065  glyph L = 0.6105  ratio = 11.69:1 PASS  "Delivery leadership · AI solutions architecture"
+  p.Hero_role__DCbYG     P95 L = 0.0065  glyph L = 0.6105  ratio = 11.69:1 PASS  "Delivery leadership · AI solutions architecture"
+  p.Hero_statement___HX_b P95 L = 0.0065  glyph L = 0.2789  ratio = 5.82:1 PASS  "Sixteen years leading delivery across government"
+  p.Hero_statement___HX_b P95 L = 0.0065  glyph L = 0.2789  ratio = 5.82:1 PASS  "Sixteen years leading delivery across government"
+  p.Hero_statement___HX_b P95 L = 0.0065  glyph L = 0.2789  ratio = 5.82:1 PASS  "Sixteen years leading delivery across government"
+  p.Hero_statement___HX_b P95 L = 0.0065  glyph L = 0.2789  ratio = 5.82:1 PASS  "Sixteen years leading delivery across government"
+  p.Hero_statement___HX_b P95 L = 0.0065  glyph L = 0.2789  ratio = 5.82:1 PASS  "Sixteen years leading delivery across government"
+  p.Hero_statement___HX_b P95 L = 0.0065  glyph L = 0.2789  ratio = 5.82:1 PASS  "Sixteen years leading delivery across government"
+  a.Hero_primaryAction__SBJFA P95 L = 0.9216  glyph L = 0.0030  ratio = 18.32:1 PASS  "See the evidence"
+  a.Hero_secondaryAction__jCqGE P95 L = 0.0065  glyph L = 0.9216  ratio = 17.19:1 PASS  "Download CV"
+  [32m✓[39m  [2m 8 [22m[chromium] › tests/a11y/hero-contrast.spec.ts:136:11 › TC-HERO-A11Y-01 @ 390×844 — the plane never washes out a glyph › TC-HERO-A11Y-01 @ 390×844 [still] — P95 contrast ≥ 4.5:1, guard bounded[2m (8.9s)[22m
+  [31m✘[39m  [2m 9 [22m[31m[chromium] › tests/a11y/hero-contrast.spec.ts:364:7 › TC-HERO-A11Y-02 @ 1440x900 — exact focus order, no tab stop in the plane, ≥ 48 px targets[39m[2m (35.5s)[22m
+  [31m✘[39m  [2m10 [22m[31m[chromium] › tests/a11y/hero-contrast.spec.ts:364:7 › TC-HERO-A11Y-02 @ 1280x800 — exact focus order, no tab stop in the plane, ≥ 48 px targets[39m[2m (34.2s)[22m
+  [31m✘[39m  [2m11 [22m[31m[chromium] › tests/a11y/hero-contrast.spec.ts:364:7 › TC-HERO-A11Y-02 @ 834x1194 — exact focus order, no tab stop in the plane, ≥ 48 px targets[39m[2m (32.8s)[22m
+  [31m✘[39m  [2m12 [22m[31m[chromium] › tests/a11y/hero-contrast.spec.ts:364:7 › TC-HERO-A11Y-02 @ 390x844 — exact focus order, no tab stop in the plane, ≥ 48 px targets[39m[2m (33.7s)[22m
+  [32m✓[39m  [2m13 [22m[chromium] › tests/e2e/about.spec.ts:39:7 › About › TC-ABOUT-01: all ten dimensions render, in the engine’s own order[2m (4.5s)[22m
+  [32m✓[39m  [2m14 [22m[chromium] › tests/e2e/about.spec.ts:60:7 › About › TC-ABOUT-03: no dimension is given a score[2m (4.9s)[22m
+  [32m✓[39m  [2m16 [22m[chromium] › tests/e2e/about.spec.ts:80:7 › About › TC-ABOUT-04: the dimensions name their source[2m (6.0s)[22m
+  [32m✓[39m  [2m15 [22m[chromium] › tests/e2e/about.spec.ts:47:7 › About › TC-ABOUT-02: every dimension carries an answer and its evidence[2m (9.4s)[22m
+  [32m✓[39m  [2m17 [22m[chromium] › tests/e2e/about.spec.ts:86:7 › About › TC-ABOUT-05: job-side dimensions are labelled as such[2m (6.6s)[22m
+  [32m✓[39m  [2m18 [22m[chromium] › tests/e2e/about.spec.ts:99:7 › About › TC-ABOUT-06: the ten items are reading aids, not tab stops[2m (7.0s)[22m
+  [31m✘[39m  [2m19 [22m[31m[chromium] › tests/e2e/about.spec.ts:153:7 › About › TC-ABOUT-07: the section is complete without WebGL[39m[2m (21.6s)[22m
+  [31m✘[39m  [2m20 [22m[31m[chromium] › tests/e2e/about.spec.ts:217:7 › About › TC-ABOUT-08: the compass turns as the reader scrolls — item 6 centred reads 06 / FROM THE ROLE[39m[2m (19.5s)[22m
+  [31m✘[39m  [2m21 [22m[31m[chromium] › tests/e2e/about.spec.ts:241:7 › About › TC-ABOUT-09: hover overrides the scroll index, and leaving the list hands it back[39m[2m (21.4s)[22m
+  [31m✘[39m  [2m22 [22m[31m[chromium] › tests/e2e/about.spec.ts:260:7 › About › TC-ABOUT-10: on first entry the bezel sweeps once — 1160 ms, emphasised ease, never again[39m[2m (21.2s)[22m
+  [31m✘[39m  [2m24 [22m[31m[chromium] › tests/e2e/about.spec.ts:331:7 › About › TC-ABOUT-12: no gold on the face — the active sector, its numeral and the ring stay achromatic[39m[2m (25.3s)[22m
+  [31m✘[39m  [2m23 [22m[31m[chromium] › tests/e2e/about.spec.ts:303:7 › About › TC-ABOUT-11: under reduced motion the index snaps — no sweep, no travel, still swept[39m[2m (31.3s)[22m
+  [32m✓[39m  [2m26 [22m[chromium] › tests/e2e/hero-fold.spec.ts:98:11 › Hero — the first fold › at 1440×900 › TC-FOLD-01: one headline, one sentence, one action group at 1440×900[2m (9.1s)[22m
+  [31m✘[39m  [2m25 [22m[31m[chromium] › tests/e2e/about.spec.ts:371:7 › About › TC-ABOUT-13: at 1440 the dial and the first dimension share a baseline[39m[2m (18.3s)[22m
+  [32m✓[39m  [2m27 [22m[chromium] › tests/e2e/hero-fold.spec.ts:98:11 › Hero — the first fold › at 1280×800 › TC-FOLD-01: one headline, one sentence, one action group at 1280×800[2m (8.6s)[22m
+  [32m✓[39m  [2m28 [22m[chromium] › tests/e2e/hero-fold.spec.ts:98:11 › Hero — the first fold › at 390×844 › TC-FOLD-01: one headline, one sentence, one action group at 390×844[2m (5.5s)[22m
+  [32m✓[39m  [2m29 [22m[chromium] › tests/e2e/hero-fold.spec.ts:98:11 › Hero — the first fold › at 834×1194 › TC-FOLD-01: one headline, one sentence, one action group at 834×1194[2m (6.0s)[22m
+  [32m✓[39m  [2m30 [22m[chromium] › tests/e2e/hero-photo.spec.ts:93:7 › Hero photograph › TC-PHOTO-01: at 1440 the figure owns the right column — ≥34 % of the viewport and ≥440 px[2m (5.6s)[22m
+  [32m✓[39m  [2m32 [22m[chromium] › tests/e2e/hero-photo.spec.ts:184:7 › Hero photograph › TC-PHOTO-03: the still is monochrome in its bytes — no filter does the work[2m (6.0s)[22m
+  [31m✘[39m  [2m31 [22m[31m[chromium] › tests/e2e/hero-photo.spec.ts:115:7 › Hero photograph › TC-PHOTO-02: at 390 the figure bleeds to the right edge only and stands above the copy[39m[2m (10.5s)[22m
+  [32m✓[39m  [2m33 [22m[chromium] › tests/e2e/hero-photo.spec.ts:243:7 › Hero photograph › TC-PHOTO-03b: the rendered <picture> at 1440 is monochrome on ≥ 99.5% of its pixels[2m (4.5s)[22m
+  [32m✓[39m  [2m34 [22m[chromium] › tests/e2e/hero-photo.spec.ts:283:7 › Hero photograph › TC-PHOTO-03c: GET /assets/my-hero-avatar.mp4 answers 200 video/mp4[2m (3.5s)[22m
+  [32m✓[39m  [2m35 [22m[chromium] › tests/e2e/hero-photo.spec.ts:295:7 › Hero photograph › TC-PHOTO-04: at rest the loop has no source and never plays[2m (6.7s)[22m
+  [32m✓[39m  [2m36 [22m[chromium] › tests/e2e/hero-photo.spec.ts:309:7 › Hero photograph › TC-PHOTO-05: hover starts the loop; leaving pauses it[2m (3.2s)[22m
+  [32m✓[39m  [2m37 [22m[chromium] › tests/e2e/hero-photo.spec.ts:327:7 › Hero photograph › TC-PHOTO-06: the control is keyboard-operable — Enter plays, Enter pauses[2m (6.4s)[22m
+  [32m✓[39m  [2m38 [22m[chromium] › tests/e2e/hero-photo.spec.ts:366:7 › Hero photograph › TC-PHOTO-07: reduced motion plays nothing at rest and runs no animation[2m (9.1s)[22m
+  [32m✓[39m  [2m39 [22m[chromium] › tests/e2e/hero-photo.spec.ts:394:7 › Hero photograph › TC-PHOTO-08: TC-HERO-12 still holds — an action ends inside the first 844 px at 390[2m (5.8s)[22m
+  [32m✓[39m  [2m41 [22m[chromium] › tests/e2e/hero-photo.spec.ts:445:7 › Hero photograph › TC-PHOTO-10: no gold anywhere in or around the figure[2m (3.2s)[22m
+Hover shifts: []
+  [32m✓[39m  [2m42 [22m[chromium] › tests/e2e/hero-photo.spec.ts:496:7 › Hero photograph › TC-PHOTO-11: the still carries width/height and the box never shifts[2m (4.4s)[22m
+  [31m✘[39m  [2m43 [22m[31m[chromium] › tests/e2e/hero-photo.spec.ts:574:7 › Hero photograph at 834 › TC-PHOTO-12: at 834 the figure still owns the whole right column[39m[2m (1.5s)[22m
+  [32m✓[39m  [2m44 [22m[chromium] › tests/e2e/hero-photo.spec.ts:611:7 › Hero photograph — masked into the plane (g2h1-04) › PH-1: no closed rectangle — border, outline and box-shadow are none on the box and its children; zero ticks in the fold[2m (2.1s)[22m
+  [31m✘[39m  [2m40 [22m[31m[chromium] › tests/e2e/hero-photo.spec.ts:406:7 › Hero photograph › TC-PHOTO-09: the decoration that remains — the caption plate and the bloom (no ticks, no frame)[39m[2m (17.9s)[22m
+  [31m✘[39m  [2m45 [22m[31m[chromium] › tests/e2e/hero-photo.spec.ts:644:7 › Hero photograph — masked into the plane (g2h1-04) › PH-2: the edges dissolve — 4 px inside every edge, the photograph adds ≤ 0.04 of luminance to the plane[39m[2m (5.1s)[22m
+  [32m✓[39m  [2m46 [22m[chromium] › tests/e2e/hero-photo.spec.ts:766:7 › Hero photograph — masked into the plane (g2h1-04) › PH-3: the face survives — the mask is opaque over the upper-centre; no gradient crosses it[2m (3.9s)[22m
+  [32m✓[39m  [2m48 [22m[chromium] › tests/e2e/hero-photo.spec.ts:839:7 › Hero photograph — masked into the plane (g2h1-04) › PH-5: costs nothing — the mask is compositing only; the box never resizes and figure CLS is 0 across 9 loads[2m (12.8s)[22m
+  [31m✘[39m  [2m47 [22m[31m[chromium] › tests/e2e/hero-photo.spec.ts:810:7 › Hero photograph — masked into the plane (g2h1-04) › PH-4: it is still a <figure>, its caption stands in the proof band, and nothing in it is pressable[39m[2m (19.7s)[22m
+  [32m✓[39m  [2m49 [22m[chromium] › tests/e2e/hero-photo.spec.ts:995:9 › The loop ladder — which encode a screen is actually served › a 2x screen at 1440 › TC-PHOTO-13: a 2× screen is served the smallest rung its measured box needs — and nothing larger[2m (7.9s)[22m
+  [32m✓[39m  [2m50 [22m[chromium] › tests/e2e/hero-photo.spec.ts:1045:9 › The loop ladder — which encode a screen is actually served › a 3x desktop at 1440 › TC-PHOTO-15: a 3× desktop outgrows the base rung, so an on-demand rung is fetched instead[2m (9.1s)[22m
+  [32m✓[39m  [2m51 [22m[chromium] › tests/e2e/hero-photo.spec.ts:1024:9 › The loop ladder — which encode a screen is actually served › a 3x phone at 390 › TC-PHOTO-14: a small box at 3x still resolves inside 720p — no data is spent to prove a point[2m (9.8s)[22m
+  [32m✓[39m  [2m52 [22m[chromium] › tests/e2e/hero-photo.spec.ts:1061:9 › The loop ladder — which encode a screen is actually served › a 3x desktop at 1440 › TC-PHOTO-16: Save-Data pins the same screen back to the 720p rung[2m (8.9s)[22m
+  [32m✓[39m  [2m54 [22m[chromium] › tests/e2e/hero-photo.spec.ts:1088:7 › The loop ladder — which encode a screen is actually served › TC-PHOTO-18: both on-demand rungs are published — the URLs the ladder names answer 200[2m (2.2s)[22m
+  [32m✓[39m  [2m55 [22m[chromium] › tests/e2e/hero-photo.spec.ts:1103:7 › The loop ladder — which encode a screen is actually served › TC-PHOTO-19: at rest none of the three rungs is requested[2m (7.3s)[22m
+  [32m✓[39m  [2m53 [22m[chromium] › tests/e2e/hero-photo.spec.ts:1074:9 › The loop ladder — which encode a screen is actually served › a 3x desktop at 1440 › TC-PHOTO-17: a browser with no AV1 decoder never receives the WebM rung[2m (12.5s)[22m
+  [32m✓[39m  [2m56 [22m[chromium] › tests/e2e/hero.spec.ts:36:7 › Hero › TC-HERO-01: the name is the page h1[2m (7.5s)[22m
+  [32m✓[39m  [2m57 [22m[chromium] › tests/e2e/hero.spec.ts:44:7 › Hero › TC-HERO-02: positioning, location and one-sentence statement render[2m (8.8s)[22m
+  [32m✓[39m  [2m58 [22m[chromium] › tests/e2e/hero.spec.ts:52:7 › Hero › TC-HERO-03: the statement stays within its word budget[2m (6.4s)[22m
+  [32m✓[39m  [2m59 [22m[chromium] › tests/e2e/hero.spec.ts:60:7 › Hero › TC-HERO-04: the ledger shows three figures, each with its source[2m (5.6s)[22m
+  [32m✓[39m  [2m60 [22m[chromium] › tests/e2e/hero.spec.ts:74:7 › Hero › TC-HERO-05: both actions are present and reachable[2m (5.2s)[22m
+  [32m✓[39m  [2m61 [22m[chromium] › tests/e2e/hero.spec.ts:85:7 › Hero › TC-HERO-06: recruiter channels are linked[2m (5.4s)[22m
+  [32m✓[39m  [2m62 [22m[chromium] › tests/e2e/hero.spec.ts:93:7 › Hero › TC-HERO-07: a truthful availability signal is shown[2m (5.0s)[22m
+  [32m✓[39m  [2m63 [22m[chromium] › tests/e2e/hero.spec.ts:99:7 › Hero › TC-HERO-08: the fold band fills the first viewport without overflowing it[2m (6.3s)[22m
+  [32m✓[39m  [2m64 [22m[chromium] › tests/e2e/hero.spec.ts:124:7 › Hero › TC-HERO-09: the fold carries the name and the one action group; the evidence follows it[2m (6.0s)[22m
+  [32m✓[39m  [2m65 [22m[chromium] › tests/e2e/hero.spec.ts:159:7 › Hero › TC-HERO-10: the preloader is gone[2m (4.1s)[22m
+  [32m✓[39m  [2m66 [22m[chromium] › tests/e2e/hero.spec.ts:165:7 › Hero › TC-HERO-11: the hero holds at most one WebGL context[2m (5.6s)[22m
+  [32m✓[39m  [2m68 [22m[chromium] › tests/e2e/hero.spec.ts:367:7 › Hero portrait › TC-HERO-12: the poster is eager, AVIF, correctly named, and never faded in[2m (6.6s)[22m
+  [32m✓[39m  [2m67 [22m[chromium] › tests/e2e/hero.spec.ts:176:7 › Hero › TC-HERO-12: at 390×844 the three caliper jaws align and an action sits in the first screen[2m (11.2s)[22m
+  [32m✓[39m  [2m69 [22m[chromium] › tests/e2e/hero.spec.ts:422:7 › Hero portrait › TC-HERO-13: the loop is silent, deferred, and starts only through the gate[2m (9.4s)[22m
+  [32m✓[39m  [2m70 [22m[chromium] › tests/e2e/hero.spec.ts:516:7 › Hero portrait › TC-HERO-14: reduced motion is poster only — no source, no request, no motion[2m (11.4s)[22m
+Crossfade shifts: []
+  [32m✓[39m  [2m71 [22m[chromium] › tests/e2e/hero.spec.ts:558:7 › Hero portrait › TC-HERO-15: the crossfade moves nothing — the figure box holds and CLS stays under budget[2m (8.9s)[22m
+  [32m✓[39m  [2m72 [22m[chromium] › tests/e2e/hero.spec.ts:638:7 › Hero portrait › TC-HERO-16: a failed loop leaves the poster in place and throws nothing[2m (11.6s)[22m
+  [32m✓[39m  [2m73 [22m[chromium] › tests/e2e/hero.spec.ts:666:7 › Hero portrait › TC-HERO-17: the pause button is keyboard-operable and its focus ring is achromatic[2m (8.9s)[22m
+  [32m✓[39m  [2m74 [22m[chromium] › tests/e2e/hero.spec.ts:747:7 › Hero portrait › TC-HERO-18: the photograph is monochrome and its chrome is achromatic[2m (6.4s)[22m
+  [32m✓[39m  [2m75 [22m[chromium] › tests/e2e/hero.spec.ts:807:7 › Hero portrait › TC-HERO-19: eager image weight ≤ 500 kB and the loop is fetched only on intent[2m (8.7s)[22m
+Hero LCP: H1 at 1924 ms
+  [32m✓[39m  [2m76 [22m[chromium] › tests/e2e/hero.spec.ts:845:7 › Hero portrait › TC-HERO-20: the LCP element is the poster or the h1, inside 2.5 s, at 1280×720[2m (6.1s)[22m
+  [31m✘[39m  [2m77 [22m[31m[chromium] › tests/e2e/hero.spec.ts:871:9 › Hero portrait › at 390×844 › TC-HERO-21: below 720 px the photograph bleeds to the right edge, above the copy[39m[2m (7.2s)[22m
+[TC-HERO-PAL-01] 1440×900 prefers-reduced-motion still: max chroma 0/255 at (0,0) rgb(0,0,0); 0 px over 2/255; gold/chromatic rects 0
+  [32m✓[39m  [2m79 [22m[chromium] › tests/monochrome/hero-palette.spec.ts:85:11 › TC-HERO-PAL @ 1440×900 — the fold is monochrome › TC-HERO-PAL-01 @ 1440×900 [still] — max chroma ≤ 2/255 and 0 gold rects[2m (5.5s)[22m
+  [31m✘[39m  [2m78 [22m[31m[chromium] › tests/monochrome/hero-palette.spec.ts:85:11 › TC-HERO-PAL @ 1440×900 — the fold is monochrome › TC-HERO-PAL-01 @ 1440×900 [gl] — max chroma ≤ 2/255 and 0 gold rects[39m[2m (33.5s)[22m
+  [31m✘[39m  [2m80 [22m[31m[chromium] › tests/monochrome/hero-palette.spec.ts:85:11 › TC-HERO-PAL @ 1280×800 — the fold is monochrome › TC-HERO-PAL-01 @ 1280×800 [gl] — max chroma ≤ 2/255 and 0 gold rects[39m[2m (34.1s)[22m
+[TC-HERO-PAL-01] 1280×800 prefers-reduced-motion still: max chroma 0/255 at (0,0) rgb(0,0,0); 0 px over 2/255; gold/chromatic rects 0
+  [32m✓[39m  [2m81 [22m[chromium] › tests/monochrome/hero-palette.spec.ts:85:11 › TC-HERO-PAL @ 1280×800 — the fold is monochrome › TC-HERO-PAL-01 @ 1280×800 [still] — max chroma ≤ 2/255 and 0 gold rects[2m (7.7s)[22m
+[TC-HERO-PAL-01] 834×1194 prefers-reduced-motion still: max chroma 0/255 at (0,0) rgb(0,0,0); 0 px over 2/255; gold/chromatic rects 0
+  [32m✓[39m  [2m82 [22m[chromium] › tests/monochrome/hero-palette.spec.ts:85:11 › TC-HERO-PAL @ 834×1194 — the fold is monochrome › TC-HERO-PAL-01 @ 834×1194 [still] — max chroma ≤ 2/255 and 0 gold rects[2m (7.5s)[22m
+  [31m✘[39m  [2m83 [22m[31m[chromium] › tests/monochrome/hero-palette.spec.ts:85:11 › TC-HERO-PAL @ 834×1194 — the fold is monochrome › TC-HERO-PAL-01 @ 834×1194 [gl] — max chroma ≤ 2/255 and 0 gold rects[39m[2m (34.5s)[22m
+  [31m✘[39m  [2m84 [22m[31m[chromium] › tests/monochrome/hero-palette.spec.ts:85:11 › TC-HERO-PAL @ 390×844 — the fold is monochrome › TC-HERO-PAL-01 @ 390×844 [gl] — max chroma ≤ 2/255 and 0 gold rects[39m[2m (32.7s)[22m
+[TC-HERO-PAL-01] 390×844 prefers-reduced-motion still: max chroma 0/255 at (0,0) rgb(0,0,0); 0 px over 2/255; gold/chromatic rects 0
+  [32m✓[39m  [2m85 [22m[chromium] › tests/monochrome/hero-palette.spec.ts:85:11 › TC-HERO-PAL @ 390×844 — the fold is monochrome › TC-HERO-PAL-01 @ 390×844 [still] — max chroma ≤ 2/255 and 0 gold rects[2m (3.2s)[22m
+
+
+[31m  1) [chromium] › tests/a11y/hero-contrast.spec.ts:136:11 › TC-HERO-A11Y-01 @ 1440×900 — the plane never washes out a glyph › TC-HERO-A11Y-01 @ 1440×900 [gl] — P95 contrast ≥ 4.5:1, guard bounded [39m
+
+    TimeoutError: locator.waitFor: Timeout 30000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('[data-scene="hero-atmosphere"]').locator('canvas')[22m
+
+
+    [90m   at [39m../scripts/validate/hero_plane_dominance.mjs:420
+
+    [0m [90m 418 |[39m     [36mawait[39m page[33m.[39mwaitForTimeout([35m1500[39m)[33m;[39m
+     [90m 419 |[39m   } [36melse[39m {
+    [31m[1m>[22m[39m[90m 420 |[39m     [36mawait[39m slot[33m.[39mlocator([32m'canvas'[39m)[33m.[39mwaitFor({ state[33m:[39m [32m'attached'[39m[33m,[39m timeout[33m:[39m [35m30000[39m })[33m;[39m
+     [90m     |[39m                                  [31m[1m^[22m[39m
+     [90m 421 |[39m     [90m// The shader's first frames and the entrance (transform-only, ≈1.6 s of[39m
+     [90m 422 |[39m     [90m// staggered steps) both have to land before the boxes are at rest.[39m
+     [90m 423 |[39m     [36mawait[39m page[33m.[39mwaitForTimeout([35m3000[39m)[33m;[39m[0m
+    [2m    at Module.preparePage (/root/forgotten-mistory/.claude/worktrees/w3-rm1/scripts/validate/hero_plane_dominance.mjs:420:34)[22m
+    [2m    at /root/forgotten-mistory/.claude/worktrees/w3-rm1/tests/a11y/hero-contrast.spec.ts:142:9[22m
+
+[2m    attachment #1: [1mscreenshot[2m (image/png) [2m──────────────────────────────────────────────────────────[2m[22m
+[2m    test-results/a11y-hero-contrast-TC-HERO-d1a96-trast-≥-4-5-1-guard-bounded-chromium/test-failed-1.png[22m
+[2m    [2m────────────────────────────────────────────────────────────────────────────────────────────────[2m[22m
+
+[2m    Error Context: test-results/a11y-hero-contrast-TC-HERO-d1a96-trast-≥-4-5-1-guard-bounded-chromium/error-context.md[22m
+
+[31m  2) [chromium] › tests/a11y/hero-contrast.spec.ts:136:11 › TC-HERO-A11Y-01 @ 1280×800 — the plane never washes out a glyph › TC-HERO-A11Y-01 @ 1280×800 [gl] — P95 contrast ≥ 4.5:1, guard bounded [39m
+
+    TimeoutError: locator.waitFor: Timeout 30000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('[data-scene="hero-atmosphere"]').locator('canvas')[22m
+
+
+    [90m   at [39m../scripts/validate/hero_plane_dominance.mjs:420
+
+    [0m [90m 418 |[39m     [36mawait[39m page[33m.[39mwaitForTimeout([35m1500[39m)[33m;[39m
+     [90m 419 |[39m   } [36melse[39m {
+    [31m[1m>[22m[39m[90m 420 |[39m     [36mawait[39m slot[33m.[39mlocator([32m'canvas'[39m)[33m.[39mwaitFor({ state[33m:[39m [32m'attached'[39m[33m,[39m timeout[33m:[39m [35m30000[39m })[33m;[39m
+     [90m     |[39m                                  [31m[1m^[22m[39m
+     [90m 421 |[39m     [90m// The shader's first frames and the entrance (transform-only, ≈1.6 s of[39m
+     [90m 422 |[39m     [90m// staggered steps) both have to land before the boxes are at rest.[39m
+     [90m 423 |[39m     [36mawait[39m page[33m.[39mwaitForTimeout([35m3000[39m)[33m;[39m[0m
+    [2m    at Module.preparePage (/root/forgotten-mistory/.claude/worktrees/w3-rm1/scripts/validate/hero_plane_dominance.mjs:420:34)[22m
+    [2m    at /root/forgotten-mistory/.claude/worktrees/w3-rm1/tests/a11y/hero-contrast.spec.ts:142:9[22m
+
+[2m    attachment #1: [1mscreenshot[2m (image/png) [2m──────────────────────────────────────────────────────────[2m[22m
+[2m    test-results/a11y-hero-contrast-TC-HERO-33039-trast-≥-4-5-1-guard-bounded-chromium/test-failed-1.png[22m
+[2m    [2m────────────────────────────────────────────────────────────────────────────────────────────────[2m[22m
+
+[2m    Error Context: test-results/a11y-hero-contrast-TC-HERO-33039-trast-≥-4-5-1-guard-bounded-chromium/error-context.md[22m
+
+[31m  3) [chromium] › tests/a11y/hero-contrast.spec.ts:136:11 › TC-HERO-A11Y-01 @ 834×1194 — the plane never washes out a glyph › TC-HERO-A11Y-01 @ 834×1194 [gl] — P95 contrast ≥ 4.5:1, guard bounded [39m
+
+    TimeoutError: locator.waitFor: Timeout 30000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('[data-scene="hero-atmosphere"]').locator('canvas')[22m
+
+
+    [90m   at [39m../scripts/validate/hero_plane_dominance.mjs:420
+
+    [0m [90m 418 |[39m     [36mawait[39m page[33m.[39mwaitForTimeout([35m1500[39m)[33m;[39m
+     [90m 419 |[39m   } [36melse[39m {
+    [31m[1m>[22m[39m[90m 420 |[39m     [36mawait[39m slot[33m.[39mlocator([32m'canvas'[39m)[33m.[39mwaitFor({ state[33m:[39m [32m'attached'[39m[33m,[39m timeout[33m:[39m [35m30000[39m })[33m;[39m
+     [90m     |[39m                                  [31m[1m^[22m[39m
+     [90m 421 |[39m     [90m// The shader's first frames and the entrance (transform-only, ≈1.6 s of[39m
+     [90m 422 |[39m     [90m// staggered steps) both have to land before the boxes are at rest.[39m
+     [90m 423 |[39m     [36mawait[39m page[33m.[39mwaitForTimeout([35m3000[39m)[33m;[39m[0m
+    [2m    at Module.preparePage (/root/forgotten-mistory/.claude/worktrees/w3-rm1/scripts/validate/hero_plane_dominance.mjs:420:34)[22m
+    [2m    at /root/forgotten-mistory/.claude/worktrees/w3-rm1/tests/a11y/hero-contrast.spec.ts:142:9[22m
+
+[2m    attachment #1: [1mscreenshot[2m (image/png) [2m──────────────────────────────────────────────────────────[2m[22m
+[2m    test-results/a11y-hero-contrast-TC-HERO-b14d3-trast-≥-4-5-1-guard-bounded-chromium/test-failed-1.png[22m
+[2m    [2m────────────────────────────────────────────────────────────────────────────────────────────────[2m[22m
+
+[2m    Error Context: test-results/a11y-hero-contrast-TC-HERO-b14d3-trast-≥-4-5-1-guard-bounded-chromium/error-context.md[22m
+
+[31m  4) [chromium] › tests/a11y/hero-contrast.spec.ts:136:11 › TC-HERO-A11Y-01 @ 390×844 — the plane never washes out a glyph › TC-HERO-A11Y-01 @ 390×844 [gl] — P95 contrast ≥ 4.5:1, guard bounded [39m
+
+    TimeoutError: locator.waitFor: Timeout 30000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('[data-scene="hero-atmosphere"]').locator('canvas')[22m
+
+
+    [90m   at [39m../scripts/validate/hero_plane_dominance.mjs:420
+
+    [0m [90m 418 |[39m     [36mawait[39m page[33m.[39mwaitForTimeout([35m1500[39m)[33m;[39m
+     [90m 419 |[39m   } [36melse[39m {
+    [31m[1m>[22m[39m[90m 420 |[39m     [36mawait[39m slot[33m.[39mlocator([32m'canvas'[39m)[33m.[39mwaitFor({ state[33m:[39m [32m'attached'[39m[33m,[39m timeout[33m:[39m [35m30000[39m })[33m;[39m
+     [90m     |[39m                                  [31m[1m^[22m[39m
+     [90m 421 |[39m     [90m// The shader's first frames and the entrance (transform-only, ≈1.6 s of[39m
+     [90m 422 |[39m     [90m// staggered steps) both have to land before the boxes are at rest.[39m
+     [90m 423 |[39m     [36mawait[39m page[33m.[39mwaitForTimeout([35m3000[39m)[33m;[39m[0m
+    [2m    at Module.preparePage (/root/forgotten-mistory/.claude/worktrees/w3-rm1/scripts/validate/hero_plane_dominance.mjs:420:34)[22m
+    [2m    at /root/forgotten-mistory/.claude/worktrees/w3-rm1/tests/a11y/hero-contrast.spec.ts:142:9[22m
+
+[2m    attachment #1: [1mscreenshot[2m (image/png) [2m──────────────────────────────────────────────────────────[2m[22m
+[2m    test-results/a11y-hero-contrast-TC-HERO-b5ef8-trast-≥-4-5-1-guard-bounded-chromium/test-failed-1.png[22m
+[2m    [2m────────────────────────────────────────────────────────────────────────────────────────────────[2m[22m
+
+[2m    Error Context: test-results/a11y-hero-contrast-TC-HERO-b5ef8-trast-≥-4-5-1-guard-bounded-chromium/error-context.md[22m
+
+[31m  5) [chromium] › tests/a11y/hero-contrast.spec.ts:364:7 › TC-HERO-A11Y-02 @ 1440x900 — exact focus order, no tab stop in the plane, ≥ 48 px targets [39m
+
+    TimeoutError: locator.waitFor: Timeout 30000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('[data-scene="hero-atmosphere"]').locator('canvas')[22m
+
+
+    [90m   at [39m../scripts/validate/hero_plane_dominance.mjs:420
+
+    [0m [90m 418 |[39m     [36mawait[39m page[33m.[39mwaitForTimeout([35m1500[39m)[33m;[39m
+     [90m 419 |[39m   } [36melse[39m {
+    [31m[1m>[22m[39m[90m 420 |[39m     [36mawait[39m slot[33m.[39mlocator([32m'canvas'[39m)[33m.[39mwaitFor({ state[33m:[39m [32m'attached'[39m[33m,[39m timeout[33m:[39m [35m30000[39m })[33m;[39m
+     [90m     |[39m                                  [31m[1m^[22m[39m
+     [90m 421 |[39m     [90m// The shader's first frames and the entrance (transform-only, ≈1.6 s of[39m
+     [90m 422 |[39m     [90m// staggered steps) both have to land before the boxes are at rest.[39m
+     [90m 423 |[39m     [36mawait[39m page[33m.[39mwaitForTimeout([35m3000[39m)[33m;[39m[0m
+    [2m    at Module.preparePage (/root/forgotten-mistory/.claude/worktrees/w3-rm1/scripts/validate/hero_plane_dominance.mjs:420:34)[22m
+    [2m    at /root/forgotten-mistory/.claude/worktrees/w3-rm1/tests/a11y/hero-contrast.spec.ts:371:5[22m
+
+[2m    attachment #1: [1mscreenshot[2m (image/png) [2m──────────────────────────────────────────────────────────[2m[22m
+[2m    test-results/a11y-hero-contrast-TC-HERO-bc1f4-n-the-plane-≥-48-px-targets-chromium/test-failed-1.png[22m
+[2m    [2m────────────────────────────────────────────────────────────────────────────────────────────────[2m[22m
+
+[2m    Error Context: test-results/a11y-hero-contrast-TC-HERO-bc1f4-n-the-plane-≥-48-px-targets-chromium/error-context.md[22m
+
+[31m  6) [chromium] › tests/a11y/hero-contrast.spec.ts:364:7 › TC-HERO-A11Y-02 @ 1280x800 — exact focus order, no tab stop in the plane, ≥ 48 px targets [39m
+
+    TimeoutError: locator.waitFor: Timeout 30000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('[data-scene="hero-atmosphere"]').locator('canvas')[22m
+
+
+    [90m   at [39m../scripts/validate/hero_plane_dominance.mjs:420
+
+    [0m [90m 418 |[39m     [36mawait[39m page[33m.[39mwaitForTimeout([35m1500[39m)[33m;[39m
+     [90m 419 |[39m   } [36melse[39m {
+    [31m[1m>[22m[39m[90m 420 |[39m     [36mawait[39m slot[33m.[39mlocator([32m'canvas'[39m)[33m.[39mwaitFor({ state[33m:[39m [32m'attached'[39m[33m,[39m timeout[33m:[39m [35m30000[39m })[33m;[39m
+     [90m     |[39m                                  [31m[1m^[22m[39m
+     [90m 421 |[39m     [90m// The shader's first frames and the entrance (transform-only, ≈1.6 s of[39m
+     [90m 422 |[39m     [90m// staggered steps) both have to land before the boxes are at rest.[39m
+     [90m 423 |[39m     [36mawait[39m page[33m.[39mwaitForTimeout([35m3000[39m)[33m;[39m[0m
+    [2m    at Module.preparePage (/root/forgotten-mistory/.claude/worktrees/w3-rm1/scripts/validate/hero_plane_dominance.mjs:420:34)[22m
+    [2m    at /root/forgotten-mistory/.claude/worktrees/w3-rm1/tests/a11y/hero-contrast.spec.ts:371:5[22m
+
+[2m    attachment #1: [1mscreenshot[2m (image/png) [2m──────────────────────────────────────────────────────────[2m[22m
+[2m    test-results/a11y-hero-contrast-TC-HERO-640e8-n-the-plane-≥-48-px-targets-chromium/test-failed-1.png[22m
+[2m    [2m────────────────────────────────────────────────────────────────────────────────────────────────[2m[22m
+
+[2m    Error Context: test-results/a11y-hero-contrast-TC-HERO-640e8-n-the-plane-≥-48-px-targets-chromium/error-context.md[22m
+
+[31m  7) [chromium] › tests/a11y/hero-contrast.spec.ts:364:7 › TC-HERO-A11Y-02 @ 834x1194 — exact focus order, no tab stop in the plane, ≥ 48 px targets [39m
+
+    TimeoutError: locator.waitFor: Timeout 30000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('[data-scene="hero-atmosphere"]').locator('canvas')[22m
+
+
+    [90m   at [39m../scripts/validate/hero_plane_dominance.mjs:420
+
+    [0m [90m 418 |[39m     [36mawait[39m page[33m.[39mwaitForTimeout([35m1500[39m)[33m;[39m
+     [90m 419 |[39m   } [36melse[39m {
+    [31m[1m>[22m[39m[90m 420 |[39m     [36mawait[39m slot[33m.[39mlocator([32m'canvas'[39m)[33m.[39mwaitFor({ state[33m:[39m [32m'attached'[39m[33m,[39m timeout[33m:[39m [35m30000[39m })[33m;[39m
+     [90m     |[39m                                  [31m[1m^[22m[39m
+     [90m 421 |[39m     [90m// The shader's first frames and the entrance (transform-only, ≈1.6 s of[39m
+     [90m 422 |[39m     [90m// staggered steps) both have to land before the boxes are at rest.[39m
+     [90m 423 |[39m     [36mawait[39m page[33m.[39mwaitForTimeout([35m3000[39m)[33m;[39m[0m
+    [2m    at Module.preparePage (/root/forgotten-mistory/.claude/worktrees/w3-rm1/scripts/validate/hero_plane_dominance.mjs:420:34)[22m
+    [2m    at /root/forgotten-mistory/.claude/worktrees/w3-rm1/tests/a11y/hero-contrast.spec.ts:371:5[22m
+
+[2m    attachment #1: [1mscreenshot[2m (image/png) [2m──────────────────────────────────────────────────────────[2m[22m
+[2m    test-results/a11y-hero-contrast-TC-HERO-3e21a-n-the-plane-≥-48-px-targets-chromium/test-failed-1.png[22m
+[2m    [2m────────────────────────────────────────────────────────────────────────────────────────────────[2m[22m
+
+[2m    Error Context: test-results/a11y-hero-contrast-TC-HERO-3e21a-n-the-plane-≥-48-px-targets-chromium/error-context.md[22m
+
+[31m  8) [chromium] › tests/a11y/hero-contrast.spec.ts:364:7 › TC-HERO-A11Y-02 @ 390x844 — exact focus order, no tab stop in the plane, ≥ 48 px targets [39m
+
+    TimeoutError: locator.waitFor: Timeout 30000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('[data-scene="hero-atmosphere"]').locator('canvas')[22m
+
+
+    [90m   at [39m../scripts/validate/hero_plane_dominance.mjs:420
+
+    [0m [90m 418 |[39m     [36mawait[39m page[33m.[39mwaitForTimeout([35m1500[39m)[33m;[39m
+     [90m 419 |[39m   } [36melse[39m {
+    [31m[1m>[22m[39m[90m 420 |[39m     [36mawait[39m slot[33m.[39mlocator([32m'canvas'[39m)[33m.[39mwaitFor({ state[33m:[39m [32m'attached'[39m[33m,[39m timeout[33m:[39m [35m30000[39m })[33m;[39m
+     [90m     |[39m                                  [31m[1m^[22m[39m
+     [90m 421 |[39m     [90m// The shader's first frames and the entrance (transform-only, ≈1.6 s of[39m
+     [90m 422 |[39m     [90m// staggered steps) both have to land before the boxes are at rest.[39m
+     [90m 423 |[39m     [36mawait[39m page[33m.[39mwaitForTimeout([35m3000[39m)[33m;[39m[0m
+    [2m    at Module.preparePage (/root/forgotten-mistory/.claude/worktrees/w3-rm1/scripts/validate/hero_plane_dominance.mjs:420:34)[22m
+    [2m    at /root/forgotten-mistory/.claude/worktrees/w3-rm1/tests/a11y/hero-contrast.spec.ts:371:5[22m
+
+[2m    attachment #1: [1mscreenshot[2m (image/png) [2m──────────────────────────────────────────────────────────[2m[22m
+[2m    test-results/a11y-hero-contrast-TC-HERO-2402b-n-the-plane-≥-48-px-targets-chromium/test-failed-1.png[22m
+[2m    [2m────────────────────────────────────────────────────────────────────────────────────────────────[2m[22m
+
+[2m    Error Context: test-results/a11y-hero-contrast-TC-HERO-2402b-n-the-plane-≥-48-px-targets-chromium/error-context.md[22m
+
+[31m  9) [chromium] › tests/e2e/about.spec.ts:153:7 › About › TC-ABOUT-07: the section is complete without WebGL [39m
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator: locator('#about')
+    Expected substring: [32m"Ten axes · no scores"[39m
+    Received string:    [31m"AboutTen dimensions, answeredI build a job-fit engine that scores a candidate against a role on ten dimensions. It is the fairest summary of a person I know how to write, so here I am on all ten of them.There are no scores below. The engine refuses to publish a number it cannot source, and a number I assign to myself has no source at all — so these are answers, with the evidence beside them.Dimensions taken verbatim from Victordtesla24/aether-job-career-agentapps/api/app/routers/jobs.py01Technical SkillsPython and TypeScript to production, and REXX on a mainframe when the program actually needs it. Cloud-native across Azure, GCP and AWS; Kubernetes, Terraform, Postgres.38 public repositories · ATO evidence harness · ANZ platform migrations02Experience LevelSixteen years. Senior delivery lead and AI/ML solutions architect since 2017; before that, business analysis and project delivery from May 2010 — sixteen years and four months to September 2026.ATO · ANZ · NAB · Microsoft · Telstra · InfoCentric · MYOB03Industry MatchGovernment, banking and telecommunications — three regulated industries where the delivery constraint is usually assurance, not engineering.Australian Taxation Office, ANZ, NAB, Telstra04Role AlignmentScrum Master and Project Manager who architects. I have never found the two halves to be separate jobs: the eight-squad test-evidence problem at the ATO was a delivery problem solved with a toolchain.Payday Super program · Agile Kookaburras squad · PI 47–4805Culture FitAgile as practice rather than ceremony. Cadence and PI planning when the plan holds; a cross-discipline war room, inside three hours, when it does not.5+ squads, up to 40 practitioners onshore and offshore06Salary Fitmeasured from the role (Computed from the role, not the candidate; answered as what he looks for.)Melbourne market band for senior delivery leadership. I would rather agree the scope first and let the rate follow it.Open to permanent and contract engagements07Location Matchmeasured from the role (Computed from the role, not the candidate; answered as what he looks for.)Melbourne, Victoria. Hybrid locally, or remote across Australian and New Zealand time zones.Currently on site with the ATO, Melbourne08Career GrowthPrograms where AI delivery and AI assurance are the hard part — where somebody has to be accountable for whether the model output can be trusted, not just whether it shipped.Langfuse + Phoenix evaluation stack · −38% simulated error-budget breaches09Company Stabilitymeasured from the role (Computed from the role, not the candidate; answered as what he looks for.)I look for organisations that can absorb an honest status report. Every program I have rescued was one where somebody said the number out loud early enough.75+ hours of evidence against 64 available — escalated, then re-baselined10North Star AlignBuild systems whose claims can be checked. Everything I ship is designed to refuse to fabricate its own evidence, and to say so when it cannot measure something.aether-job-career-agent · unmeasured signals read \"not measured\", never zero"[39m
+    Timeout: 15000ms
+
+    Call log:
+    [2m  - Expect "toContainText" with timeout 15000ms[22m
+    [2m  - waiting for locator('#about')[22m
+    [2m    18 × locator resolved to <section id="about" class="About_about__iwTmp" aria-labelledby="about-title">…</section>[22m
+    [2m       - unexpected value "AboutTen dimensions, answeredI build a job-fit engine that scores a candidate against a role on ten dimensions. It is the fairest summary of a person I know how to write, so here I am on all ten of them.There are no scores below. The engine refuses to publish a number it cannot source, and a number I assign to myself has no source at all — so these are answers, with the evidence beside them.Dimensions taken verbatim from Victordtesla24/aether-job-career-agentapps/api/app/routers/jobs.py01Technical SkillsPython and TypeScript to production, and REXX on a mainframe when the program actually needs it. Cloud-native across Azure, GCP and AWS; Kubernetes, Terraform, Postgres.38 public repositories · ATO evidence harness · ANZ platform migrations02Experience LevelSixteen years. Senior delivery lead and AI/ML solutions architect since 2017; before that, business analysis and project delivery from May 2010 — sixteen years and four months to September 2026.ATO · ANZ · NAB · Microsoft · Telstra · InfoCentric · MYOB03Industry MatchGovernment, banking and telecommunications — three regulated industries where the delivery constraint is usually assurance, not engineering.Australian Taxation Office, ANZ, NAB, Telstra04Role AlignmentScrum Master and Project Manager who architects. I have never found the two halves to be separate jobs: the eight-squad test-evidence problem at the ATO was a delivery problem solved with a toolchain.Payday Super program · Agile Kookaburras squad · PI 47–4805Culture FitAgile as practice rather than ceremony. Cadence and PI planning when the plan holds; a cross-discipline war room, inside three hours, when it does not.5+ squads, up to 40 practitioners onshore and offshore06Salary Fitmeasured from the role (Computed from the role, not the candidate; answered as what he looks for.)Melbourne market band for senior delivery leadership. I would rather agree the scope first and let the rate follow it.Open to permanent and contract engagements07Location Matchmeasured from the role (Computed from the role, not the candidate; answered as what he looks for.)Melbourne, Victoria. Hybrid locally, or remote across Australian and New Zealand time zones.Currently on site with the ATO, Melbourne08Career GrowthPrograms where AI delivery and AI assurance are the hard part — where somebody has to be accountable for whether the model output can be trusted, not just whether it shipped.Langfuse + Phoenix evaluation stack · −38% simulated error-budget breaches09Company Stabilitymeasured from the role (Computed from the role, not the candidate; answered as what he looks for.)I look for organisations that can absorb an honest status report. Every program I have rescued was one where somebody said the number out loud early enough.75+ hours of evidence against 64 available — escalated, then re-baselined10North Star AlignBuild systems whose claims can be checked. Everything I ship is designed to refuse to fabricate its own evidence, and to say so when it cannot measure something.aether-job-career-agent · unmeasured signals read "not measured", never zero"[22m
+
+
+    [0m [90m 170 |[39m     [36mawait[39m expect(page[33m.[39mlocator([32m`${ABOUT} ol li`[39m))[33m.[39mtoHaveCount([35m10[39m)[33m;[39m
+     [90m 171 |[39m     [36mawait[39m expect(page[33m.[39mlocator([32m`${ABOUT} canvas`[39m))[33m.[39mtoHaveCount([35m0[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 172 |[39m     [36mawait[39m expect(page[33m.[39mlocator([33mABOUT[39m))[33m.[39mtoContainText([32m'Ten axes · no scores'[39m)[33m;[39m
+     [90m     |[39m                                       [31m[1m^[22m[39m
+     [90m 173 |[39m     [90m// Not this section's scene alone: `gl=off` is every scene's answer.[39m
+     [90m 174 |[39m     [36mawait[39m expect(page[33m.[39mlocator([32m'#hero canvas, #experience canvas'[39m))[33m.[39mtoHaveCount([35m0[39m)[33m;[39m
+     [90m 175 |[39m[0m
+    [2m    at /root/forgotten-mistory/.claude/worktrees/w3-rm1/tests/e2e/about.spec.ts:172:39[22m
+
+[2m    attachment #1: [1mscreenshot[2m (image/png) [2m──────────────────────────────────────────────────────────[2m[22m
+[2m    test-results/e2e-about-About-TC-ABOUT-0-eb6a2-n-is-complete-without-WebGL-chromium/test-failed-1.png[22m
+[2m    [2m────────────────────────────────────────────────────────────────────────────────────────────────[2m[22m
+
+[2m    Error Context: test-results/e2e-about-About-TC-ABOUT-0-eb6a2-n-is-complete-without-WebGL-chromium/error-context.md[22m
+
+[31m  10) [chromium] › tests/e2e/about.spec.ts:217:7 › About › TC-ABOUT-08: the compass turns as the reader scrolls — item 6 centred reads 06 / FROM THE ROLE [39m
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator:  locator('#about')
+    Expected: [32m"true"[39m
+    Received: [31m""[39m
+    Timeout:  15000ms
+
+    Call log:
+    [2m  - Expect "toHaveAttribute" with timeout 15000ms[22m
+    [2m  - waiting for locator('#about')[22m
+    [2m    18 × locator resolved to <section id="about" class="About_about__iwTmp" aria-labelledby="about-title">…</section>[22m
+    [2m       - unexpected value "null"[22m
+
+
+    [0m [90m 209 |[39m   [90m/** Wait until the first-entry sweep on the compass has finished. */[39m
+     [90m 210 |[39m   [36masync[39m [36mfunction[39m waitForSweep(page[33m:[39m [33mPage[39m) {
+    [31m[1m>[22m[39m[90m 211 |[39m     [36mawait[39m expect(page[33m.[39mlocator([33mABOUT[39m))[33m.[39mtoHaveAttribute([32m'data-swept'[39m[33m,[39m [32m'true'[39m)[33m;[39m
+     [90m     |[39m                                       [31m[1m^[22m[39m
+     [90m 212 |[39m     [36mawait[39m page[33m.[39mlocator([32m`${ABOUT} svg [data-sweep]`[39m)[33m.[39mevaluate([36masync[39m (el) [33m=>[39m {
+     [90m 213 |[39m       [36mawait[39m [33mPromise[39m[33m.[39mall(el[33m.[39mgetAnimations()[33m.[39mmap((a) [33m=>[39m a[33m.[39mfinished[33m.[39m[36mcatch[39m(() [33m=>[39m undefined)))[33m;[39m
+     [90m 214 |[39m     })[33m;[39m[0m
+    [2m    at waitForSweep (/root/forgotten-mistory/.claude/worktrees/w3-rm1/tests/e2e/about.spec.ts:211:39)[22m
+    [2m    at /root/forgotten-mistory/.claude/worktrees/w3-rm1/tests/e2e/about.spec.ts:220:11[22m
+
+[2m    attachment #1: [1mscreenshot[2m (image/png) [2m──────────────────────────────────────────────────────────[2m[22m
+[2m    test-results/e2e-about-About-TC-ABOUT-0-3a64e-tred-reads-06-FROM-THE-ROLE-chromium/test-failed-1.png[22m
+[2m    [2m────────────────────────────────────────────────────────────────────────────────────────────────[2m[22m
+
+[2m    Error Context: test-results/e2e-about-About-TC-ABOUT-0-3a64e-tred-reads-06-FROM-THE-ROLE-chromium/error-context.md[22m
+
+[31m  11) [chromium] › tests/e2e/about.spec.ts:241:7 › About › TC-ABOUT-09: hover overrides the scroll index, and leaving the list hands it back [39m
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator:  locator('#about')
+    Expected: [32m"true"[39m
+    Received: [31m""[39m
+    Timeout:  15000ms
+
+    Call log:
+    [2m  - Expect "toHaveAttribute" with timeout 15000ms[22m
+    [2m  - waiting for locator('#about')[22m
+    [2m    18 × locator resolved to <section id="about" class="About_about__iwTmp" aria-labelledby="about-title">…</section>[22m
+    [2m       - unexpected value "null"[22m
+
+
+    [0m [90m 209 |[39m   [90m/** Wait until the first-entry sweep on the compass has finished. */[39m
+     [90m 210 |[39m   [36masync[39m [36mfunction[39m waitForSweep(page[33m:[39m [33mPage[39m) {
+    [31m[1m>[22m[39m[90m 211 |[39m     [36mawait[39m expect(page[33m.[39mlocator([33mABOUT[39m))[33m.[39mtoHaveAttribute([32m'data-swept'[39m[33m,[39m [32m'true'[39m)[33m;[39m
+     [90m     |[39m                                       [31m[1m^[22m[39m
+     [90m 212 |[39m     [36mawait[39m page[33m.[39mlocator([32m`${ABOUT} svg [data-sweep]`[39m)[33m.[39mevaluate([36masync[39m (el) [33m=>[39m {
+     [90m 213 |[39m       [36mawait[39m [33mPromise[39m[33m.[39mall(el[33m.[39mgetAnimations()[33m.[39mmap((a) [33m=>[39m a[33m.[39mfinished[33m.[39m[36mcatch[39m(() [33m=>[39m undefined)))[33m;[39m
+     [90m 214 |[39m     })[33m;[39m[0m
+    [2m    at waitForSweep (/root/forgotten-mistory/.claude/worktrees/w3-rm1/tests/e2e/about.spec.ts:211:39)[22m
+    [2m    at /root/forgotten-mistory/.claude/worktrees/w3-rm1/tests/e2e/about.spec.ts:242:11[22m
+
+[2m    attachment #1: [1mscreenshot[2m (image/png) [2m──────────────────────────────────────────────────────────[2m[22m
+[2m    test-results/e2e-about-About-TC-ABOUT-0-ac727-ving-the-list-hands-it-back-chromium/test-failed-1.png[22m
+[2m    [2m────────────────────────────────────────────────────────────────────────────────────────────────[2m[22m
+
+[2m    Error Context: test-results/e2e-about-About-TC-ABOUT-0-ac727-ving-the-list-hands-it-back-chromium/error-context.md[22m
+
+[31m  12) [chromium] › tests/e2e/about.spec.ts:260:7 › About › TC-ABOUT-10: on first entry the bezel sweeps once — 1160 ms, emphasised ease, never again [39m
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator:  locator('#about')
+    Expected: [32m"true"[39m
+    Received: [31m""[39m
+    Timeout:  15000ms
+
+    Call log:
+    [2m  - Expect "toHaveAttribute" with timeout 15000ms[22m
+    [2m  - waiting for locator('#about')[22m
+    [2m    18 × locator resolved to <section id="about" class="About_about__iwTmp" aria-labelledby="about-title">…</section>[22m
+    [2m       - unexpected value "null"[22m
+
+
+    [0m [90m 263 |[39m     [90m// beforeEach has already scrolled the section into view, which is the[39m
+     [90m 264 |[39m     [90m// first entry; the sweep is running or has just run.[39m
+    [31m[1m>[22m[39m[90m 265 |[39m     [36mawait[39m expect(page[33m.[39mlocator([33mABOUT[39m))[33m.[39mtoHaveAttribute([32m'data-swept'[39m[33m,[39m [32m'true'[39m)[33m;[39m
+     [90m     |[39m                                       [31m[1m^[22m[39m
+     [90m 266 |[39m     [36mconst[39m sweep [33m=[39m page[33m.[39mlocator([32m`${ABOUT} svg [data-sweep]`[39m)[33m;[39m
+     [90m 267 |[39m     [36mconst[39m declared [33m=[39m [36mawait[39m sweep[33m.[39mevaluate((el) [33m=>[39m {
+     [90m 268 |[39m       [36mconst[39m cs [33m=[39m getComputedStyle(el)[33m;[39m[0m
+    [2m    at /root/forgotten-mistory/.claude/worktrees/w3-rm1/tests/e2e/about.spec.ts:265:39[22m
+
+[2m    attachment #1: [1mscreenshot[2m (image/png) [2m──────────────────────────────────────────────────────────[2m[22m
+[2m    test-results/e2e-about-About-TC-ABOUT-1-1277d-emphasised-ease-never-again-chromium/test-failed-1.png[22m
+[2m    [2m────────────────────────────────────────────────────────────────────────────────────────────────[2m[22m
+
+[2m    Error Context: test-results/e2e-about-About-TC-ABOUT-1-1277d-emphasised-ease-never-again-chromium/error-context.md[22m
+
+[31m  13) [chromium] › tests/e2e/about.spec.ts:303:7 › About › TC-ABOUT-11: under reduced motion the index snaps — no sweep, no travel, still swept [39m
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator:  locator('#about')
+    Expected: [32m"true"[39m
+    Received: [31m""[39m
+    Timeout:  15000ms
+
+    Call log:
+    [2m  - Expect "toHaveAttribute" with timeout 15000ms[22m
+    [2m  - waiting for locator('#about')[22m
+    [2m    18 × locator resolved to <section id="about" class="About_about__iwTmp" aria-labelledby="about-title">…</section>[22m
+    [2m       - unexpected value "null"[22m
+
+
+    [0m [90m 305 |[39m     [36mawait[39m page[33m.[39mgoto([32m'/'[39m)[33m;[39m
+     [90m 306 |[39m     [36mawait[39m page[33m.[39mlocator([33mABOUT[39m)[33m.[39mscrollIntoViewIfNeeded()[33m;[39m
+    [31m[1m>[22m[39m[90m 307 |[39m     [36mawait[39m expect(page[33m.[39mlocator([33mABOUT[39m))[33m.[39mtoHaveAttribute([32m'data-swept'[39m[33m,[39m [32m'true'[39m)[33m;[39m
+     [90m     |[39m                                       [31m[1m^[22m[39m
+     [90m 308 |[39m     [36mconst[39m timing [33m=[39m [36mawait[39m page[33m.[39mlocator([32m`${ABOUT} svg [data-sweep]`[39m)[33m.[39mevaluate((el) [33m=>[39m {
+     [90m 309 |[39m       [36mconst[39m outer [33m=[39m getComputedStyle(el)[33m;[39m
+     [90m 310 |[39m       [36mconst[39m rose [33m=[39m el[33m.[39mquerySelector([32m'g'[39m) [36mas[39m [33mSVGGElement[39m[33m;[39m[0m
+    [2m    at /root/forgotten-mistory/.claude/worktrees/w3-rm1/tests/e2e/about.spec.ts:307:39[22m
+
+[2m    attachment #1: [1mscreenshot[2m (image/png) [2m──────────────────────────────────────────────────────────[2m[22m
+[2m    test-results/e2e-about-About-TC-ABOUT-1-e42af-sweep-no-travel-still-swept-chromium/test-failed-1.png[22m
+[2m    [2m────────────────────────────────────────────────────────────────────────────────────────────────[2m[22m
+
+[2m    Error Context: test-results/e2e-about-About-TC-ABOUT-1-e42af-sweep-no-travel-still-swept-chromium/error-context.md[22m
+
+[31m  14) [chromium] › tests/e2e/about.spec.ts:331:7 › About › TC-ABOUT-12: no gold on the face — the active sector, its numeral and the ring stay achromatic [39m
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator:  locator('#about')
+    Expected: [32m"true"[39m
+    Received: [31m""[39m
+    Timeout:  15000ms
+
+    Call log:
+    [2m  - Expect "toHaveAttribute" with timeout 15000ms[22m
+    [2m  - waiting for locator('#about')[22m
+    [2m    18 × locator resolved to <section id="about" class="About_about__iwTmp" aria-labelledby="about-title">…</section>[22m
+    [2m       - unexpected value "null"[22m
+
+
+    [0m [90m 209 |[39m   [90m/** Wait until the first-entry sweep on the compass has finished. */[39m
+     [90m 210 |[39m   [36masync[39m [36mfunction[39m waitForSweep(page[33m:[39m [33mPage[39m) {
+    [31m[1m>[22m[39m[90m 211 |[39m     [36mawait[39m expect(page[33m.[39mlocator([33mABOUT[39m))[33m.[39mtoHaveAttribute([32m'data-swept'[39m[33m,[39m [32m'true'[39m)[33m;[39m
+     [90m     |[39m                                       [31m[1m^[22m[39m
+     [90m 212 |[39m     [36mawait[39m page[33m.[39mlocator([32m`${ABOUT} svg [data-sweep]`[39m)[33m.[39mevaluate([36masync[39m (el) [33m=>[39m {
+     [90m 213 |[39m       [36mawait[39m [33mPromise[39m[33m.[39mall(el[33m.[39mgetAnimations()[33m.[39mmap((a) [33m=>[39m a[33m.[39mfinished[33m.[39m[36mcatch[39m(() [33m=>[39m undefined)))[33m;[39m
+     [90m 214 |[39m     })[33m;[39m[0m
+    [2m    at waitForSweep (/root/forgotten-mistory/.claude/worktrees/w3-rm1/tests/e2e/about.spec.ts:211:39)[22m
+    [2m    at /root/forgotten-mistory/.claude/worktrees/w3-rm1/tests/e2e/about.spec.ts:334:11[22m
+
+[2m    attachment #1: [1mscreenshot[2m (image/png) [2m──────────────────────────────────────────────────────────[2m[22m
+[2m    test-results/e2e-about-About-TC-ABOUT-1-a97c5-nd-the-ring-stay-achromatic-chromium/test-failed-1.png[22m
+[2m    [2m────────────────────────────────────────────────────────────────────────────────────────────────[2m[22m
+
+[2m    Error Context: test-results/e2e-about-About-TC-ABOUT-1-a97c5-nd-the-ring-stay-achromatic-chromium/error-context.md[22m
+
+[31m  15) [chromium] › tests/e2e/about.spec.ts:371:7 › About › TC-ABOUT-13: at 1440 the dial and the first dimension share a baseline [39m
+
+    Error: no dial svg in #about
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mnot[2m.[22mtoBeNull[2m()[22m
+
+    Received: [31mnull[39m
+
+    [0m [90m 392 |[39m     })[33m;[39m
+     [90m 393 |[39m
+    [31m[1m>[22m[39m[90m 394 |[39m     expect(tops[33m.[39mdial[33m,[39m [32m'no dial svg in #about'[39m)[33m.[39mnot[33m.[39mtoBeNull()[33m;[39m
+     [90m     |[39m                                                    [31m[1m^[22m[39m
+     [90m 395 |[39m     expect(tops[33m.[39mlist[33m,[39m [32m'no list item in #about'[39m)[33m.[39mnot[33m.[39mtoBeNull()[33m;[39m
+     [90m 396 |[39m     expect(
+     [90m 397 |[39m       [33mMath[39m[33m.[39mabs(tops[33m.[39mdial[33m![39m [33m-[39m tops[33m.[39mlist[33m![39m)[33m,[39m[0m
+    [2m    at /root/forgotten-mistory/.claude/worktrees/w3-rm1/tests/e2e/about.spec.ts:394:52[22m
+
+[2m    attachment #1: [1mscreenshot[2m (image/png) [2m──────────────────────────────────────────────────────────[2m[22m
+[2m    test-results/e2e-about-About-TC-ABOUT-1-55107--dimension-share-a-baseline-chromium/test-failed-1.png[22m
+[2m    [2m────────────────────────────────────────────────────────────────────────────────────────────────[2m[22m
+
+[2m    Error Context: test-results/e2e-about-About-TC-ABOUT-1-55107--dimension-share-a-baseline-chromium/error-context.md[22m
+
+[31m  16) [chromium] › tests/e2e/hero-photo.spec.ts:115:7 › Hero photograph › TC-PHOTO-02: at 390 the figure bleeds to the right edge only and stands above the copy [39m
+
+    Error: figure width 342 px of 390 px
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeGreaterThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: >= [32m351[39m
+    Received:    [31m342[39m
+
+    [0m [90m 145 |[39m     expect(box[33m,[39m [32m'the figure is laid out at 390'[39m)[33m.[39mnot[33m.[39mtoBeNull()[33m;[39m
+     [90m 146 |[39m     [36mconst[39m inner [33m=[39m [36mawait[39m page[33m.[39mevaluate(() [33m=>[39m window[33m.[39minnerWidth)[33m;[39m
+    [31m[1m>[22m[39m[90m 147 |[39m     expect(box[33m![39m[33m.[39mwidth[33m,[39m [32m`figure width ${Math.round(box!.width)} px of ${inner} px`[39m)[33m.[39mtoBeGreaterThanOrEqual(
+     [90m     |[39m                                                                                    [31m[1m^[22m[39m
+     [90m 148 |[39m       [35m0.9[39m [33m*[39m inner[33m,[39m
+     [90m 149 |[39m     )[33m;[39m
+     [90m 150 |[39m[0m
+    [2m    at /root/forgotten-mistory/.claude/worktrees/w3-rm1/tests/e2e/hero-photo.spec.ts:147:84[22m
+
+[2m    attachment #1: [1mscreenshot[2m (image/png) [2m──────────────────────────────────────────────────────────[2m[22m
+[2m    test-results/e2e-hero-photo-Hero-photog-80a08-y-and-stands-above-the-copy-chromium/test-failed-1.png[22m
+[2m    [2m────────────────────────────────────────────────────────────────────────────────────────────────[2m[22m
+
+[2m    Error Context: test-results/e2e-hero-photo-Hero-photog-80a08-y-and-stands-above-the-copy-chromium/error-context.md[22m
+
+[31m  17) [chromium] › tests/e2e/hero-photo.spec.ts:406:7 › Hero photograph › TC-PHOTO-09: the decoration that remains — the caption plate and the bloom (no ticks, no frame) [39m
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveCount[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator:  locator('[data-testid="hero-portrait"] [data-testid="portrait-glow"]')
+    Expected: [32m1[39m
+    Received: [31m0[39m
+    Timeout:  15000ms
+
+    Call log:
+    [2m  - Expect "toHaveCount" with timeout 15000ms[22m
+    [2m  - waiting for locator('[data-testid="hero-portrait"] [data-testid="portrait-glow"]')[22m
+    [2m    18 × locator resolved to 0 elements[22m
+    [2m       - unexpected value "0"[22m
+
+
+    [0m [90m 438 |[39m     [90m// The bloom sits behind the plate: a light layer under the photo, not black.[39m
+     [90m 439 |[39m     [36mconst[39m glow [33m=[39m page[33m.[39mlocator([32m`${FIGURE} [data-testid="portrait-glow"]`[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 440 |[39m     [36mawait[39m expect(glow)[33m.[39mtoHaveCount([35m1[39m)[33m;[39m
+     [90m     |[39m                        [31m[1m^[22m[39m
+     [90m 441 |[39m     [36mconst[39m image [33m=[39m [36mawait[39m glow[33m.[39mevaluate((el) [33m=>[39m getComputedStyle(el)[33m.[39mbackgroundImage)[33m;[39m
+     [90m 442 |[39m     expect(image[33m,[39m [32m'the bloom is a radial gradient layer'[39m)[33m.[39mtoContain([32m'radial-gradient'[39m)[33m;[39m
+     [90m 443 |[39m   })[33m;[39m[0m
+    [2m    at /root/forgotten-mistory/.claude/worktrees/w3-rm1/tests/e2e/hero-photo.spec.ts:440:24[22m
+
+[2m    attachment #1: [1mscreenshot[2m (image/png) [2m──────────────────────────────────────────────────────────[2m[22m
+[2m    test-results/e2e-hero-photo-Hero-photog-969f5-he-bloom-no-ticks-no-frame--chromium/test-failed-1.png[22m
+[2m    [2m────────────────────────────────────────────────────────────────────────────────────────────────[2m[22m
+
+[2m    Error Context: test-results/e2e-hero-photo-Hero-photog-969f5-he-bloom-no-ticks-no-frame--chromium/error-context.md[22m
+
+[31m  18) [chromium] › tests/e2e/hero-photo.spec.ts:574:7 › Hero photograph at 834 › TC-PHOTO-12: at 834 the figure still owns the whole right column [39m
+
+    Error: the figure sits to the right of the prose
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeGreaterThan[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: > [32m41.6875[39m
+    Received:   [31m41.6875[39m
+
+    [0m [90m 581 |[39m     expect(statement[33m,[39m [32m'the statement is laid out at 834'[39m)[33m.[39mnot[33m.[39mtoBeNull()[33m;[39m
+     [90m 582 |[39m     expect(figure[33m![39m[33m.[39mwidth[33m,[39m [32m'the right column is a real column, not a stamp'[39m)[33m.[39mtoBeGreaterThanOrEqual([35m240[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 583 |[39m     expect(figure[33m![39m[33m.[39mx[33m,[39m [32m'the figure sits to the right of the prose'[39m)[33m.[39mtoBeGreaterThan(statement[33m![39m[33m.[39mx)[33m;[39m
+     [90m     |[39m                                                                    [31m[1m^[22m[39m
+     [90m 584 |[39m   })[33m;[39m
+     [90m 585 |[39m })[33m;[39m
+     [90m 586 |[39m[0m
+    [2m    at /root/forgotten-mistory/.claude/worktrees/w3-rm1/tests/e2e/hero-photo.spec.ts:583:68[22m
+
+[2m    attachment #1: [1mscreenshot[2m (image/png) [2m──────────────────────────────────────────────────────────[2m[22m
+[2m    test-results/e2e-hero-photo-Hero-photog-8c13e-owns-the-whole-right-column-chromium/test-failed-1.png[22m
+[2m    [2m────────────────────────────────────────────────────────────────────────────────────────────────[2m[22m
+
+[2m    Error Context: test-results/e2e-hero-photo-Hero-photog-8c13e-owns-the-whole-right-column-chromium/error-context.md[22m
+
+[31m  19) [chromium] › tests/e2e/hero-photo.spec.ts:644:7 › Hero photograph — masked into the plane (g2h1-04) › PH-2: the edges dissolve — 4 px inside every edge, the photograph adds ≤ 0.04 of luminance to the plane [39m
+
+    Error: left — the photograph's contribution 4 px inside each edge (≤0.04): {"left":0.04231271184665089,"right":0.6497761650500912,"top":0.5572268070859051,"bottom":0.1278951483563535}
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m0.04[39m
+    Received:    [31m0.04231271184665089[39m
+
+    [0m [90m 751 |[39m     [36mconst[39m described [33m=[39m [32m`the photograph's contribution 4 px inside each edge (≤0.04): ${JSON.stringify(edges)}`[39m[33m;[39m
+     [90m 752 |[39m     [36mfor[39m ([36mconst[39m [edge[33m,[39m delta] [36mof[39m [33mObject[39m[33m.[39mentries(edges)) {
+    [31m[1m>[22m[39m[90m 753 |[39m       expect(delta[33m,[39m [32m`${edge} — ${described}`[39m)[33m.[39mtoBeLessThanOrEqual([35m0.04[39m)[33m;[39m
+     [90m     |[39m                                               [31m[1m^[22m[39m
+     [90m 754 |[39m     }
+     [90m 755 |[39m
+     [90m 756 |[39m     [90m// The control has to be a real control: at the box's CENTRE the photograph[39m[0m
+    [2m    at /root/forgotten-mistory/.claude/worktrees/w3-rm1/tests/e2e/hero-photo.spec.ts:753:47[22m
+
+[2m    attachment #1: [1mscreenshot[2m (image/png) [2m──────────────────────────────────────────────────────────[2m[22m
+[2m    test-results/e2e-hero-photo-Hero-photog-2d4a3-4-of-luminance-to-the-plane-chromium/test-failed-1.png[22m
+[2m    [2m────────────────────────────────────────────────────────────────────────────────────────────────[2m[22m
+
+[2m    Error Context: test-results/e2e-hero-photo-Hero-photog-2d4a3-4-of-luminance-to-the-plane-chromium/error-context.md[22m
+
+[31m  20) [chromium] › tests/e2e/hero-photo.spec.ts:810:7 › Hero photograph — masked into the plane (g2h1-04) › PH-4: it is still a <figure>, its caption stands in the proof band, and nothing in it is pressable [39m
+
+    Error: the figure is composited inside the declared plane
+
+    [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveCount[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator:  locator('[data-testid="hero-portrait"]').locator('xpath=ancestor::*[@data-plane="hero"]')
+    Expected: [32m1[39m
+    Received: [31m0[39m
+    Timeout:  15000ms
+
+    Call log:
+    [2m  - the figure is composited inside the declared plane with timeout 15000ms[22m
+    [2m  - waiting for locator('[data-testid="hero-portrait"]').locator('xpath=ancestor::*[@data-plane="hero"]')[22m
+    [2m    18 × locator resolved to 0 elements[22m
+    [2m       - unexpected value "0"[22m
+
+
+    [0m [90m 826 |[39m       figure[33m.[39mlocator([32m'xpath=ancestor::*[@data-plane="hero"]'[39m)[33m,[39m
+     [90m 827 |[39m       [32m'the figure is composited inside the declared plane'[39m[33m,[39m
+    [31m[1m>[22m[39m[90m 828 |[39m     )[33m.[39mtoHaveCount([35m1[39m)[33m;[39m
+     [90m     |[39m       [31m[1m^[22m[39m
+     [90m 829 |[39m
+     [90m 830 |[39m     [36mconst[39m pressables [33m=[39m [36mawait[39m figure[33m.[39mevaluate(
+     [90m 831 |[39m       (el) [33m=>[39m[0m
+    [2m    at /root/forgotten-mistory/.claude/worktrees/w3-rm1/tests/e2e/hero-photo.spec.ts:828:7[22m
+
+[2m    attachment #1: [1mscreenshot[2m (image/png) [2m──────────────────────────────────────────────────────────[2m[22m
+[2m    test-results/e2e-hero-photo-Hero-photog-375c7--nothing-in-it-is-pressable-chromium/test-failed-1.png[22m
+[2m    [2m────────────────────────────────────────────────────────────────────────────────────────────────[2m[22m
+
+[2m    Error Context: test-results/e2e-hero-photo-Hero-photog-375c7--nothing-in-it-is-pressable-chromium/error-context.md[22m
+
+[31m  21) [chromium] › tests/e2e/hero.spec.ts:871:9 › Hero portrait › at 390×844 › TC-HERO-21: below 720 px the photograph bleeds to the right edge, above the copy [39m
+
+    Error: the photograph reaches the right screen edge (366.0 of 390)
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeGreaterThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: >= [32m389[39m
+    Received:    [31m366[39m
+
+    [0m [90m 911 |[39m         box[33m![39m[33m.[39mx [33m+[39m box[33m![39m[33m.[39mwidth[33m,[39m
+     [90m 912 |[39m         [32m`the photograph reaches the right screen edge (${(box!.x + box!.width).toFixed(1)} of 390)`[39m[33m,[39m
+    [31m[1m>[22m[39m[90m 913 |[39m       )[33m.[39mtoBeGreaterThanOrEqual([35m389[39m)[33m;[39m
+     [90m     |[39m         [31m[1m^[22m[39m
+     [90m 914 |[39m       expect(box[33m![39m[33m.[39mx[33m,[39m [32m`the photograph keeps the left gutter (${gutter} px)`[39m)[33m.[39mtoBeGreaterThanOrEqual(
+     [90m 915 |[39m         gutter [33m-[39m [35m1[39m[33m,[39m
+     [90m 916 |[39m       )[33m;[39m[0m
+    [2m    at /root/forgotten-mistory/.claude/worktrees/w3-rm1/tests/e2e/hero.spec.ts:913:9[22m
+
+[2m    attachment #1: [1mscreenshot[2m (image/png) [2m──────────────────────────────────────────────────────────[2m[22m
+[2m    test-results/e2e-hero-Hero-portrait-at--3e8ee-e-right-edge-above-the-copy-chromium/test-failed-1.png[22m
+[2m    [2m────────────────────────────────────────────────────────────────────────────────────────────────[2m[22m
+
+[2m    Error Context: test-results/e2e-hero-Hero-portrait-at--3e8ee-e-right-edge-above-the-copy-chromium/error-context.md[22m
+
+[31m  22) [chromium] › tests/monochrome/hero-palette.spec.ts:85:11 › TC-HERO-PAL @ 1440×900 — the fold is monochrome › TC-HERO-PAL-01 @ 1440×900 [gl] — max chroma ≤ 2/255 and 0 gold rects [39m
+
+    TimeoutError: locator.waitFor: Timeout 30000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('[data-scene="hero-atmosphere"] canvas')[22m
+
+
+    [0m [90m 112 |[39m           [36mawait[39m page
+     [90m 113 |[39m             [33m.[39mlocator([32m'[data-scene="hero-atmosphere"] canvas'[39m)
+    [31m[1m>[22m[39m[90m 114 |[39m             [33m.[39mwaitFor({ state[33m:[39m [32m'attached'[39m[33m,[39m timeout[33m:[39m [35m30000[39m })[33m;[39m
+     [90m     |[39m              [31m[1m^[22m[39m
+     [90m 115 |[39m           [36mawait[39m page[33m.[39mwaitForTimeout([35m3000[39m)[33m;[39m
+     [90m 116 |[39m         }
+     [90m 117 |[39m         [36mawait[39m page[33m.[39mevaluate(() [33m=>[39m window[33m.[39mscrollTo([35m0[39m[33m,[39m [35m0[39m))[33m;[39m[0m
+    [2m    at /root/forgotten-mistory/.claude/worktrees/w3-rm1/tests/monochrome/hero-palette.spec.ts:114:14[22m
+
+[2m    attachment #1: [1mscreenshot[2m (image/png) [2m──────────────────────────────────────────────────────────[2m[22m
+[2m    test-results/monochrome-hero-palette-TC-d7a6b-ma-≤-2-255-and-0-gold-rects-chromium/test-failed-1.png[22m
+[2m    [2m────────────────────────────────────────────────────────────────────────────────────────────────[2m[22m
+
+[2m    Error Context: test-results/monochrome-hero-palette-TC-d7a6b-ma-≤-2-255-and-0-gold-rects-chromium/error-context.md[22m
+
+[31m  23) [chromium] › tests/monochrome/hero-palette.spec.ts:85:11 › TC-HERO-PAL @ 1280×800 — the fold is monochrome › TC-HERO-PAL-01 @ 1280×800 [gl] — max chroma ≤ 2/255 and 0 gold rects [39m
+
+    TimeoutError: locator.waitFor: Timeout 30000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('[data-scene="hero-atmosphere"] canvas')[22m
+
+
+    [0m [90m 112 |[39m           [36mawait[39m page
+     [90m 113 |[39m             [33m.[39mlocator([32m'[data-scene="hero-atmosphere"] canvas'[39m)
+    [31m[1m>[22m[39m[90m 114 |[39m             [33m.[39mwaitFor({ state[33m:[39m [32m'attached'[39m[33m,[39m timeout[33m:[39m [35m30000[39m })[33m;[39m
+     [90m     |[39m              [31m[1m^[22m[39m
+     [90m 115 |[39m           [36mawait[39m page[33m.[39mwaitForTimeout([35m3000[39m)[33m;[39m
+     [90m 116 |[39m         }
+     [90m 117 |[39m         [36mawait[39m page[33m.[39mevaluate(() [33m=>[39m window[33m.[39mscrollTo([35m0[39m[33m,[39m [35m0[39m))[33m;[39m[0m
+    [2m    at /root/forgotten-mistory/.claude/worktrees/w3-rm1/tests/monochrome/hero-palette.spec.ts:114:14[22m
+
+[2m    attachment #1: [1mscreenshot[2m (image/png) [2m──────────────────────────────────────────────────────────[2m[22m
+[2m    test-results/monochrome-hero-palette-TC-057dc-ma-≤-2-255-and-0-gold-rects-chromium/test-failed-1.png[22m
+[2m    [2m────────────────────────────────────────────────────────────────────────────────────────────────[2m[22m
+
+[2m    Error Context: test-results/monochrome-hero-palette-TC-057dc-ma-≤-2-255-and-0-gold-rects-chromium/error-context.md[22m
+
+[31m  24) [chromium] › tests/monochrome/hero-palette.spec.ts:85:11 › TC-HERO-PAL @ 834×1194 — the fold is monochrome › TC-HERO-PAL-01 @ 834×1194 [gl] — max chroma ≤ 2/255 and 0 gold rects [39m
+
+    TimeoutError: locator.waitFor: Timeout 30000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('[data-scene="hero-atmosphere"] canvas')[22m
+
+
+    [0m [90m 112 |[39m           [36mawait[39m page
+     [90m 113 |[39m             [33m.[39mlocator([32m'[data-scene="hero-atmosphere"] canvas'[39m)
+    [31m[1m>[22m[39m[90m 114 |[39m             [33m.[39mwaitFor({ state[33m:[39m [32m'attached'[39m[33m,[39m timeout[33m:[39m [35m30000[39m })[33m;[39m
+     [90m     |[39m              [31m[1m^[22m[39m
+     [90m 115 |[39m           [36mawait[39m page[33m.[39mwaitForTimeout([35m3000[39m)[33m;[39m
+     [90m 116 |[39m         }
+     [90m 117 |[39m         [36mawait[39m page[33m.[39mevaluate(() [33m=>[39m window[33m.[39mscrollTo([35m0[39m[33m,[39m [35m0[39m))[33m;[39m[0m
+    [2m    at /root/forgotten-mistory/.claude/worktrees/w3-rm1/tests/monochrome/hero-palette.spec.ts:114:14[22m
+
+[2m    attachment #1: [1mscreenshot[2m (image/png) [2m──────────────────────────────────────────────────────────[2m[22m
+[2m    test-results/monochrome-hero-palette-TC-cccc2-ma-≤-2-255-and-0-gold-rects-chromium/test-failed-1.png[22m
+[2m    [2m────────────────────────────────────────────────────────────────────────────────────────────────[2m[22m
+
+[2m    Error Context: test-results/monochrome-hero-palette-TC-cccc2-ma-≤-2-255-and-0-gold-rects-chromium/error-context.md[22m
+
+[31m  25) [chromium] › tests/monochrome/hero-palette.spec.ts:85:11 › TC-HERO-PAL @ 390×844 — the fold is monochrome › TC-HERO-PAL-01 @ 390×844 [gl] — max chroma ≤ 2/255 and 0 gold rects [39m
+
+    TimeoutError: locator.waitFor: Timeout 30000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('[data-scene="hero-atmosphere"] canvas')[22m
+
+
+    [0m [90m 112 |[39m           [36mawait[39m page
+     [90m 113 |[39m             [33m.[39mlocator([32m'[data-scene="hero-atmosphere"] canvas'[39m)
+    [31m[1m>[22m[39m[90m 114 |[39m             [33m.[39mwaitFor({ state[33m:[39m [32m'attached'[39m[33m,[39m timeout[33m:[39m [35m30000[39m })[33m;[39m
+     [90m     |[39m              [31m[1m^[22m[39m
+     [90m 115 |[39m           [36mawait[39m page[33m.[39mwaitForTimeout([35m3000[39m)[33m;[39m
+     [90m 116 |[39m         }
+     [90m 117 |[39m         [36mawait[39m page[33m.[39mevaluate(() [33m=>[39m window[33m.[39mscrollTo([35m0[39m[33m,[39m [35m0[39m))[33m;[39m[0m
+    [2m    at /root/forgotten-mistory/.claude/worktrees/w3-rm1/tests/monochrome/hero-palette.spec.ts:114:14[22m
+
+[2m    attachment #1: [1mscreenshot[2m (image/png) [2m──────────────────────────────────────────────────────────[2m[22m
+[2m    test-results/monochrome-hero-palette-TC-e7ead-ma-≤-2-255-and-0-gold-rects-chromium/test-failed-1.png[22m
+[2m    [2m────────────────────────────────────────────────────────────────────────────────────────────────[2m[22m
+
+[2m    Error Context: test-results/monochrome-hero-palette-TC-e7ead-ma-≤-2-255-and-0-gold-rects-chromium/error-context.md[22m
+
+[31m  25 failed[39m
+[31m    [chromium] › tests/a11y/hero-contrast.spec.ts:136:11 › TC-HERO-A11Y-01 @ 1440×900 — the plane never washes out a glyph › TC-HERO-A11Y-01 @ 1440×900 [gl] — P95 contrast ≥ 4.5:1, guard bounded [39m
+[31m    [chromium] › tests/a11y/hero-contrast.spec.ts:136:11 › TC-HERO-A11Y-01 @ 1280×800 — the plane never washes out a glyph › TC-HERO-A11Y-01 @ 1280×800 [gl] — P95 contrast ≥ 4.5:1, guard bounded [39m
+[31m    [chromium] › tests/a11y/hero-contrast.spec.ts:136:11 › TC-HERO-A11Y-01 @ 834×1194 — the plane never washes out a glyph › TC-HERO-A11Y-01 @ 834×1194 [gl] — P95 contrast ≥ 4.5:1, guard bounded [39m
+[31m    [chromium] › tests/a11y/hero-contrast.spec.ts:136:11 › TC-HERO-A11Y-01 @ 390×844 — the plane never washes out a glyph › TC-HERO-A11Y-01 @ 390×844 [gl] — P95 contrast ≥ 4.5:1, guard bounded [39m
+[31m    [chromium] › tests/a11y/hero-contrast.spec.ts:364:7 › TC-HERO-A11Y-02 @ 1440x900 — exact focus order, no tab stop in the plane, ≥ 48 px targets [39m
+[31m    [chromium] › tests/a11y/hero-contrast.spec.ts:364:7 › TC-HERO-A11Y-02 @ 1280x800 — exact focus order, no tab stop in the plane, ≥ 48 px targets [39m
+[31m    [chromium] › tests/a11y/hero-contrast.spec.ts:364:7 › TC-HERO-A11Y-02 @ 834x1194 — exact focus order, no tab stop in the plane, ≥ 48 px targets [39m
+[31m    [chromium] › tests/a11y/hero-contrast.spec.ts:364:7 › TC-HERO-A11Y-02 @ 390x844 — exact focus order, no tab stop in the plane, ≥ 48 px targets [39m
+[31m    [chromium] › tests/e2e/about.spec.ts:153:7 › About › TC-ABOUT-07: the section is complete without WebGL [39m
+[31m    [chromium] › tests/e2e/about.spec.ts:217:7 › About › TC-ABOUT-08: the compass turns as the reader scrolls — item 6 centred reads 06 / FROM THE ROLE [39m
+[31m    [chromium] › tests/e2e/about.spec.ts:241:7 › About › TC-ABOUT-09: hover overrides the scroll index, and leaving the list hands it back [39m
+[31m    [chromium] › tests/e2e/about.spec.ts:260:7 › About › TC-ABOUT-10: on first entry the bezel sweeps once — 1160 ms, emphasised ease, never again [39m
+[31m    [chromium] › tests/e2e/about.spec.ts:303:7 › About › TC-ABOUT-11: under reduced motion the index snaps — no sweep, no travel, still swept [39m
+[31m    [chromium] › tests/e2e/about.spec.ts:331:7 › About › TC-ABOUT-12: no gold on the face — the active sector, its numeral and the ring stay achromatic [39m
+[31m    [chromium] › tests/e2e/about.spec.ts:371:7 › About › TC-ABOUT-13: at 1440 the dial and the first dimension share a baseline [39m
+[31m    [chromium] › tests/e2e/hero-photo.spec.ts:115:7 › Hero photograph › TC-PHOTO-02: at 390 the figure bleeds to the right edge only and stands above the copy [39m
+[31m    [chromium] › tests/e2e/hero-photo.spec.ts:406:7 › Hero photograph › TC-PHOTO-09: the decoration that remains — the caption plate and the bloom (no ticks, no frame) [39m
+[31m    [chromium] › tests/e2e/hero-photo.spec.ts:574:7 › Hero photograph at 834 › TC-PHOTO-12: at 834 the figure still owns the whole right column [39m
+[31m    [chromium] › tests/e2e/hero-photo.spec.ts:644:7 › Hero photograph — masked into the plane (g2h1-04) › PH-2: the edges dissolve — 4 px inside every edge, the photograph adds ≤ 0.04 of luminance to the plane [39m
+[31m    [chromium] › tests/e2e/hero-photo.spec.ts:810:7 › Hero photograph — masked into the plane (g2h1-04) › PH-4: it is still a <figure>, its caption stands in the proof band, and nothing in it is pressable [39m
+[31m    [chromium] › tests/e2e/hero.spec.ts:871:9 › Hero portrait › at 390×844 › TC-HERO-21: below 720 px the photograph bleeds to the right edge, above the copy [39m
+[31m    [chromium] › tests/monochrome/hero-palette.spec.ts:85:11 › TC-HERO-PAL @ 1440×900 — the fold is monochrome › TC-HERO-PAL-01 @ 1440×900 [gl] — max chroma ≤ 2/255 and 0 gold rects [39m
+[31m    [chromium] › tests/monochrome/hero-palette.spec.ts:85:11 › TC-HERO-PAL @ 1280×800 — the fold is monochrome › TC-HERO-PAL-01 @ 1280×800 [gl] — max chroma ≤ 2/255 and 0 gold rects [39m
+[31m    [chromium] › tests/monochrome/hero-palette.spec.ts:85:11 › TC-HERO-PAL @ 834×1194 — the fold is monochrome › TC-HERO-PAL-01 @ 834×1194 [gl] — max chroma ≤ 2/255 and 0 gold rects [39m
+[31m    [chromium] › tests/monochrome/hero-palette.spec.ts:85:11 › TC-HERO-PAL @ 390×844 — the fold is monochrome › TC-HERO-PAL-01 @ 390×844 [gl] — max chroma ≤ 2/255 and 0 gold rects [39m
+[32m  60 passed[39m[2m (9.8m)[22m

@@ -1,0 +1,1265 @@
+TAP version 13
+# Subtest: \#about grades gold only where the evidence names a checkable record
+    # Subtest: loads the ten dimensions the page actually renders
+    ok 1 - loads the ten dimensions the page actually renders
+      ---
+      duration_ms: 394.684118
+      type: 'test'
+      ...
+    # Subtest: never marks a role-side dimension sourced — the component already calls it unmeasurable
+    ok 2 - never marks a role-side dimension sourced — the component already calls it unmeasurable
+      ---
+      duration_ms: 92.435114
+      type: 'test'
+      ...
+    # Subtest: keeps the open caliper bound to side==="role", so the invariant above still means something
+    ok 3 - keeps the open caliper bound to side==="role", so the invariant above still means something
+      ---
+      duration_ms: 3.665059
+      type: 'test'
+      ...
+    # Subtest: gives every gold line a record from the allow-list
+    ok 4 - gives every gold line a record from the allow-list
+      ---
+      duration_ms: 72.390891
+      type: 'test'
+      ...
+    # Subtest: lets no gold line rest on a self-reported figure
+    ok 5 - lets no gold line rest on a self-reported figure
+      ---
+      duration_ms: 23.952658
+      type: 'test'
+      ...
+    # Subtest: leaves the grey lines grey for a stated reason, not by accident
+    ok 6 - leaves the grey lines grey for a stated reason, not by accident
+      ---
+      duration_ms: 171.308102
+      type: 'test'
+      ...
+    1..6
+ok 1 - \#about grades gold only where the evidence names a checkable record
+  ---
+  duration_ms: 764.029215
+  type: 'suite'
+  ...
+# Subtest: the deploy pipeline is simple and autonomous
+    # Subtest: is the only workflow that deploys, and there are exactly two workflows
+    ok 1 - is the only workflow that deploys, and there are exactly two workflows
+      ---
+      duration_ms: 3.678459
+      type: 'test'
+      ...
+    # Subtest: runs on every push to main, every ten minutes, and on demand
+    ok 2 - runs on every push to main, every ten minutes, and on demand
+      ---
+      duration_ms: 0.337193
+      type: 'test'
+      ...
+    # Subtest: has one job with no needs on any check
+    ok 3 - has one job with no needs on any check
+      ---
+      duration_ms: 0.335744
+      type: 'test'
+      ...
+    # Subtest: consolidates every remote branch into main before deploying, resolves conflicts itself, and deletes what it merged
+    ok 4 - consolidates every remote branch into main before deploying, resolves conflicts itself, and deletes what it merged
+      ---
+      duration_ms: 0.633635
+      type: 'test'
+      ...
+    # Subtest: deploys with the Firebase service account to the live channel and reads the commit back
+    ok 5 - deploys with the Firebase service account to the live channel and reads the commit back
+      ---
+      duration_ms: 0.408914
+      type: 'test'
+      ...
+    # Subtest: verifies the live commit without piping curl into a parser (curl exit 23 / EPIPE)
+    ok 6 - verifies the live commit without piping curl into a parser (curl exit 23 / EPIPE)
+      ---
+      duration_ms: 0.535714
+      type: 'test'
+      ...
+    # Subtest: can push (contents: write), queues runs and never cancels a deploy in flight
+    ok 7 - can push (contents: write), queues runs and never cancels a deploy in flight
+      ---
+      duration_ms: 0.301191
+      type: 'test'
+      ...
+    # Subtest: never weakens itself
+    ok 8 - never weakens itself
+      ---
+      duration_ms: 0.374793
+      type: 'test'
+      ...
+    1..8
+ok 2 - the deploy pipeline is simple and autonomous
+  ---
+  duration_ms: 8.924301
+  type: 'suite'
+  ...
+# Subtest: checks report and never gate
+    # Subtest: run on every push and carry no deploy step
+    ok 1 - run on every push and carry no deploy step
+      ---
+      duration_ms: 0.721606
+      type: 'test'
+      ...
+    # Subtest: cover types, lint, the static audit, the node contract tests, the Playwright suite and npm audit
+    ok 2 - cover types, lint, the static audit, the node contract tests, the Playwright suite and npm audit
+      ---
+      duration_ms: 0.658035
+      type: 'test'
+      ...
+    # Subtest: installs the Cloud Functions dependencies before the node contract tests run
+    ok 3 - installs the Cloud Functions dependencies before the node contract tests run
+      ---
+      duration_ms: 1.605333
+      type: 'test'
+      ...
+    # Subtest: uploads hidden report directories (upload-artifact v4 skips dot-paths by default)
+    ok 4 - uploads hidden report directories (upload-artifact v4 skips dot-paths by default)
+      ---
+      duration_ms: 0.183492
+      type: 'test'
+      ...
+    1..4
+ok 3 - checks report and never gate
+  ---
+  duration_ms: 3.715789
+  type: 'suite'
+  ...
+# Subtest: the generated static-audit report is a build artifact, not a tracked file
+    # Subtest: is not tracked, so no consolidation ever has to force-resolve it
+    ok 1 - is not tracked, so no consolidation ever has to force-resolve it
+      ---
+      duration_ms: 371.066465
+      type: 'test'
+      ...
+    # Subtest: is ignored, so running the audit never dirties the working tree
+    ok 2 - is ignored, so running the audit never dirties the working tree
+      ---
+      duration_ms: 25.383291
+      type: 'test'
+      ...
+    # Subtest: is still written by the audit, which creates reports/ first (a clean checkout has no such directory)
+    ok 3 - is still written by the audit, which creates reports/ first (a clean checkout has no such directory)
+      ---
+      duration_ms: 0.421122
+      type: 'test'
+      ...
+    # Subtest: is uploaded tolerantly if CI uploads it at all — an untracked artifact can legitimately be absent
+    ok 4 - is uploaded tolerantly if CI uploads it at all — an untracked artifact can legitimately be absent
+      ---
+      duration_ms: 0.482034
+      type: 'test'
+      ...
+    1..4
+ok 4 - the generated static-audit report is a build artifact, not a tracked file
+  ---
+  duration_ms: 397.643344
+  type: 'suite'
+  ...
+# Subtest: the GPU-class scene frame-rate job is optional signal and can never gate a deploy (D7)
+    # Subtest: exists in checks.yml and is unknown to deploy.yml
+    ok 1 - exists in checks.yml and is unknown to deploy.yml
+      ---
+      duration_ms: 0.223772
+      type: 'test'
+      ...
+    # Subtest: is skipped entirely unless the self-hosted runner labels are configured
+    ok 2 - is skipped entirely unless the self-hosted runner labels are configured
+      ---
+      duration_ms: 0.193161
+      type: 'test'
+      ...
+    # Subtest: cannot fail the workflow and cannot sit in the queue indefinitely
+    ok 3 - cannot fail the workflow and cannot sit in the queue indefinitely
+      ---
+      duration_ms: 6.054257
+      type: 'test'
+      ...
+    # Subtest: is in no needs: chain in either workflow
+    ok 4 - is in no needs: chain in either workflow
+      ---
+      duration_ms: 0.248533
+      type: 'test'
+      ...
+    # Subtest: builds the export, serves it on a port it discovers, and runs the harness single-worker
+    ok 5 - builds the export, serves it on a port it discovers, and runs the harness single-worker
+      ---
+      duration_ms: 0.587275
+      type: 'test'
+      ...
+    # Subtest: uploads the per-scene JSON on every outcome, and tolerates its absence
+    ok 6 - uploads the per-scene JSON on every outcome, and tolerates its absence
+      ---
+      duration_ms: 1.1975
+      type: 'test'
+      ...
+    # Subtest: leaves deploy.yml byte-identical to origin/main
+    ok 7 - leaves deploy.yml byte-identical to origin/main
+      ---
+      duration_ms: 83.351043
+      type: 'test'
+      ...
+    1..7
+ok 5 - the GPU-class scene frame-rate job is optional signal and can never gate a deploy (D7)
+  ---
+  duration_ms: 92.207452
+  type: 'suite'
+  ...
+# Subtest: ESP — one engagement product on Listen and Vitrine (G-C1)
+    # Subtest: ESP-01: the product is defined exactly once
+    ok 1 - ESP-01: the product is defined exactly once
+      ---
+      duration_ms: 1.39117
+      type: 'test'
+      ...
+    # Subtest: ESP-02: no section file redeclares a subject or a body
+    ok 2 - ESP-02: no section file redeclares a subject or a body
+      ---
+      duration_ms: 0.185062
+      type: 'test'
+      ...
+    # Subtest: ESP-03: both surfaces import the same symbol
+    ok 3 - ESP-03: both surfaces import the same symbol
+      ---
+      duration_ms: 0.258852
+      type: 'test'
+      ...
+    # Subtest: ESP-04: the strings are the agreed ones
+    ok 4 - ESP-04: the strings are the agreed ones
+      ---
+      duration_ms: 0.199221
+      type: 'test'
+      ...
+    # Subtest: ESP-05: no booking verb anywhere in the product
+    ok 5 - ESP-05: no booking verb anywhere in the product
+      ---
+      duration_ms: 696.379324
+      type: 'test'
+      ...
+    # Subtest: ESP-06: no calendar host is introduced
+    ok 6 - ESP-06: no calendar host is introduced
+      ---
+      duration_ms: 0.353673
+      type: 'test'
+      ...
+    # Subtest: ESP-07: the one href decodes to the agreed subject and the agreed five-line body, under the 900-character cap
+    ok 7 - ESP-07: the one href decodes to the agreed subject and the agreed five-line body, under the 900-character cap
+      ---
+      duration_ms: 497.684329
+      type: 'test'
+      ...
+    # Subtest: ESP-08: Vitrine reuses the product rather than restating it, and adds only its note
+    ok 8 - ESP-08: Vitrine reuses the product rather than restating it, and adds only its note
+      ---
+      duration_ms: 1.562802
+      type: 'test'
+      ...
+    1..8
+ok 6 - ESP — one engagement product on Listen and Vitrine (G-C1)
+  ---
+  duration_ms: 1201.587321
+  type: 'suite'
+  ...
+# Subtest: \#experience — the allow-list is the one the rest of the page uses
+    # Subtest: exposes exactly the records tests/about_sourced_semantics.test.mjs allows
+    ok 1 - exposes exactly the records tests/about_sourced_semantics.test.mjs allows
+      ---
+      duration_ms: 572.022024
+      type: 'test'
+      ...
+    1..1
+ok 7 - \#experience — the allow-list is the one the rest of the page uses
+  ---
+  duration_ms: 583.128861
+  type: 'suite'
+  ...
+# Subtest: \#experience — an employer is a record, a self-run engagement is not
+    # Subtest: marks every real employer on the CV as a checkable record
+    ok 1 - marks every real employer on the CV as a checkable record
+      ---
+      duration_ms: 12.095304
+      type: 'test'
+      ...
+    1..1
+ok 8 - \#experience — an employer is a record, a self-run engagement is not
+  ---
+  duration_ms: 12.263446
+  type: 'suite'
+  ...
+# Subtest: \#experience — dates never earn the mark
+    # Subtest: matches no record against a month, a duration or a year
+    ok 1 - matches no record against a month, a duration or a year
+      ---
+      duration_ms: 68.385023
+      type: 'test'
+      ...
+    1..1
+ok 9 - \#experience — dates never earn the mark
+  ---
+  duration_ms: 68.635435
+  type: 'suite'
+  ...
+# Subtest: \#experience data grades sourced from the shared allow-list
+    # Subtest: imports checkableRecords and computes a sourced flag, not a literal
+    ok 1 - imports checkableRecords and computes a sourced flag, not a literal
+      ---
+      duration_ms: 1.196069
+      type: 'test'
+      ...
+    1..1
+ok 10 - \#experience data grades sourced from the shared allow-list
+  ---
+  duration_ms: 1.38475
+  type: 'suite'
+  ...
+# Subtest: \#experience wires the mark to the employer, not the dates
+    # Subtest: reads data-sourced onto the company string
+    ok 1 - reads data-sourced onto the company string
+      ---
+      duration_ms: 0.707955
+      type: 'test'
+      ...
+    # Subtest: never marks a date element sourced
+    ok 2 - never marks a date element sourced
+      ---
+      duration_ms: 0.414893
+      type: 'test'
+      ...
+    1..2
+ok 11 - \#experience wires the mark to the employer, not the dates
+  ---
+  duration_ms: 5.903046
+  type: 'suite'
+  ...
+# Subtest: \#experience gold budget — recessed at rest, saturated only under attention
+    # Subtest: paints a sourced employer the recessed gold at rest
+    ok 1 - paints a sourced employer the recessed gold at rest
+      ---
+      duration_ms: 0.400952
+      type: 'test'
+      ...
+    # Subtest: spends saturated --gold only under an active or open row
+    ok 2 - spends saturated --gold only under an active or open row
+      ---
+      duration_ms: 94.250887
+      type: 'test'
+      ...
+    # Subtest: never paints gold on the time axis
+    ok 3 - never paints gold on the time axis
+      ---
+      duration_ms: 0.670725
+      type: 'test'
+      ...
+    1..3
+ok 12 - \#experience gold budget — recessed at rest, saturated only under attention
+  ---
+  duration_ms: 95.644469
+  type: 'suite'
+  ...
+# Subtest: \#experience strata — two or more depth planes parallax on scroll
+    # Subtest: the shader takes a scroll uniform and offsets planes at depth-dependent rates
+    ok 1 - the shader takes a scroll uniform and offsets planes at depth-dependent rates
+      ---
+      duration_ms: 0.443134
+      type: 'test'
+      ...
+    # Subtest: CareerStrata feeds the canvas scroll position into uScroll every frame
+    ok 2 - CareerStrata feeds the canvas scroll position into uScroll every frame
+      ---
+      duration_ms: 0.221582
+      type: 'test'
+      ...
+    1..2
+ok 13 - \#experience strata — two or more depth planes parallax on scroll
+  ---
+  duration_ms: 0.781906
+  type: 'suite'
+  ...
+# Subtest: MiniVic default does not cover the chart
+    # Subtest: opens closed — the panel is mounted only once the reader asks
+    ok 1 - opens closed — the panel is mounted only once the reader asks
+      ---
+      duration_ms: 0.936127
+      type: 'test'
+      ...
+    1..1
+ok 14 - MiniVic default does not cover the chart
+  ---
+  duration_ms: 1.018958
+  type: 'suite'
+  ...
+# Subtest: spent budget: no repository request is issued, so nothing 4xx-es
+ok 15 - spent budget: no repository request is issued, so nothing 4xx-es
+  ---
+  duration_ms: 71.995484
+  type: 'test'
+  ...
+# Subtest: fallback numbers are the committed snapshot, not fabricated
+ok 16 - fallback numbers are the committed snapshot, not fabricated
+  ---
+  duration_ms: 32.208842
+  type: 'test'
+  ...
+# Subtest: a 403 on every endpoint degrades without rejecting
+ok 17 - a 403 on every endpoint degrades without rejecting
+  ---
+  duration_ms: 73.507916
+  type: 'test'
+  ...
+# Subtest: a transport failure degrades without rejecting
+ok 18 - a transport failure degrades without rejecting
+  ---
+  duration_ms: 66.788712
+  type: 'test'
+  ...
+# Subtest: a malformed response is rejected rather than rendered
+ok 19 - a malformed response is rejected rather than rendered
+  ---
+  duration_ms: 46.414584
+  type: 'test'
+  ...
+# Subtest: available budget: exactly one repository request, values verbatim
+ok 20 - available budget: exactly one repository request, values verbatim
+  ---
+  duration_ms: 31.221614
+  type: 'test'
+  ...
+# Subtest: a warm cache is served with zero GitHub traffic
+ok 21 - a warm cache is served with zero GitHub traffic
+  ---
+  duration_ms: 43.579821
+  type: 'test'
+  ...
+# Subtest: a stale cache beats the snapshot when the refresh cannot run
+ok 22 - a stale cache beats the snapshot when the refresh cannot run
+  ---
+  duration_ms: 40.334035
+  type: 'test'
+  ...
+# Subtest: a known-spent budget suppresses even the free probe on later navigations
+ok 23 - a known-spent budget suppresses even the free probe on later navigations
+  ---
+  duration_ms: 56.16906
+  type: 'test'
+  ...
+# Subtest: Hero stills are true greyscale in the bytes (G-H6)
+    # Subtest: my_avatar.png: every pixel has chroma ≤ 2
+    ok 1 - my_avatar.png: every pixel has chroma ≤ 2
+      ---
+      duration_ms: 193.599508
+      type: 'test'
+      ...
+    # Subtest: my_avatar.webp: every pixel has chroma ≤ 2
+    ok 2 - my_avatar.webp: every pixel has chroma ≤ 2
+      ---
+      duration_ms: 411.764023
+      type: 'test'
+      ...
+    # Subtest: my_avatar.avif: every pixel has chroma ≤ 2
+    ok 3 - my_avatar.avif: every pixel has chroma ≤ 2
+      ---
+      duration_ms: 415.508384
+      type: 'test'
+      ...
+    1..3
+ok 24 - Hero stills are true greyscale in the bytes (G-H6)
+  ---
+  duration_ms: 1024.215942
+  type: 'suite'
+  ...
+# Subtest: The hero loop is true greyscale at its measured ceiling (G-H6, G-H5)
+    # Subtest: frames 0, mid and last carry no hue
+    ok 1 - frames 0, mid and last carry no hue
+      ---
+      duration_ms: 437.236635
+      type: 'test'
+      ...
+    # Subtest: is 1280×720 — the honest ceiling, never presented as 4K
+    ok 2 - is 1280×720 — the honest ceiling, never presented as 4K
+      ---
+      duration_ms: 292.192769
+      type: 'test'
+      ...
+    # Subtest: is under the 5 MB video budget
+    ok 3 - is under the 5 MB video budget
+      ---
+      duration_ms: 0.589415
+      type: 'test'
+      ...
+    # Subtest: the retired duplicate name ships no second binary (R4)
+    ok 4 - the retired duplicate name ships no second binary (R4)
+      ---
+      duration_ms: 0.336822
+      type: 'test'
+      ...
+    1..4
+ok 25 - The hero loop is true greyscale at its measured ceiling (G-H6, G-H5)
+  ---
+  duration_ms: 8635.452863
+  type: 'suite'
+  ...
+# Subtest: The loop ships a real ladder, not a claim (G-H5)
+    # Subtest: declares three ascending rungs, the 720p file first
+    ok 1 - declares three ascending rungs, the 720p file first
+      ---
+      duration_ms: 1.158668
+      type: 'test'
+      ...
+    # Subtest: /assets/my-hero-avatar.mp4: exists, and is 1280x720 @ 24 fps as declared
+    ok 2 - /assets/my-hero-avatar.mp4: exists, and is 1280x720 @ 24 fps as declared
+      ---
+      duration_ms: 130.359542
+      type: 'test'
+      ...
+    # Subtest: /assets/my-hero-avatar.mp4: is a downscale of the master, never an upscale
+    ok 3 - /assets/my-hero-avatar.mp4: is a downscale of the master, never an upscale
+      ---
+      duration_ms: 0.270902
+      type: 'test'
+      ...
+    # Subtest: /assets/my-hero-avatar.mp4: is under the 5 MB on-demand budget
+    ok 4 - /assets/my-hero-avatar.mp4: is under the 5 MB on-demand budget
+      ---
+      duration_ms: 0.254352
+      type: 'test'
+      ...
+    # Subtest: /assets/my-hero-avatar.mp4: frames 0, mid and last carry no hue
+    ok 5 - /assets/my-hero-avatar.mp4: frames 0, mid and last carry no hue
+      ---
+      duration_ms: 8313.121464
+      type: 'test'
+      ...
+    # Subtest: /assets/avatar/my-hero-avatar-1080.mp4: exists, and is 1920x1080 @ 24 fps as declared
+    ok 6 - /assets/avatar/my-hero-avatar-1080.mp4: exists, and is 1920x1080 @ 24 fps as declared
+      ---
+      duration_ms: 581.874517
+      type: 'test'
+      ...
+    # Subtest: /assets/avatar/my-hero-avatar-1080.mp4: is a downscale of the master, never an upscale
+    ok 7 - /assets/avatar/my-hero-avatar-1080.mp4: is a downscale of the master, never an upscale
+      ---
+      duration_ms: 0.213892
+      type: 'test'
+      ...
+    # Subtest: /assets/avatar/my-hero-avatar-1080.mp4: is under the 5 MB on-demand budget
+    ok 8 - /assets/avatar/my-hero-avatar-1080.mp4: is under the 5 MB on-demand budget
+      ---
+      duration_ms: 0.18147
+      type: 'test'
+      ...
+    # Subtest: /assets/avatar/my-hero-avatar-1080.mp4: frames 0, mid and last carry no hue
+    ok 9 - /assets/avatar/my-hero-avatar-1080.mp4: frames 0, mid and last carry no hue
+      ---
+      duration_ms: 11712.741221
+      type: 'test'
+      ...
+    # Subtest: /assets/avatar/my-hero-avatar-2160.webm: exists, and is 3840x2160 @ 24 fps as declared
+    ok 10 - /assets/avatar/my-hero-avatar-2160.webm: exists, and is 3840x2160 @ 24 fps as declared
+      ---
+      duration_ms: 193.022139
+      type: 'test'
+      ...
+    # Subtest: /assets/avatar/my-hero-avatar-2160.webm: is a downscale of the master, never an upscale
+    ok 11 - /assets/avatar/my-hero-avatar-2160.webm: is a downscale of the master, never an upscale
+      ---
+      duration_ms: 1.21609
+      type: 'test'
+      ...
+    # Subtest: /assets/avatar/my-hero-avatar-2160.webm: is under the 5 MB on-demand budget
+    ok 12 - /assets/avatar/my-hero-avatar-2160.webm: is under the 5 MB on-demand budget
+      ---
+      duration_ms: 0.192982
+      type: 'test'
+      ...
+    # Subtest: /assets/avatar/my-hero-avatar-2160.webm: frames 0, mid and last carry no hue
+    ok 13 - /assets/avatar/my-hero-avatar-2160.webm: frames 0, mid and last carry no hue
+      ---
+      duration_ms: 13999.583375
+      type: 'test'
+      ...
+    1..13
+ok 26 - The loop ships a real ladder, not a claim (G-H5)
+  ---
+  duration_ms: 35018.984378
+  type: 'suite'
+  ...
+# Subtest: The OpenGraph card obeys the palette in the bytes (G-OG1)
+    # Subtest: exists and was rendered at 2400x1260 — 1.91:1 at 2x
+    ok 1 - exists and was rendered at 2400x1260 — 1.91:1 at 2x
+      ---
+      duration_ms: 14.307191
+      type: 'test'
+      ...
+    # Subtest: is under the 500 kB image budget
+    ok 2 - is under the 500 kB image budget
+      ---
+      duration_ms: 0.304991
+      type: 'test'
+      ...
+    # Subtest: carries no hue outside the sanctioned gold
+    ok 3 - carries no hue outside the sanctioned gold
+      ---
+      duration_ms: 99.466665
+      type: 'test'
+      ...
+    # Subtest: spends no gold on a self-reported figure
+    ok 4 - spends no gold on a self-reported figure
+      ---
+      duration_ms: 101.231843
+      type: 'test'
+      ...
+    # Subtest: is declared to OpenGraph consumers at the size it actually is
+    ok 5 - is declared to OpenGraph consumers at the size it actually is
+      ---
+      duration_ms: 0.520595
+      type: 'test'
+      ...
+    1..5
+ok 27 - The OpenGraph card obeys the palette in the bytes (G-OG1)
+  ---
+  duration_ms: 216.25806
+  type: 'suite'
+  ...
+# Subtest: the HTML document revalidates on every load
+    # Subtest: declares a Cache-Control for "/"
+    ok 1 - declares a Cache-Control for "/"
+      ---
+      duration_ms: 7.897262
+      type: 'test'
+      ...
+    # Subtest: declares a Cache-Control for "/index.html"
+    ok 2 - declares a Cache-Control for "/index.html"
+      ---
+      duration_ms: 0.200892
+      type: 'test'
+      ...
+    # Subtest: declares a Cache-Control for "**/*.html"
+    ok 3 - declares a Cache-Control for "**/*.html"
+      ---
+      duration_ms: 0.363553
+      type: 'test'
+      ...
+    # Subtest: declares a Cache-Control for "/404.html"
+    ok 4 - declares a Cache-Control for "/404.html"
+      ---
+      duration_ms: 0.290033
+      type: 'test'
+      ...
+    # Subtest: revalidates rather than forbidding storage, so the ETag still saves the transfer
+    ok 5 - revalidates rather than forbidding storage, so the ETag still saves the transfer
+      ---
+      duration_ms: 0.490343
+      type: 'test'
+      ...
+    # Subtest: never leaves an HTML source on Firebase's default one-hour browser cache
+    ok 6 - never leaves an HTML source on Firebase's default one-hour browser cache
+      ---
+      duration_ms: 0.355602
+      type: 'test'
+      ...
+    1..6
+ok 28 - the HTML document revalidates on every load
+  ---
+  duration_ms: 12.174296
+  type: 'suite'
+  ...
+# Subtest: the rules that were already right stay right
+    # Subtest: keeps /_next/static/** immutable — the hashed chunks are safe to hold forever
+    ok 1 - keeps /_next/static/** immutable — the hashed chunks are safe to hold forever
+      ---
+      duration_ms: 9.930178
+      type: 'test'
+      ...
+    # Subtest: keeps /sw.js on no-cache — a cached worker can never announce its own replacement
+    ok 2 - keeps /sw.js on no-cache — a cached worker can never announce its own replacement
+      ---
+      duration_ms: 0.509434
+      type: 'test'
+      ...
+    # Subtest: does not make an asset or a chunk revalidate — only the document does
+    ok 3 - does not make an asset or a chunk revalidate — only the document does
+      ---
+      duration_ms: 41.815456
+      type: 'test'
+      ...
+    # Subtest: leaves the "**" security block free of Cache-Control, so nothing is overridden by accident
+    ok 4 - leaves the "**" security block free of Cache-Control, so nothing is overridden by accident
+      ---
+      duration_ms: 1.517642
+      type: 'test'
+      ...
+    1..4
+ok 29 - the rules that were already right stay right
+  ---
+  duration_ms: 54.319184
+  type: 'suite'
+  ...
+# node:internal/modules/cjs/loader:1430
+#   const err = new Error(message);
+#               ^
+# Error: Cannot find module 'firebase-functions/v2/https'
+# Require stack:
+# - /root/forgotten-mistory/.claude/worktrees/w3-p0b/functions/index.js
+# - /root/forgotten-mistory/.claude/worktrees/w3-p0b/tests/minivic_chat_function.test.mjs
+# [90m    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)[39m
+# [90m    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)[39m
+# [90m    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)[39m
+# [90m    at Function._load (node:internal/modules/cjs/loader:1216:25)[39m
+# [90m    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)[39m
+# [90m    at Module.require (node:internal/modules/cjs/loader:1527:12)[39m
+# [90m    at require (node:internal/modules/helpers:147:16)[39m
+#     at Object.<anonymous> [90m(/root/forgotten-mistory/.claude/worktrees/w3-p0b/[39mfunctions/index.js:22:23[90m)[39m
+# [90m    at Module._compile (node:internal/modules/cjs/loader:1781:14)[39m
+# [90m    at Object..js (node:internal/modules/cjs/loader:1913:10)[39m {
+#   code: [32m'MODULE_NOT_FOUND'[39m,
+#   requireStack: [
+#     [32m'/root/forgotten-mistory/.claude/worktrees/w3-p0b/functions/index.js'[39m,
+#     [32m'/root/forgotten-mistory/.claude/worktrees/w3-p0b/tests/minivic_chat_function.test.mjs'[39m
+#   ]
+# }
+# Node.js v22.23.1
+# Subtest: tests/minivic_chat_function.test.mjs
+not ok 8 - tests/minivic_chat_function.test.mjs
+  ---
+  duration_ms: 661.189598
+  type: 'test'
+  location: '/root/forgotten-mistory/.claude/worktrees/w3-p0b/tests/minivic_chat_function.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: MV-ROUTE-01: with an origin configured the direct route is tried first, Hosting second
+ok 31 - MV-ROUTE-01: with an origin configured the direct route is tried first, Hosting second
+  ---
+  duration_ms: 11.100258
+  type: 'test'
+  ...
+# Subtest: MV-ROUTE-02: with no origin configured the ladder is the Hosting rewrite alone
+ok 32 - MV-ROUTE-02: with no origin configured the ladder is the Hosting rewrite alone
+  ---
+  duration_ms: 1.592433
+  type: 'test'
+  ...
+# Subtest: MV-ROUTE-03: only an https origin with no path of its own is eligible
+ok 33 - MV-ROUTE-03: only an https origin with no path of its own is eligible
+  ---
+  duration_ms: 0.426063
+  type: 'test'
+  ...
+# Subtest: MV-ROUTE-04: a failing direct rung hands the send to Hosting, and the answer is the fallback rung's
+ok 34 - MV-ROUTE-04: a failing direct rung hands the send to Hosting, and the answer is the fallback rung's
+  ---
+  duration_ms: 1.761724
+  type: 'test'
+  ...
+# Subtest: MV-ROUTE-05: a working direct rung is not double-sent through Hosting
+ok 35 - MV-ROUTE-05: a working direct rung is not double-sent through Hosting
+  ---
+  duration_ms: 1.525212
+  type: 'test'
+  ...
+# Subtest: MV-ROUTE-06: when every rung fails the caller is told, never handed an invented answer
+ok 36 - MV-ROUTE-06: when every rung fails the caller is told, never handed an invented answer
+  ---
+  duration_ms: 1.948626
+  type: 'test'
+  ...
+# Subtest: MV-ROUTE-07: the direct deadline clears the measured cold walk, so a live stream is never discarded
+ok 37 - MV-ROUTE-07: the direct deadline clears the measured cold walk, so a live stream is never discarded
+  ---
+  duration_ms: 0.317853
+  type: 'test'
+  ...
+# Subtest: MV-ROUTE-08: one config point — config, generated module and the CSP all name the same origin
+ok 38 - MV-ROUTE-08: one config point — config, generated module and the CSP all name the same origin
+  ---
+  duration_ms: 1.878275
+  type: 'test'
+  ...
+# Subtest: MV-ROUTE-09: no component hard-codes the deploy-specific run.app hostname
+ok 39 - MV-ROUTE-09: no component hard-codes the deploy-specific run.app hostname
+  ---
+  duration_ms: 39.670771
+  type: 'test'
+  ...
+# Subtest: MV-ROUTE-10: only the Hosting send carries the route flag the cap keys off
+ok 40 - MV-ROUTE-10: only the Hosting send carries the route flag the cap keys off
+  ---
+  duration_ms: 0.616725
+  type: 'test'
+  ...
+# Subtest: MV-ROUTE-11: the panel reads the route off the wire rather than guessing it
+ok 41 - MV-ROUTE-11: the panel reads the route off the wire rather than guessing it
+  ---
+  duration_ms: 0.401322
+  type: 'test'
+  ...
+# Subtest: MV-ROUTE-12: a capped answer is cut back to the last sentence it finished
+ok 42 - MV-ROUTE-12: a capped answer is cut back to the last sentence it finished
+  ---
+  duration_ms: 0.427473
+  type: 'test'
+  ...
+# Subtest: MV-GREET-01: the recorded transcript is exactly the on-screen introduction
+ok 43 - MV-GREET-01: the recorded transcript is exactly the on-screen introduction
+  ---
+  duration_ms: 1.874184
+  type: 'test'
+  ...
+# Subtest: MV-GREET-02: the shipped MP3 hashes to the digest the app asserts
+ok 44 - MV-GREET-02: the shipped MP3 hashes to the digest the app asserts
+  ---
+  duration_ms: 1.824434
+  type: 'test'
+  ...
+# Subtest: MV-GREET-03: the greeting asset stays inside the 500 kB budget
+ok 45 - MV-GREET-03: the greeting asset stays inside the 500 kB budget
+  ---
+  duration_ms: 0.884597
+  type: 'test'
+  ...
+# (node:183559) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///root/forgotten-mistory/.claude/worktrees/w3-p0b/lib/minivicPlacement.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /root/forgotten-mistory/.claude/worktrees/w3-p0b/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: MV-PLACE-01: the width floor is 360 from 1280 up and the dialog floor below it
+ok 46 - MV-PLACE-01: the width floor is 360 from 1280 up and the dialog floor below it
+  ---
+  duration_ms: 1.496562
+  type: 'test'
+  ...
+# Subtest: MV-PLACE-02 @1440x900: the placed panel reaches the width floor
+ok 47 - MV-PLACE-02 @1440x900: the placed panel reaches the width floor
+  ---
+  duration_ms: 0.582875
+  type: 'test'
+  ...
+# Subtest: MV-PLACE-03 @1440x900: and still clears the hero name
+ok 48 - MV-PLACE-03 @1440x900: and still clears the hero name
+  ---
+  duration_ms: 0.169132
+  type: 'test'
+  ...
+# Subtest: MV-PLACE-04 @1440x900: and stays inside the viewport's gutters
+ok 49 - MV-PLACE-04 @1440x900: and stays inside the viewport's gutters
+  ---
+  duration_ms: 0.202612
+  type: 'test'
+  ...
+# Subtest: MV-PLACE-02 @1366x768: the placed panel reaches the width floor
+ok 50 - MV-PLACE-02 @1366x768: the placed panel reaches the width floor
+  ---
+  duration_ms: 0.893478
+  type: 'test'
+  ...
+# Subtest: MV-PLACE-03 @1366x768: and still clears the hero name
+ok 51 - MV-PLACE-03 @1366x768: and still clears the hero name
+  ---
+  duration_ms: 0.155541
+  type: 'test'
+  ...
+# Subtest: MV-PLACE-04 @1366x768: and stays inside the viewport's gutters
+ok 52 - MV-PLACE-04 @1366x768: and stays inside the viewport's gutters
+  ---
+  duration_ms: 0.214292
+  type: 'test'
+  ...
+# Subtest: MV-PLACE-02 @1280x800: the placed panel reaches the width floor
+ok 53 - MV-PLACE-02 @1280x800: the placed panel reaches the width floor
+  ---
+  duration_ms: 0.083631
+  type: 'test'
+  ...
+# Subtest: MV-PLACE-03 @1280x800: and still clears the hero name
+ok 54 - MV-PLACE-03 @1280x800: and still clears the hero name
+  ---
+  duration_ms: 0.507284
+  type: 'test'
+  ...
+# Subtest: MV-PLACE-04 @1280x800: and stays inside the viewport's gutters
+ok 55 - MV-PLACE-04 @1280x800: and stays inside the viewport's gutters
+  ---
+  duration_ms: 0.521423
+  type: 'test'
+  ...
+# Subtest: MV-PLACE-02 @834x1194: the placed panel reaches the width floor
+ok 56 - MV-PLACE-02 @834x1194: the placed panel reaches the width floor
+  ---
+  duration_ms: 0.186932
+  type: 'test'
+  ...
+# Subtest: MV-PLACE-03 @834x1194: and still clears the hero name
+ok 57 - MV-PLACE-03 @834x1194: and still clears the hero name
+  ---
+  duration_ms: 0.082701
+  type: 'test'
+  ...
+# Subtest: MV-PLACE-04 @834x1194: and stays inside the viewport's gutters
+ok 58 - MV-PLACE-04 @834x1194: and stays inside the viewport's gutters
+  ---
+  duration_ms: 0.05577
+  type: 'test'
+  ...
+# Subtest: MV-PLACE-02 @390x844: the placed panel reaches the width floor
+ok 59 - MV-PLACE-02 @390x844: the placed panel reaches the width floor
+  ---
+  duration_ms: 0.05311
+  type: 'test'
+  ...
+# Subtest: MV-PLACE-03 @390x844: and still clears the hero name
+ok 60 - MV-PLACE-03 @390x844: and still clears the hero name
+  ---
+  duration_ms: 0.04653
+  type: 'test'
+  ...
+# Subtest: MV-PLACE-04 @390x844: and stays inside the viewport's gutters
+ok 61 - MV-PLACE-04 @390x844: and stays inside the viewport's gutters
+  ---
+  duration_ms: 0.111611
+  type: 'test'
+  ...
+# Subtest: MV-PLACE-05: a wider floor is honoured on a viewport that just got wider
+ok 62 - MV-PLACE-05: a wider floor is honoured on a viewport that just got wider
+  ---
+  duration_ms: 0.744516
+  type: 'test'
+  ...
+# Subtest: MV-PLACE-06: at 1440 the panel lifts above the name rather than standing beside it at 346px
+ok 63 - MV-PLACE-06: at 1440 the panel lifts above the name rather than standing beside it at 346px
+  ---
+  duration_ms: 0.12803
+  type: 'test'
+  ...
+# Subtest: MV-PLACE-07: where nothing reaches the floor the roomiest placement is still taken
+ok 64 - MV-PLACE-07: where nothing reaches the floor the roomiest placement is still taken
+  ---
+  duration_ms: 0.138722
+  type: 'test'
+  ...
+# Subtest: MV-SEND-01: no client source names the dead realtime / chat-with-vic ladder
+ok 65 - MV-SEND-01: no client source names the dead realtime / chat-with-vic ladder
+  ---
+  duration_ms: 86.437077
+  type: 'test'
+  ...
+# Subtest: MV-SEND-02: the built bundle ships no reference to the dead ladder
+ok 66 - MV-SEND-02: the built bundle ships no reference to the dead ladder
+  ---
+  duration_ms: 27.456446
+  type: 'test'
+  ...
+# Subtest: Served CSS palette (bundle level)
+    # Subtest: the static export ships stylesheets to scan
+    ok 1 - the static export ships stylesheets to scan
+      ---
+      duration_ms: 1.27467
+      type: 'test'
+      ...
+    # Subtest: carries no chromatic non-gold colour and no Tailwind hue utility
+    ok 2 - carries no chromatic non-gold colour and no Tailwind hue utility
+      ---
+      duration_ms: 49.824079
+      type: 'test'
+      ...
+    1..2
+ok 67 - Served CSS palette (bundle level)
+  ---
+  duration_ms: 52.39117
+  type: 'suite'
+  ...
+# Subtest: Palette exceptions register (G-H6) — RETIRED, the register is empty
+    # Subtest: declares zero active exceptions and a retired status
+    ok 1 - declares zero active exceptions and a retired status
+      ---
+      duration_ms: 7.773461
+      type: 'test'
+      ...
+    # Subtest: records why the exception was retired, and how to reopen one honestly
+    ok 2 - records why the exception was retired, and how to reopen one honestly
+      ---
+      duration_ms: 0.796086
+      type: 'test'
+      ...
+    # Subtest: depends only on raster assets that actually ship
+    ok 3 - depends only on raster assets that actually ship
+      ---
+      duration_ms: 1.663863
+      type: 'test'
+      ...
+    # Subtest: the palette gates still read code, never raster — so the photo is proven elsewhere
+    ok 4 - the palette gates still read code, never raster — so the photo is proven elsewhere
+      ---
+      duration_ms: 1.068819
+      type: 'test'
+      ...
+    # Subtest: TC-HERO-18 guards monochrome pixels AND forbids a CSS filter standing in for them
+    ok 5 - TC-HERO-18 guards monochrome pixels AND forbids a CSS filter standing in for them
+      ---
+      duration_ms: 0.885837
+      type: 'test'
+      ...
+    1..5
+ok 68 - Palette exceptions register (G-H6) — RETIRED, the register is empty
+  ---
+  duration_ms: 13.378015
+  type: 'suite'
+  ...
+# Subtest: Tailwind source detection
+    # Subtest: scans only the directories that render markup
+    ok 1 - scans only the directories that render markup
+      ---
+      duration_ms: 1.872324
+      type: 'test'
+      ...
+    1..1
+ok 69 - Tailwind source detection
+  ---
+  duration_ms: 2.709401
+  type: 'suite'
+  ...
+# Subtest: Static audit fail-loud contract
+    # Subtest: baseline: audit passes on clean source (exit 0)
+    ok 1 - baseline: audit passes on clean source (exit 0)
+      ---
+      duration_ms: 1683.814288
+      type: 'test'
+      ...
+    # Subtest: TONE violation: injecting banned word in string literal causes exit 1
+    ok 2 - TONE violation: injecting banned word in string literal causes exit 1
+      ---
+      duration_ms: 1506.410778
+      type: 'test'
+      ...
+    # Subtest: COMPLETE violation: TODO marker causes exit 1
+    ok 3 - COMPLETE violation: TODO marker causes exit 1
+      ---
+      duration_ms: 1121.495853
+      type: 'test'
+      ...
+    # Subtest: MULTI-AXIS violation: multiple failures all reported before exit
+    ok 4 - MULTI-AXIS violation: multiple failures all reported before exit
+      ---
+      duration_ms: 1110.163585
+      type: 'test'
+      ...
+    # Subtest: JSON report reflects FAIL when violations present
+    ok 5 - JSON report reflects FAIL when violations present
+      ---
+      duration_ms: 1701.214616
+      type: 'test'
+      ...
+    # Subtest: JSON report reflects PASS on clean source
+    ok 6 - JSON report reflects PASS on clean source
+      ---
+      duration_ms: 1486.437984
+      type: 'test'
+      ...
+    1..6
+ok 70 - Static audit fail-loud contract
+  ---
+  duration_ms: 8614.31913
+  type: 'suite'
+  ...
+# Subtest: navigations are network-first
+    # Subtest: branches on the navigation request before consulting the cache
+    ok 1 - branches on the navigation request before consulting the cache
+      ---
+      duration_ms: 10.379742
+      type: 'test'
+      ...
+    # Subtest: fetches the document from the network and only falls back to the cache on failure
+    ok 2 - fetches the document from the network and only falls back to the cache on failure
+      ---
+      duration_ms: 0.933747
+      type: 'test'
+      ...
+    # Subtest: keeps hashed sub-resources cache-first — they cannot go stale
+    ok 3 - keeps hashed sub-resources cache-first — they cannot go stale
+      ---
+      duration_ms: 0.318911
+      type: 'test'
+      ...
+    1..3
+ok 71 - navigations are network-first
+  ---
+  duration_ms: 46.909588
+  type: 'suite'
+  ...
+# Subtest: every deploy invalidates the precache
+    # Subtest: carries a build-stamp placeholder in the source, not a hand-bumped literal
+    ok 1 - carries a build-stamp placeholder in the source, not a hand-bumped literal
+      ---
+      duration_ms: 0.581583
+      type: 'test'
+      ...
+    # Subtest: still deletes superseded caches on activate, and still claims open clients
+    ok 2 - still deletes superseded caches on activate, and still claims open clients
+      ---
+      duration_ms: 0.274543
+      type: 'test'
+      ...
+    # Subtest: stamps out/sw.js with the build commit, so the deployed cache name is new
+    ok 3 - stamps out/sw.js with the build commit, so the deployed cache name is new
+      ---
+      duration_ms: 0.783056
+      type: 'test'
+      ...
+    # Subtest: stamps the deployed worker with the commit HEAD points at
+    ok 4 - stamps the deployed worker with the commit HEAD points at
+      ---
+      duration_ms: 37.526643
+      type: 'test'
+      ...
+    1..4
+ok 72 - every deploy invalidates the precache
+  ---
+  duration_ms: 40.470007
+  type: 'suite'
+  ...
+# Subtest: an updated worker shows the new build without being asked
+    # Subtest: reloads the page once on controllerchange
+    ok 1 - reloads the page once on controllerchange
+      ---
+      duration_ms: 41.406387
+      type: 'test'
+      ...
+    # Subtest: guards the reload with a sessionStorage flag, so a failing worker cannot loop
+    ok 2 - guards the reload with a sessionStorage flag, so a failing worker cannot loop
+      ---
+      duration_ms: 1.454872
+      type: 'test'
+      ...
+    # Subtest: still offers the explicit Reload action for a worker that is merely waiting
+    ok 3 - still offers the explicit Reload action for a worker that is merely waiting
+      ---
+      duration_ms: 0.342232
+      type: 'test'
+      ...
+    1..3
+ok 73 - an updated worker shows the new build without being asked
+  ---
+  duration_ms: 48.869417
+  type: 'suite'
+  ...
+# Subtest: the worker precaches the build it shipped with
+    # Subtest: declares a build-time PRECACHE_ASSETS placeholder in the source
+    ok 1 - declares a build-time PRECACHE_ASSETS placeholder in the source
+      ---
+      duration_ms: 2.054326
+      type: 'test'
+      ...
+    # Subtest: caches the manifest in batches that survive an individual 404
+    ok 2 - caches the manifest in batches that survive an individual 404
+      ---
+      duration_ms: 0.281232
+      type: 'test'
+      ...
+    # Subtest: stamps out/sw.js with a non-empty manifest of exactly this build's static files
+    ok 3 - stamps out/sw.js with a non-empty manifest of exactly this build's static files
+      ---
+      duration_ms: 20.646241
+      type: 'test'
+      ...
+    1..3
+ok 74 - the worker precaches the build it shipped with
+  ---
+  duration_ms: 23.21972
+  type: 'suite'
+  ...
+# Subtest: activate keeps the previous generation alive
+    # Subtest: keeps two cache generations, not one
+    ok 1 - keeps two cache generations, not one
+      ---
+      duration_ms: 0.254602
+      type: 'test'
+      ...
+    # Subtest: deletes only the generations outside the keep set
+    ok 2 - deletes only the generations outside the keep set
+      ---
+      duration_ms: 0.103492
+      type: 'test'
+      ...
+    # Subtest: records the generation order so "previous" is knowable, not guessed
+    ok 3 - records the generation order so "previous" is knowable, not guessed
+      ---
+      duration_ms: 0.08267
+      type: 'test'
+      ...
+    # Subtest: rescues a 404 for a hashed chunk from any surviving generation
+    ok 4 - rescues a 404 for a hashed chunk from any surviving generation
+      ---
+      duration_ms: 0.225521
+      type: 'test'
+      ...
+    1..4
+ok 75 - activate keeps the previous generation alive
+  ---
+  duration_ms: 2.755541
+  type: 'suite'
+  ...
+# (node:183671) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///root/forgotten-mistory/.claude/worktrees/w3-p0b/lib/visemeSchedule.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /root/forgotten-mistory/.claude/worktrees/w3-p0b/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: VS-01: cues are sorted, every tEnd > tStart, and no two cues overlap
+ok 76 - VS-01: cues are sorted, every tEnd > tStart, and no two cues overlap
+  ---
+  duration_ms: 2.599021
+  type: 'test'
+  ...
+# Subtest: VS-02: cues cover [0, durationSeconds] and every gap is an explicit viseme-0 cue
+ok 77 - VS-02: cues cover [0, durationSeconds] and every gap is an explicit viseme-0 cue
+  ---
+  duration_ms: 2.019836
+  type: 'test'
+  ...
+# Subtest: VS-03: every visemeIndex is an index of the existing VISEME_SHAPES set
+ok 78 - VS-03: every visemeIndex is an index of the existing VISEME_SHAPES set
+  ---
+  duration_ms: 0.923418
+  type: 'test'
+  ...
+# Subtest: VS-04: no cue is shorter than MIN_CUE_S = 0.04 s
+ok 79 - VS-04: no cue is shorter than MIN_CUE_S = 0.04 s
+  ---
+  duration_ms: 9.185242
+  type: 'test'
+  ...
+# Subtest: VS-05: the rule table maps th sh oo m f s ng to the visemeMap.ts indices
+ok 80 - VS-05: the rule table maps th sh oo m f s ng to the visemeMap.ts indices
+  ---
+  duration_ms: 0.448703
+  type: 'test'
+  ...
+# Subtest: VS-06: buildSchedule is deterministic — byte-identical JSON across runs
+ok 81 - VS-06: buildSchedule is deterministic — byte-identical JSON across runs
+  ---
+  duration_ms: 1.2147
+  type: 'test'
+  ...
+# Subtest: VS-07: a >=60 ms punctuation gap yields a viseme-0 cue; a <60 ms gap is absorbed
+ok 82 - VS-07: a >=60 ms punctuation gap yields a viseme-0 cue; a <60 ms gap is absorbed
+  ---
+  duration_ms: 2.077486
+  type: 'test'
+  ...
+# Subtest: VS-08: the real greeting schedule matches the shipped MP3, three ways
+ok 83 - VS-08: the real greeting schedule matches the shipped MP3, three ways
+  ---
+  duration_ms: 107.215238
+  type: 'test'
+  ...
+1..83
+# tests 169
+# suites 29
+# pass 168
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 50133.327435
