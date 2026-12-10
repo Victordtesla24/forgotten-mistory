@@ -203,8 +203,8 @@ export default function Assistant() {
       <dialog
         ref={dialogRef}
         id="assistant-panel"
-        aria-labelledby={titleId}
-        aria-describedby={noteId}
+        aria-labelledby={open ? titleId : undefined}
+        aria-describedby={open ? noteId : undefined}
         onCancel={(event) => {
           event.preventDefault();
           setOpen(false);
