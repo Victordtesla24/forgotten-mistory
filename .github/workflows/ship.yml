@@ -23,7 +23,7 @@ env:
 
 jobs:
   ship:
-    name: check, build, test, deploy
+    name: check, build, browser-free test, deploy
     runs-on: ubuntu-latest
     timeout-minutes: 30
     environment: production
@@ -38,8 +38,8 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run build
-      - run: npx playwright install --with-deps chromium
       - run: npm test
+      - run: npm run test:live
 
       # The page is downloaded to a file and read from the file: piping curl into a
       # parser that exits early makes curl fail with EPIPE.

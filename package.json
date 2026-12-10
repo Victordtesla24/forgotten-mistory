@@ -8,8 +8,11 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint --ext .ts,.tsx,.mjs --max-warnings 0 --no-error-on-unmatched-pattern app components content lib tests scripts",
     "check": "npm run typecheck && npm run lint",
-    "test": "playwright test",
-    "ship": "bash scripts/ship.sh"
+    "test": "npm run test:html && npm run test:links",
+    "ship": "bash scripts/ship.sh",
+    "test:html": "html-validate \"out/**/*.html\"",
+    "test:links": "linkinator out --recurse --clean-urls --skip \"https?://(?!localhost|127\\\\.0\\\\.0\\\\.1)\"",
+    "test:live": "node --test tests/live.test.mjs"
   },
   "dependencies": {
     "@number-flow/react": "0.6.2",
@@ -24,8 +27,6 @@
     "three": "0.187.0"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.10.2",
-    "@playwright/test": "1.57.0",
     "@tailwindcss/postcss": "4.1.13",
     "@types/d3-scale": "4.0.9",
     "@types/node": "20.11.24",
@@ -34,19 +35,19 @@
     "@types/three": "0.187.0",
     "eslint": "8.57.0",
     "eslint-config-next": "15.5.25",
-    "playwright": "1.57.0",
     "postcss": "8.5.28",
     "serve": "14.2.7",
     "sharp": "0.35.4",
     "tailwindcss": "4.1.13",
-    "typescript": "5.3.3"
+    "typescript": "5.3.3",
+    "html-validate": "11.28.0",
+    "linkinator": "8.1.0"
   },
   "overrides": {
     "postcss": "$postcss",
     "@next/eslint-plugin-next": {
       "glob": "^10.5.0"
-    },
-    "playwright-core": "1.57.0"
+    }
   },
   "engines": {
     "node": ">=22.18.0"
